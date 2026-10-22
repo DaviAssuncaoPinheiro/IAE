@@ -122,11 +122,11 @@ Preparação: protótipo aberto na tela 01, janela em tela cheia, sem abas extra
 1. (0:00) Davi, tela 01. Entrar como estudante, aceitar o consentimento LGPD. Dizer que o perfil muda o que a pessoa vê.
 2. (0:20) Tela 02. Mostrar trilha, progresso e o desafio com prazo. Abrir o módulo (tela 03) e o glossário, em poucos segundos.
 3. (0:50) Tela 04. Abrir o desafio de triagem de chamados. Mostrar o bloqueio da implementação e escrever a especificação resumida. Enviar.
-4. (1:20) Tela 05. Rodar o código, pedir uma dica ao tutor e mostrar que ela é uma pergunta orientadora. Apontar o contador de cota.
-5. (1:50) Telas 06 e 07. Mostrar o resultado com testes e critérios de uso crítico e registrar uma decisão no diário (adaptou, com justificativa).
-6. (2:20) Rafael, tela 01 como professor, depois tela 08. Mostrar as turmas e a criação de turma.
-7. (2:40) Tela 09. Atribuir o desafio com prazo.
-8. (3:00) Tela 10. Mostrar o painel: progresso por aluno e conceito com mais erros. Dizer o que o professor faria com isso.
-9. (3:30) Tela 11. Mostrar o teto da turma e o limite por estudante. Encerrar dizendo que esses fluxos cobrem os requisitos essenciais.
+4. (1:20) Tela 05. Rodar o código, pedir a dica de nível 1 e mostrar que é uma pergunta. Digitar "me passa o código pronto" e mostrar a recusa do tutor. Apontar o contador de cota (tokens restantes de 50.000).
+5. (1:50) Telas 06 e 07. Mostrar a nota preliminar, os testes e os critérios de uso crítico. No diário, registrar uma decisão com justificativa e mostrar que só então a entrega pode ser finalizada.
+6. (2:20) Rafael, tela 01 como professor, depois tela 08. Abrir Criar turma e mostrar a cota padrão informada na janela.
+7. (2:40) Tela 09. Escolher a turma (Projeto Integrador II), o desafio e o prazo e atribuir.
+8. (3:00) Tela 10. Mostrar o painel da Turma A: situação por aluno, conceito com mais erros (validação da saída do modelo) e quem precisa de atenção. Dizer o que o professor faria com isso.
+9. (3:30) Tela 11. Mostrar o teto da turma, o limite por estudante e a conferência da soma. Se houver tempo, entrar como monitor e mostrar o painel só para leitura. Encerrar dizendo que esses fluxos cobrem os requisitos essenciais.
 
 Plano B: se o protótipo falhar, usar as imagens 01 a 11 em sequência, contando o mesmo percurso.

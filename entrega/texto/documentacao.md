@@ -111,9 +111,9 @@ As personas abaixo são fictícias. Foram construídas a partir da experiência 
 
 Cenário 1, estudo de Lucas. Numa terça à noite, Lucas abre o AgentLab no notebook, depois de um dia de estágio. Faz o login, aceita o termo de consentimento e vê na tela inicial que o desafio de triagem de chamados vence na sexta. Lê um módulo de quinze minutos sobre chamadas a modelos de linguagem, que lhe lembra uma requisição REST comum, e consulta o glossário para um termo que não conhecia. Em seguida abre o desafio e é impedido de escrever código antes de redigir a especificação. Descreve as categorias, as prioridades e o formato JSON esperado. Só então o ambiente de execução é liberado.
 
-Cenário 2, a dúvida durante o desafio. No ambiente de execução, Lucas faz o modelo classificar os chamados e a saída vem com campos inventados. Ele pede ajuda ao tutor, que não entrega o código, mas pergunta se a resposta do modelo está sendo validada contra um esquema. Como ainda não entendeu, pede uma segunda dica, mais direta, e o contador de cota mostra quanto do seu limite foi usado. Ele corrige o código, envia a entrega e vê o resultado: dois testes falharam e um critério de uso crítico, o de não confiar na saída sem validação, foi apontado. Por fim, registra no diário de decisões que adaptou uma sugestão do tutor e explica o motivo.
+Cenário 2, a dúvida durante o desafio. No ambiente de execução, Lucas faz o modelo classificar os chamados e a saída vem com campos inventados. Ele pede ajuda ao tutor, que não entrega o código, mas pergunta se a resposta do modelo está sendo validada contra um esquema. Como ainda não entendeu, pede uma segunda dica, mais direta, e o contador de cota mostra quanto do seu limite foi usado. Ele corrige o código, envia a entrega e vê o resultado: dois testes falharam, entre eles o que rejeita prioridades fora da lista, e o critério de revisão humana para respostas de baixa confiança ficou como parcial. Por fim, registra no diário de decisões que adaptou uma sugestão do tutor e explica o motivo.
 
-Cenário 3, a visão da professora. Márcia cria a turma de Projeto Integrador, atribui o desafio de triagem com prazo de sexta e define a cota de uso da turma e o limite de cada estudante. Na quinta, abre o painel e percebe que cinco alunos ainda não iniciaram e que a validação de saída estruturada é o conceito com mais erros. Decide dedicar dez minutos da aula seguinte a esse tema. Bianca, que também tem acesso ao painel, procura os cinco alunos para saber se há algum bloqueio.
+Cenário 3, a visão da professora. Márcia cria a turma de Projeto Integrador, atribui o desafio de triagem com prazo de sexta e define a cota de uso da turma e o limite de cada estudante. Na quinta, abre o painel e vê que quatro estudantes precisam de atenção, entre eles um que ainda não começou, e que a validação da saída do modelo é o conceito com mais erros. Decide dedicar dez minutos da aula seguinte a esse tema. Bianca, que também consulta o painel, mas só para leitura, procura esses quatro colegas para saber se há algum bloqueio.
 
 ## 3. Fundamentação e proposta educacional
 
@@ -259,14 +259,14 @@ Os atores são Estudante, Professor e Monitor. O Serviço de IA (tutor e modelo 
 - Pré-condições: o estudante está resolvendo um desafio (UC03) com a especificação já enviada e ainda tem cota individual disponível.
 - Fluxo principal:
   1. O estudante escreve a dúvida e pede uma dica.
-  2. O sistema determina o nível da dica (1 a 3) com base nas dicas já pedidas naquela entrega.
+  2. O sistema determina o nível da dica: 1 (pergunta), 2 (pista) ou 3 (indicação concreta), conforme as dicas já pedidas naquela entrega.
   3. O sistema envia ao Serviço de IA a pergunta, o contexto do desafio e a instrução de não revelar a solução completa.
   4. O Serviço de IA responde com uma pergunta orientadora ou uma dica.
   5. O sistema exibe a resposta, registra a interação e desconta os tokens usados da cota.
 - Fluxos alternativos:
   - 2a. Se o estudante já usou o nível 3, o sistema informa que não há dica mais detalhada e sugere procurar o monitor ou o professor.
   - 4a. Se o Serviço de IA não responde dentro do prazo, o sistema avisa e não desconta a cota.
-  - 4b. Se a resposta contiver código completo da solução, o sistema a substitui por uma dica de nível inferior.
+  - 1a. Se o estudante pede o código pronto, o tutor recusa, explica que a decisão faz parte do aprendizado e devolve uma pergunta que o leva a pensar na verificação necessária.
   - 5a. Se a cota estiver esgotada, o sistema informa e não envia a pergunta.
 - Pós-condições: uma interação do tutor fica registrada, com nível, pergunta, resposta e tokens, e o consumo é atualizado.
 - Requisitos relacionados: RF08, RF17, RNF02, RNF07.
@@ -281,14 +281,14 @@ Os atores são Estudante, Professor e Monitor. O Serviço de IA (tutor e modelo 
   2. O sistema registra a entrega com data e hora.
   3. O sistema executa os testes automáticos em ambiente isolado.
   4. O sistema avalia os critérios de uso crítico definidos para o desafio.
-  5. O sistema exibe o resultado: testes aprovados e reprovados, critérios atendidos e comentário por critério.
-  6. O sistema convida o estudante a registrar o diário de decisões (UC08).
+  5. O sistema exibe o resultado: uma nota preliminar, os testes aprovados e reprovados, os critérios de uso crítico (atendido, parcial ou não atendido) e um comentário por critério.
+  6. O sistema convida o estudante a registrar o diário de decisões (UC08), etapa necessária para finalizar a entrega.
 - Fluxos alternativos:
   - 1a. Se a especificação estiver vazia, o sistema impede o envio.
   - 3a. Se o código falhar ao executar, o sistema mostra o erro e conta a entrega como não aprovada nos testes, sem encerrar o fluxo.
   - 3b. Se o ambiente de testes estiver indisponível, o sistema mantém a entrega como pendente e informa o estudante.
   - 5a. O estudante pode corrigir o código e reenviar, desde que o prazo permita.
-- Pós-condições: a entrega e o resultado por critério ficam registrados e visíveis ao estudante e aos docentes da turma.
+- Pós-condições: a entrega e o resultado por critério ficam registrados e visíveis ao estudante e aos docentes da turma. A entrega só passa ao status finalizada depois do diário completo.
 - Requisitos relacionados: RF09, RNF05, RNF06.
 
 #### UC10 Atribuir desafio
@@ -298,14 +298,14 @@ Os atores são Estudante, Professor e Monitor. O Serviço de IA (tutor e modelo 
 - Pré-condições: o professor está autenticado, possui ao menos uma turma e o banco de desafios contém desafios disponíveis.
 - Fluxo principal:
   1. O professor escolhe a turma.
-  2. O sistema lista os desafios por trilha e nível.
-  3. O professor seleciona um desafio e consulta o enunciado e os critérios.
-  4. O professor define o prazo de entrega.
+  2. O sistema lista os desafios com trilha, nível de Bloom e tempo estimado.
+  3. O professor seleciona um desafio.
+  4. O professor define o prazo de entrega e o nível máximo de dica do tutor; o sistema mostra um resumo com o número de estudantes que serão avisados.
   5. O professor confirma a atribuição.
-  6. O sistema registra a atribuição e passa a exibir o desafio aos estudantes da turma.
+  6. O sistema registra a atribuição, avisa os estudantes e passa a exibir o desafio na tela inicial deles.
 - Fluxos alternativos:
   - 4a. Se a data de prazo estiver no passado, o sistema recusa e pede outra.
-  - 5a. Se o desafio já foi atribuído à turma, o sistema avisa e oferece alterar o prazo da atribuição existente.
+  - 5a. Se o desafio já consta entre as atribuições ativas da turma, o sistema avisa e oferece alterar o prazo da atribuição existente.
   - 5b. O professor pode cancelar antes de confirmar, sem efeito sobre a turma.
 - Pós-condições: existe uma atribuição vinculando turma, desafio e prazo, visível na tela inicial dos estudantes.
 - Requisitos relacionados: RF05, RF11.
@@ -317,13 +317,13 @@ Os atores são Estudante, Professor e Monitor. O Serviço de IA (tutor e modelo 
 - Pré-condições: o usuário está autenticado, tem papel de professor ou monitor na turma e existem atribuições na turma.
 - Fluxo principal:
   1. O usuário seleciona a turma.
-  2. O sistema exibe o progresso por estudante: módulos concluídos, entregas feitas e status.
+  2. O sistema exibe indicadores da turma (progresso médio, entregas finalizadas, estudantes que precisam de atenção e cota usada) e a situação de cada estudante no desafio.
   3. O sistema apresenta os conceitos com mais erros, calculados a partir dos critérios não atendidos.
-  4. O usuário filtra por atribuição ou por estudante.
-  5. O usuário abre o detalhe de um estudante para consultar suas entregas.
+  4. O usuário filtra a tabela por situação ou busca um estudante pelo nome.
+  5. O usuário consulta a lista de estudantes que precisam de atenção, com o motivo (inatividade, cota quase esgotada ou dependência do tutor).
 - Fluxos alternativos:
   - 2a. Se ainda não há entregas, o sistema mostra o progresso nos módulos e uma mensagem informando que os dados de entrega estão pendentes.
-  - 5a. O monitor vê o progresso e as entregas, mas não altera atribuições nem cotas, ações restritas ao professor.
+  - 5a. O monitor vê o mesmo painel em modo somente leitura, sem atribuir desafios, exportar dados ou alterar cotas, ações restritas ao professor.
 - Pós-condições: nenhuma alteração de dados; apenas consulta.
 - Requisitos relacionados: RF12, RNF05.
 
@@ -334,15 +334,15 @@ Os atores são Estudante, Professor e Monitor. O Serviço de IA (tutor e modelo 
 - Pré-condições: o professor está autenticado e é responsável pela turma.
 - Fluxo principal:
   1. O professor seleciona a turma e abre a tela de cota.
-  2. O sistema mostra o teto atual da turma, o limite individual, o período e o consumo acumulado por estudante.
-  3. O professor informa o novo teto da turma, em tokens.
-  4. O professor informa o limite por estudante.
-  5. O professor confirma.
-  6. O sistema salva a cota e aplica os limites a partir desse momento.
+  2. O sistema mostra o consumo do mês, a projeção até o fim do período, o uso diário da turma, o teto da turma e o limite individual.
+  3. O professor informa o novo teto mensal da turma, em tokens.
+  4. O professor informa o limite por estudante e o percentual em que o aviso de consumo é emitido; o sistema calcula na hora a soma dos limites.
+  5. O professor confirma em Salvar limites.
+  6. O sistema salva a cota e aplica os limites a partir desse momento. Ao criar uma turma (UC09), a cota padrão é de 1.500.000 tokens por mês e 50.000 por estudante.
 - Fluxos alternativos:
-  - 4a. Se o limite por estudante, multiplicado pelo número de matriculados, ultrapassar o teto da turma, o sistema avisa e pede confirmação. Se o professor confirmar, vale o teto da turma e quem consumir por último pode ficar sem acesso.
-  - 5a. Se o novo limite for menor que o consumo já feito por um estudante, o sistema mantém o histórico e bloqueia novas chamadas ao modelo para ele.
-  - 5b. O professor pode cancelar sem alterações.
+  - 4a. Se o limite por estudante, multiplicado pelo número de matriculados, ultrapassar o teto da turma, o sistema avisa e impede o salvamento até que os valores sejam corrigidos.
+  - 5a. Se o novo limite for menor que o consumo já feito por um estudante, o sistema mantém o histórico e bloqueia novas chamadas ao modelo para ele (regra prevista, não demonstrada no protótipo).
+  - 5b. O professor pode sair sem salvar, e as alterações são descartadas.
 - Pós-condições: a cota da turma e o limite individual ficam atualizados, e as próximas chamadas ao modelo seguem os novos valores.
 - Requisitos relacionados: RF17, RNF07.
 
@@ -352,8 +352,8 @@ Os atores são Estudante, Professor e Monitor. O Serviço de IA (tutor e modelo 
 - UC02 Estudar módulo (estudante): leitura de módulo curto com glossário e marcação de progresso. RF04.
 - UC04 Escrever especificação (estudante): redação do que será construído antes do código, condição para liberar o ambiente. RF06. Incluído no UC03.
 - UC05 Executar código com IA (estudante e Serviço de IA): execução isolada com acesso controlado a modelos. RF07. Incluído no UC03.
-- UC08 Registrar diário de decisões (estudante): para cada sugestão da IA, registrar se aceitou, adaptou ou descartou e por quê. RF10.
-- UC09 Gerenciar turma (professor): criar turma e consultar matriculados. RF11.
+- UC08 Registrar diário de decisões (estudante): para cada sugestão da IA, registrar se aceitou, adaptou ou descartou e por quê, com justificativa mínima de 20 caracteres. Só com o diário completo a entrega pode ser finalizada. RF10.
+- UC09 Gerenciar turma (professor): criar turma, com nome, disciplina, semestre e turno, e consultar as turmas existentes. RF11.
 
 ### 6.3 Modelo entidade-relacionamento
 
@@ -369,18 +369,18 @@ Os relacionamentos principais são os seguintes. Um professor (USUARIO) é respo
 |---|---|---|
 | USUARIO | id (PK), nome, email, senha_hash, perfil (estudante, professor, monitor), consentimento_lgpd_em | Pessoa que acessa o sistema. A senha é guardada apenas em forma de hash, e a data do consentimento comprova o aceite da LGPD |
 | TURMA | id (PK), nome, disciplina, semestre, professor_id (FK para USUARIO) | Grupo de estudantes de uma disciplina em um semestre, sob um professor responsável |
-| MATRICULA | usuario_id (FK), turma_id (FK), papel; PK composta | Vínculo de um usuário com uma turma, indicando seu papel nela |
+| MATRICULA | usuario_id (FK), turma_id (FK), papel (estudante ou monitor); PK composta | Vínculo de um usuário com uma turma, indicando seu papel nela. O professor se liga à turma pelo campo professor_id |
 | TRILHA | id (PK), titulo, descricao, ordem | Sequência temática de aprendizagem, como "Aplicações com APIs de IA" |
 | MODULO | id (PK), trilha_id (FK), titulo, conteudo, duracao_min, ordem | Unidade curta de conteúdo pertencente a uma trilha |
-| PROGRESSO_MODULO | usuario_id (FK), modulo_id (FK), status, atualizado_em | Situação de cada estudante em cada módulo |
+| PROGRESSO_MODULO | usuario_id (FK), modulo_id (FK), status, atualizado_em | Situação de cada estudante em cada módulo (não iniciado, em andamento ou concluído) |
 | DESAFIO | id (PK), trilha_id (FK), titulo, cenario, enunciado, nivel_bloom | Problema prático de uma trilha, com nível da taxonomia de Bloom |
 | CRITERIO | id (PK), desafio_id (FK), descricao, tipo (teste ou uso_critico), peso | Item de avaliação de um desafio, que pode ser um teste automático ou um critério de uso crítico da IA |
 | ATRIBUICAO | id (PK), turma_id (FK), desafio_id (FK), prazo | Disponibilização de um desafio a uma turma, com prazo |
-| ENTREGA | id (PK), atribuicao_id (FK), estudante_id (FK), especificacao, codigo, status, enviada_em | Solução enviada por um estudante para uma atribuição |
+| ENTREGA | id (PK), atribuicao_id (FK), estudante_id (FK), especificacao, codigo, status (rascunho, enviada ou finalizada), enviada_em | Solução de um estudante para uma atribuição |
 | RESULTADO_CRITERIO | entrega_id (FK), criterio_id (FK), atendido, comentario | Resultado de cada critério em uma entrega, com comentário de feedback |
 | INTERACAO_TUTOR | id (PK), entrega_id (FK), nivel_dica (1 a 3), pergunta, resposta, tokens, criada_em | Registro de cada dica pedida ao tutor durante uma entrega |
 | REGISTRO_DIARIO | id (PK), entrega_id (FK), sugestao_ia, decisao (aceitou, adaptou ou descartou), justificativa | Entrada do diário de decisões sobre uma sugestão da IA |
-| COTA | id (PK), turma_id (FK), limite_tokens_turma, limite_por_estudante, periodo | Teto de uso da turma e limite individual, conforme a regra do RF17 |
+| COTA | id (PK), turma_id (FK), limite_tokens_turma, limite_por_estudante, periodo | Teto mensal de uso da turma e limite individual, conforme a regra do RF17. Há uma cota por turma e por período |
 | USO_MODELO | id (PK), usuario_id (FK), turma_id (FK), tokens, data | Consumo de modelos de linguagem por usuário e turma, usado para conferir os limites da COTA |
 
 ## 7. Design e prototipação
@@ -393,25 +393,27 @@ Quanto à acessibilidade, o protótipo busca contraste suficiente entre texto e 
 
 Toda a interface e o conteúdo estão em português do Brasil. Os termos técnicos que costumam aparecer em inglês, como token, prompt e embedding, têm explicação em um glossário acessível no módulo (RNF01). Adotamos linguagem simples nas mensagens, indicando sempre o que o usuário pode fazer a seguir, especialmente em estados de bloqueio, como a tela de desafio antes de a especificação ser enviada.
 
-O conteúdo do protótipo é fictício. As trilhas, módulos e o desafio "Triagem automática de chamados de suporte" (trilha 2) foram escritos para a demonstração. A inteligência artificial e a correção automática são simuladas: as respostas do tutor, a execução do código e os resultados dos testes são dados pré-definidos, e nenhum modelo de linguagem real é chamado. O propósito é mostrar o fluxo de interação e a organização da informação, e não a qualidade da IA.
+O protótipo é de alta fidelidade e navegável, com identidade visual própria: fundo creme, verde-petróleo escuro como cor principal e amarelo como acento, que é também a cor do logo, em fonte sem serifa. O conteúdo é fictício. As trilhas, módulos e o desafio "Triagem automática de chamados de suporte" (trilha 2) foram escritos para a demonstração. A inteligência artificial e a correção automática são simuladas: as respostas do tutor, a execução do código e os resultados dos testes são dados pré-definidos, e nenhum modelo de linguagem real é chamado. O propósito é mostrar o fluxo de interação e a organização da informação, e não a qualidade da IA. Alguns fluxos alternativos descritos na seção 6, como cota esgotada ou entrega atrasada, não são demonstrados nas telas. O progresso fica salvo apenas no navegador.
 
 ### 7.2 Fluxo do estudante
 
 1. O estudante faz login, escolhe o perfil e aceita o termo de consentimento da LGPD (tela 01).
-2. Na tela inicial, vê a trilha atual, o progresso e os desafios com prazo (tela 02).
+2. Na tela inicial, vê a trilha atual, o progresso, a cota de IA restante e os desafios com prazo (tela 02).
 3. Abre um módulo curto e consulta o glossário (tela 03).
 4. Seleciona o desafio de triagem de chamados, lê o enunciado e escreve a especificação; o ambiente fica bloqueado até o envio (tela 04).
-5. No ambiente de execução, escreve e roda o código, pede dicas ao tutor e acompanha o consumo da cota (tela 05).
-6. Envia a entrega e vê o resultado dos testes, dos critérios de uso crítico e o feedback (tela 06).
-7. Registra no diário de decisões o que aceitou, adaptou ou descartou (tela 07).
+5. No ambiente de execução, roda o código, pede dicas ao tutor e acompanha o consumo da cota. Se pedir o código pronto, o tutor recusa e devolve uma pergunta (tela 05).
+6. Envia a entrega e vê a nota preliminar, os testes, os critérios de uso crítico e o feedback (tela 06).
+7. Registra no diário de decisões o que aceitou, adaptou ou descartou e só então finaliza a entrega (tela 07).
 
 ### 7.3 Fluxo do professor
 
 1. O professor faz login com o perfil de professor (tela 01).
 2. Em Turmas, consulta as turmas existentes e cria uma nova (tela 08).
-3. Atribui um desafio à turma, definindo o prazo (tela 09).
-4. Acompanha o painel, com o progresso por aluno e os conceitos com mais erros (tela 10).
+3. Atribui um desafio à turma, definindo o prazo e o nível máximo de dica (tela 09).
+4. Acompanha o painel da turma, com o progresso por aluno e os conceitos com mais erros (tela 10).
 5. Define o teto de cota da turma e o limite de cada estudante (tela 11).
+
+O monitor entra com o seu perfil e vê o mesmo painel, mas só para leitura.
 
 ### 7.4 Telas
 
@@ -419,67 +421,67 @@ O conteúdo do protótipo é fictício. As trilhas, módulos e o desafio "Triage
 
 ![Tela de login](../img/telas/01-login.png)
 
-A tela autentica o usuário e pede a escolha do perfil entre estudante, professor e monitor. O consentimento para o tratamento de dados pessoais é registrado aqui, cumprindo o RNF05. Atende ao UC01 e é o ponto de entrada dos dois fluxos.
+A tela pede a escolha do perfil entre estudante, professor e monitor, com e-mail e senha de demonstração já preenchidos. O consentimento para o uso dos dados de aprendizagem, conforme a LGPD, é uma caixa de seleção obrigatória, e o usuário pode revogá-lo depois (RNF05). Atende ao UC01 e é o ponto de entrada dos dois fluxos.
 
 #### Tela 02: Início do estudante
 
 ![Tela inicial do estudante](../img/telas/02-inicio.png)
 
-Mostra a trilha em andamento, o progresso e os desafios atribuídos com seus prazos, o que permite ao estudante decidir o que fazer na sessão. É a porta de entrada para módulos e desafios e atende ao UC02, no fluxo do estudante.
+Mostra a trilha em andamento com o progresso por módulo, a cota de IA restante do mês (tokens restantes de 50.000), um resumo da semana e os desafios atribuídos com seus prazos. Isso permite ao estudante decidir o que fazer em uma sessão curta. É a porta de entrada para módulos e desafios e atende ao UC02, no fluxo do estudante.
 
 #### Tela 03: Módulo
 
 ![Tela de módulo](../img/telas/03-modulo.png)
 
-Apresenta um módulo curto de leitura, com glossário para os termos técnicos em inglês. O texto é dividido em partes pequenas para caber em sessões curtas. Corresponde ao UC02 e aos requisitos RF04 e RNF01.
+Apresenta um módulo curto de leitura, de 18 minutos, com índice lateral e progresso salvo a cada seção. Os termos técnicos têm explicação em uma janela ao passar o mouse e em uma coluna de glossário. A tela fecha com uma checagem rápida. Corresponde ao UC02 e aos requisitos RF04 e RNF01.
 
 #### Tela 04: Especificação do desafio
 
 ![Tela de especificação](../img/telas/04-especificacao.png)
 
-Exibe o enunciado do desafio e um editor para a especificação. Enquanto ela não é enviada, a implementação permanece bloqueada, com a explicação do motivo. Atende aos casos de uso UC03 e UC04 e é a tela que materializa o desenvolvimento guiado por especificação.
+Exibe o cenário, o enunciado e as restrições do desafio, ao lado de um formulário de especificação com objetivo, entradas e saídas, critérios de aceitação e uso da IA. As abas Implementação, Resultado e Diário permanecem bloqueadas até que a especificação seja enviada. Atende aos casos de uso UC03 e UC04 e é a tela que materializa o desenvolvimento guiado por especificação.
 
 #### Tela 05: Ambiente de execução e tutor
 
 ![Tela de ambiente e tutor](../img/telas/05-ambiente-tutor.png)
 
-Reúne o editor de código, o resultado da execução e o painel do tutor, que oferece dicas em três níveis de profundidade. Um indicador mostra a cota individual usada. Atende aos UC05 e UC06; as respostas do modelo e do tutor são simuladas.
+Reúne o editor de código, um console de execução em ambiente isolado e o painel do tutor, que oferece dicas em três níveis: pergunta, pista e indicação concreta. Quando o estudante pede o código pronto, o tutor recusa e devolve uma pergunta. A cota aparece na barra lateral e no rodapé do console (tokens restantes de 50.000). Atende aos UC05 e UC06; as respostas do modelo e do tutor são simuladas.
 
 #### Tela 06: Resultado
 
 ![Tela de resultado](../img/telas/06-resultado.png)
 
-Mostra quais testes passaram, quais critérios de uso crítico foram atendidos e o comentário de feedback de cada um. O retorno é organizado por critério para indicar com clareza o que corrigir. Atende ao UC07. A correção é simulada com resultados pré-definidos.
+Mostra uma nota preliminar, os testes automáticos e os critérios de uso crítico da IA, cada um marcado como atendido, parcial ou não atendido, com peso e comentário. O retorno por critério indica com clareza o que corrigir. Atende ao UC07. A correção é simulada com resultados pré-definidos.
 
 #### Tela 07: Diário de decisões
 
 ![Tela do diário de decisões](../img/telas/07-diario.png)
 
-Permite ao estudante registrar, para cada sugestão da IA, se aceitou, adaptou ou descartou e a justificativa. A tela cumpre a função metacognitiva da proposta e atende ao UC08, fechando o fluxo do estudante.
+Lista as sugestões recebidas do modelo, do tutor e da avaliação. Para cada uma o estudante marca se aceitou, adaptou ou descartou e escreve a justificativa. O botão para finalizar a entrega só é liberado com todos os registros completos. A tela cumpre a função metacognitiva da proposta e atende ao UC08.
 
 #### Tela 08: Turmas
 
 ![Tela de turmas do professor](../img/telas/08-turmas.png)
 
-Lista as turmas do professor e oferece a criação de uma nova turma. É o ponto de partida do fluxo do professor e atende ao UC09.
+Lista as turmas do professor e abre, na imagem, a janela de criação de turma, com nome, disciplina, semestre e turno. A janela informa a cota padrão da nova turma. É o ponto de partida do fluxo do professor e atende ao UC09.
 
 #### Tela 09: Atribuir desafio
 
 ![Tela de atribuição de desafio](../img/telas/09-atribuir.png)
 
-O professor escolhe um desafio do banco, consulta seus critérios e define o prazo para a turma. A atribuição passa a aparecer na tela inicial dos estudantes. Atende ao UC10.
+Em três passos, o professor escolhe a turma, o desafio do banco e o prazo, e vê à direita um resumo com o número de estudantes que serão avisados e o nível máximo de dica. Atribuições ativas aparecem abaixo do resumo. Atende ao UC10.
 
 #### Tela 10: Painel da turma
 
 ![Tela do painel da turma](../img/telas/10-painel.png)
 
-Apresenta o progresso de cada aluno e os conceitos com mais erros, apoiando a decisão do professor sobre o que reforçar em aula. Também pode ser consultada pelo monitor. Atende ao UC11.
+Apresenta, para a turma Engenharia de Software, Turma A, indicadores de progresso, entregas e cota, a situação de cada estudante no desafio, o gráfico dos conceitos com mais erros e a lista de quem precisa de atenção. Apoia a decisão do professor sobre o que reforçar em aula. O monitor vê o mesmo painel em modo somente leitura. Atende ao UC11.
 
 #### Tela 11: Cota de uso
 
 ![Tela de cota de uso](../img/telas/11-cota.png)
 
-O professor define o teto de uso da turma e o limite de cada estudante, e acompanha o consumo. A tela implementa a regra do RF17 e do RNF07 e atende ao UC12.
+O professor ajusta o teto mensal da turma, o limite por estudante e o percentual de aviso, e acompanha o consumo do mês, a projeção e o uso diário. Um cálculo na tela confere se a soma dos limites cabe no teto e impede o salvamento se não couber. A tela implementa a regra do RF17 e do RNF07 e atende ao UC12.
 
 ## 8. Referências
 
