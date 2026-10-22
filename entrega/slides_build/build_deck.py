@@ -79,9 +79,12 @@ TOTAL = 13          # slides numerados do roteiro (os divisores não contam)
 
 CALLOUTS = {
     # tela: [(x, y, largura, altura) da área destacada, relativos à imagem (0 a 1)]
-    "04-especificacao": [(0.315, 0.238, 0.115, 0.058), (0.708, 0.352, 0.14, 0.05)],
-    "05-ambiente-tutor": [(0.737, 0.232, 0.236, 0.066), (0.737, 0.708, 0.236, 0.205), (0.008, 0.785, 0.155, 0.14)],
-    "10-painel": [(0.588, 0.232, 0.192, 0.168), (0.203, 0.626, 0.444, 0.078)],
+    # 04: (1) abas bloqueadas do stepper, (2) progresso "4/4 seções"
+    "04-especificacao": [(0.388, 0.184, 0.588, 0.07), (0.828, 0.29, 0.14, 0.042)],
+    # 05: (1) barra de níveis N1/N2/N3, (2) recusa "Sem respostas prontas", (3) cota na barra lateral
+    "05-ambiente-tutor": [(0.726, 0.236, 0.246, 0.05), (0.754, 0.62, 0.218, 0.198), (0.008, 0.756, 0.155, 0.17)],
+    # 10: (1) cartão "Precisam de atenção", (2) conceito com mais erro
+    "10-painel": [(0.587, 0.23, 0.192, 0.2), (0.198, 0.69, 0.35, 0.052)],
 }
 
 
@@ -277,8 +280,10 @@ def markers(slide, key, rect, which=None):
             continue
         x, y, w, h = ix + fx * iw, iy + fy * ih, fw * iw, fh * ih
         box(slide, x, y, w, h, line=MARK, lw=2.25, radius=0.06, name=f"Destaque {k}")
-        cx = x if fx + fw > 0.85 else x + w
-        marker(slide, k, cx, y)
+        if fx + fw > 0.85:   # perto da borda direita: marcador do lado de fora, à esquerda
+            marker(slide, k, x - 0.2, y + min(h / 2, 0.22))
+        else:
+            marker(slide, k, x + w, y)
 
 
 def legend_item(slide, n, x, y, w, title, desc=None, dark=False, d=0.32):
@@ -413,7 +418,7 @@ def s_cover(prs):
     text(s, M, 6.02, 5.6, 0.62, [[("Davi Guilherme  ·  Rafael Santos  ·  Pedro Yutaro", {"bold": True,
                                                                                          "color": DINK})],
                                "Equipe AgentLab"], size=13, color=DINK2, after=3)
-    browser(s, shot("01-login", dark=True), 6.55, 1.45, 6.02, dark=True, url="agentlab.app/entrar")
+    browser(s, shot("05-ambiente-tutor", dark=True), 6.55, 1.45, 6.02, dark=True, url="agentlab.app/desafio")
     notes(s, "Davi Guilherme",
           "Bom dia. Somos Davi, Rafael e Pedro e vamos apresentar o AgentLab, uma plataforma web que ensina "
           "estudantes da fase final de cursos de TI a integrar IA ao desenvolvimento de software com critério e "
@@ -824,7 +829,7 @@ def s_design(prs):
     rw = W - M - rx
     rows = [("languages", "Português e linguagem simples", "Glossário para os termos em inglês", None),
             ("accessibility", "Acessibilidade", "Contraste, rótulos e teclado, segundo a WCAG 2.1", None),
-            ("lock", "Especificação antes do código", "Implementação bloqueada (1) até as seções da especificação serem enviadas (2)", (1, 2)),
+            ("lock", "Especificação antes do código", "Abas bloqueadas (1) até enviar as 4 seções da especificação (2)", (1, 2)),
             ("flask-conical", "IA e correção simuladas", "Respostas, saída e testes são dados pré-definidos", None)]
     y = CT - 0.15
     rh = 1.1
