@@ -387,13 +387,17 @@ Os relacionamentos principais são os seguintes. Um professor (USUARIO) é respo
 
 ### 7.1 Decisões de design
 
-O protótipo foi pensado como uma sequência de telas navegáveis que reproduz os dois fluxos principais. A identidade visual adota um aspecto sóbrio de ferramenta de estudo e trabalho, com cores consistentes entre as telas e destaque para os elementos de ação. Procuramos manter pouca informação por tela, em linha com o uso em sessões curtas.
+O protótipo foi pensado como uma sequência de telas navegáveis que reproduz os dois fluxos principais. Em vez de inventar padrões de interface, a equipe partiu de bibliotecas de componentes e de produtos que o público-alvo já usa, de modo que as interações sejam familiares. A base de componentes é o shadcn/ui (variante new-york, sobre Radix UI), com blocos como o painel com barra lateral recolhível e a tela de login dividida, e o Magic UI para detalhes de animação, como o contador numérico dos indicadores. Os gráficos usam o Recharts, as transições usam a biblioteca Motion, e a tipografia é a Geist, com Geist Mono para código. O realce do editor segue a paleta GitHub Dark.
 
-Quanto à acessibilidade, o protótipo busca contraste suficiente entre texto e fundo, tamanhos de fonte legíveis, rótulos visíveis nos campos e elementos que possam ser alcançados pelo teclado. Esses cuidados seguem a WCAG 2.1 (W3C, 2018), mas a conformidade completa no nível AA depende de testes com tecnologia assistiva, e por isso o RNF04 ficou como desejável.
+Cada tela tem uma referência de produto declarada no arquivo REFERENCIAS_DESIGN.md do protótipo. O login se inspira em páginas de entrada da Vercel e do Linear. A tela inicial, em trilha vertical com sequência de dias, lembra o Brilliant, o Duolingo e o Codecademy. O módulo usa a leitura guiada do Brilliant e o sumário lateral com glossário da documentação da Stripe. A especificação segue o passo a passo de onboarding da Vercel e do Linear. O ambiente de execução se baseia no Replit e no GitHub Codespaces, e o painel do tutor, no GitHub Copilot Chat e no Cursor. O resultado lembra a lista de verificações do GitHub Actions, o diário lembra o formulário de revisão de pull request do GitHub, e a atribuição de desafio se espelha no checkout da Stripe, com formulário e resumo fixo. As turmas seguem a grade de projetos da Vercel, o painel parte do bloco dashboard-01 do shadcn/ui, e a cota se apoia nas páginas de uso da Vercel e da OpenAI. A equipe não conseguiu usar o catálogo do Mobbin, que exige plano pago, e por isso as referências são produtos públicos e os blocos oficiais do shadcn/ui.
+
+A identidade visual é clara por padrão, com o azul ultramarino como cor principal e Geist como fonte, e há um modo escuro, ativado por um botão no cabeçalho, pensado para quem estuda à noite. Procuramos manter pouca informação por tela, em linha com o uso em sessões curtas. A troca de perfil, o reinício da demonstração e a saída ficam no rodapé da barra lateral.
+
+Quanto à acessibilidade, o protótipo busca contraste suficiente entre texto e fundo, tamanhos de fonte legíveis, rótulos visíveis nos campos e elementos que possam ser alcançados pelo teclado. Esses cuidados seguem a WCAG 2.1 (W3C, 2018) e os componentes do Radix UI, que trazem suporte a teclado e a leitores de tela, mas a conformidade completa no nível AA depende de testes com tecnologia assistiva, e por isso o RNF04 ficou como desejável. O modo escuro também ajuda quem tem sensibilidade à luz.
 
 Toda a interface e o conteúdo estão em português do Brasil. Os termos técnicos que costumam aparecer em inglês, como token, prompt e embedding, têm explicação em um glossário acessível no módulo (RNF01). Adotamos linguagem simples nas mensagens, indicando sempre o que o usuário pode fazer a seguir, especialmente em estados de bloqueio, como a tela de desafio antes de a especificação ser enviada.
 
-O protótipo é de alta fidelidade e navegável, com identidade visual própria: fundo creme, verde-petróleo escuro como cor principal e amarelo como acento, que é também a cor do logo, em fonte sem serifa. O conteúdo é fictício. As trilhas, módulos e o desafio "Triagem automática de chamados de suporte" (trilha 2) foram escritos para a demonstração. A inteligência artificial e a correção automática são simuladas: as respostas do tutor, a execução do código e os resultados dos testes são dados pré-definidos, e nenhum modelo de linguagem real é chamado. O propósito é mostrar o fluxo de interação e a organização da informação, e não a qualidade da IA. Alguns fluxos alternativos descritos na seção 6, como cota esgotada ou entrega atrasada, não são demonstrados nas telas. O progresso fica salvo apenas no navegador.
+O protótipo é de alta fidelidade e navegável. O conteúdo é fictício. As trilhas, módulos e o desafio "Triagem automática de chamados de suporte" (trilha 2) foram escritos para a demonstração. A inteligência artificial e a correção automática são simuladas: as respostas do tutor, a execução do código e os resultados dos testes são dados pré-definidos, e nenhum modelo de linguagem real é chamado. O propósito é mostrar o fluxo de interação e a organização da informação, e não a qualidade da IA. Alguns fluxos alternativos descritos na seção 6, como cota esgotada ou entrega atrasada, não são demonstrados nas telas. O progresso fica salvo apenas no navegador.
 
 ### 7.2 Fluxo do estudante
 
@@ -421,67 +425,69 @@ O monitor entra com o seu perfil e vê o mesmo painel, mas só para leitura.
 
 ![Tela de login](../img/telas/01-login.png)
 
-A tela pede a escolha do perfil entre estudante, professor e monitor, com e-mail e senha de demonstração já preenchidos. O consentimento para o uso dos dados de aprendizagem, conforme a LGPD, é uma caixa de seleção obrigatória, e o usuário pode revogá-lo depois (RNF05). Atende ao UC01 e é o ponto de entrada dos dois fluxos.
+A tela é dividida em duas partes. À esquerda, o formulário pede a escolha do perfil entre estudante, professor e monitor, com e-mail e senha de demonstração já preenchidos. À direita, uma vitrine escura mostra um trecho de código e uma dica do tutor, antecipando a proposta. O consentimento para o uso pedagógico dos dados, conforme a LGPD, é uma caixa de seleção obrigatória, e o usuário pode revogá-lo depois (RNF05). Atende ao UC01 e é o ponto de entrada dos dois fluxos.
 
 #### Tela 02: Início do estudante
 
 ![Tela inicial do estudante](../img/telas/02-inicio.png)
 
-Mostra a trilha em andamento com o progresso por módulo, a cota de IA restante do mês (tokens restantes de 50.000), um resumo da semana e os desafios atribuídos com seus prazos. Isso permite ao estudante decidir o que fazer em uma sessão curta. É a porta de entrada para módulos e desafios e atende ao UC02, no fluxo do estudante.
+Mostra a trilha em andamento como um caminho vertical de módulos, com o módulo atual em destaque e o botão para continuar, além da sequência de dias de estudo e da cota de IA do mês (tokens restantes de 50.000), também visível na barra lateral. Abaixo aparecem os desafios atribuídos com seus prazos. Isso permite ao estudante decidir o que fazer em uma sessão curta. É a porta de entrada para módulos e desafios e atende ao UC02, no fluxo do estudante.
 
 #### Tela 03: Módulo
 
 ![Tela de módulo](../img/telas/03-modulo.png)
 
-Apresenta um módulo curto de leitura, de 18 minutos, com índice lateral e progresso salvo a cada seção. Os termos técnicos têm explicação em uma janela ao passar o mouse e em uma coluna de glossário. A tela fecha com uma checagem rápida. Corresponde ao UC02 e aos requisitos RF04 e RNF01.
+Apresenta um módulo curto de leitura, de 18 minutos, com índice lateral que marca a seção atual e o progresso salvo a cada seção. Os termos técnicos têm explicação em uma janela ao passar o mouse e em uma coluna de glossário. O código de exemplo aparece em bloco escuro com botão de cópia, e a tela fecha com uma checagem rápida. Corresponde ao UC02 e aos requisitos RF04 e RNF01.
 
 #### Tela 04: Especificação do desafio
 
 ![Tela de especificação](../img/telas/04-especificacao.png)
 
-Exibe o cenário, o enunciado e as restrições do desafio, ao lado de um formulário de especificação com objetivo, entradas e saídas, critérios de aceitação e uso da IA. As abas Implementação, Resultado e Diário permanecem bloqueadas até que a especificação seja enviada. Atende aos casos de uso UC03 e UC04 e é a tela que materializa o desenvolvimento guiado por especificação.
+Exibe o cenário, o enunciado e as restrições do desafio, ao lado de um formulário de especificação em etapas (objetivo, entradas e saídas, critérios de aceitação e uso da IA), com indicador de seções preenchidas. No alto, quatro abas mostram o andamento do desafio: Implementação, Resultado e Diário aparecem bloqueadas até que a especificação seja enviada. Atende aos casos de uso UC03 e UC04 e é a tela que materializa o desenvolvimento guiado por especificação.
 
 #### Tela 05: Ambiente de execução e tutor
 
 ![Tela de ambiente e tutor](../img/telas/05-ambiente-tutor.png)
 
-Reúne o editor de código, um console de execução em ambiente isolado e o painel do tutor, que oferece dicas em três níveis: pergunta, pista e indicação concreta. Quando o estudante pede o código pronto, o tutor recusa e devolve uma pergunta. A cota aparece na barra lateral e no rodapé do console (tokens restantes de 50.000). Atende aos UC05 e UC06; as respostas do modelo e do tutor são simuladas.
+Reúne o editor de código escuro, um console de execução em ambiente isolado (sandbox, sem rede) e o painel do tutor. O tutor oferece dicas em três níveis, pergunta, pista e indicação concreta, e cada dica indica o custo em tokens. Quando o estudante pede o código pronto, o tutor recusa e devolve uma pergunta. A cota aparece na barra lateral e no rodapé do console (tokens restantes de 50.000). A Figura 8 mostra a mesma tela no modo escuro. Atende aos UC05 e UC06; as respostas do modelo e do tutor são simuladas.
+
+![Tela 05 em modo escuro](../img/telas/05-ambiente-tutor-dark.png)
 
 #### Tela 06: Resultado
 
 ![Tela de resultado](../img/telas/06-resultado.png)
 
-Mostra uma nota preliminar, os testes automáticos e os critérios de uso crítico da IA, cada um marcado como atendido, parcial ou não atendido, com peso e comentário. O retorno por critério indica com clareza o que corrigir. Atende ao UC07. A correção é simulada com resultados pré-definidos.
+Mostra a nota preliminar em um anel, um resumo com testes aprovados, critérios de uso crítico atendidos e tokens gastos, e duas listas: os testes automáticos e os critérios de uso crítico da IA, cada um marcado como atendido, parcial ou não atendido, com peso e comentário. O retorno por critério indica com clareza o que corrigir. Atende ao UC07. A correção é simulada com resultados pré-definidos.
 
 #### Tela 07: Diário de decisões
 
 ![Tela do diário de decisões](../img/telas/07-diario.png)
 
-Lista as sugestões recebidas do modelo, do tutor e da avaliação. Para cada uma o estudante marca se aceitou, adaptou ou descartou e escreve a justificativa. O botão para finalizar a entrega só é liberado com todos os registros completos. A tela cumpre a função metacognitiva da proposta e atende ao UC08.
+Lista as sugestões recebidas do modelo, do tutor e da avaliação. Para cada uma o estudante escolhe entre aceitei, adaptei e descartei e escreve a justificativa. Um cartão lateral mostra quantos registros já foram completos e só libera o botão para finalizar a entrega quando todos estão prontos. A tela cumpre a função metacognitiva da proposta e atende ao UC08.
 
 #### Tela 08: Turmas
 
 ![Tela de turmas do professor](../img/telas/08-turmas.png)
 
-Lista as turmas do professor e abre, na imagem, a janela de criação de turma, com nome, disciplina, semestre e turno. A janela informa a cota padrão da nova turma. É o ponto de partida do fluxo do professor e atende ao UC09.
+Lista as turmas do professor em cartões com progresso, número de desafios e cota usada, e abre, na imagem, a janela de criação de turma, com nome, disciplina, semestre e turno. A janela informa a cota padrão da nova turma. É o ponto de partida do fluxo do professor e atende ao UC09.
 
 #### Tela 09: Atribuir desafio
 
 ![Tela de atribuição de desafio](../img/telas/09-atribuir.png)
 
-Em três passos, o professor escolhe a turma, o desafio do banco e o prazo, e vê à direita um resumo com o número de estudantes que serão avisados e o nível máximo de dica. Atribuições ativas aparecem abaixo do resumo. Atende ao UC10.
+O professor escolhe a turma, o desafio do catálogo e o prazo, e vê à direita um resumo fixo com o número de estudantes que serão avisados, o nível máximo de dica e a exigência do diário. Atribuições ativas aparecem abaixo do resumo. Atende ao UC10.
 
 #### Tela 10: Painel da turma
 
 ![Tela do painel da turma](../img/telas/10-painel.png)
 
-Apresenta, para a turma Engenharia de Software, Turma A, indicadores de progresso, entregas e cota, a situação de cada estudante no desafio, o gráfico dos conceitos com mais erros e a lista de quem precisa de atenção. Apoia a decisão do professor sobre o que reforçar em aula. O monitor vê o mesmo painel em modo somente leitura. Atende ao UC11.
+Apresenta, para a turma Engenharia de Software, Turma A, quatro indicadores (progresso médio, entregas finalizadas, estudantes que precisam de atenção e cota usada), a situação de cada estudante no desafio, um gráfico de barras dos conceitos com mais erros e a lista de quem precisa de atenção. Apoia a decisão do professor sobre o que reforçar em aula. O monitor vê o mesmo painel em modo somente leitura. Atende ao UC11.
 
 #### Tela 11: Cota de uso
 
 ![Tela de cota de uso](../img/telas/11-cota.png)
 
-O professor ajusta o teto mensal da turma, o limite por estudante e o percentual de aviso, e acompanha o consumo do mês, a projeção e o uso diário. Um cálculo na tela confere se a soma dos limites cabe no teto e impede o salvamento se não couber. A tela implementa a regra do RF17 e do RNF07 e atende ao UC12.
+O professor ajusta o teto mensal da turma, o limite por estudante e o percentual de aviso, e acompanha o consumo do mês, a projeção e o uso diário em um gráfico. Um cálculo na tela confere se a soma dos limites cabe no teto e impede o salvamento se não couber. A tela implementa a regra do RF17 e do RNF07 e atende ao UC12.
 
 ## 8. Referências
 
