@@ -73,7 +73,7 @@ EY_Y, TI_Y, SUB_Y = 0.62, 0.86, 1.58   # sobrelinha, título, linha de apoio
 CT = 2.15           # topo do conteúdo
 CB = 6.85           # base do conteúdo
 
-TEXT = ENTREGA / "texto" / "slides_v2.md"
+TEXT = ENTREGA / "texto" / "slides_v3.md"
 
 # ---------------------------------------------------------------- helpers
 def rgb(h):
@@ -334,61 +334,67 @@ def add_sections(prs, sections):
             etree.SubElement(lst, f"{{{P14}}}sldId", id=ids[i])
 
 
-# ================================================================= texto (slides_v2.md)
+# ================================================================= texto (slides_v3.md)
+import re
+import unicodedata
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().strip()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
 def parse_slides(path=TEXT):
-    """Lê os blocos '## Slide N' (para no primeiro '---' depois deles, antes dos opcionais)."""
-    import re
+    """Lê os blocos '## Slide N' até o primeiro '---' depois deles."""
     raw = path.read_text(encoding="utf-8")
-    body = raw.split("## Slide 1", 1)[1]
-    body = "## Slide 1" + body.split("\n---", 1)[0]
+    body = "## Slide 1" + raw.split("## Slide 1", 1)[1].split("\n---", 1)[0]
     slides = []
     for blk in re.split(r"\n(?=## Slide \d+)", body.strip()):
-        num = int(re.match(r"## Slide (\d+)", blk).group(1))
-        d = {"num": num, "topics": []}
+        d = {"num": int(re.match(r"## Slide (\d+)", blk).group(1)), "topics": []}
         cur = None
         for line in blk.splitlines()[1:]:
-            m = re.match(r"- (Tipo|Etiqueta|Título|Tópicos|Imagem|Notas):\s*(.*)$", line)
+            m = re.match(r"- (Tipo|Layout sugerido|Etiqueta|Título|Tópicos|Imagem|Notas):\s*(.*)$", line)
             if m:
-                cur = m.group(1)
-                val = m.group(2).strip()
-                if cur == "Tópicos":
-                    continue
-                d[cur] = "" if val.startswith("(nenhum") else val
+                cur, val = m.group(1), m.group(2).strip()
+                if cur != "Tópicos":
+                    d[cur] = "" if val.startswith("(nenhum") else val
             elif cur == "Tópicos" and line.strip().startswith("- "):
                 d["topics"].append(line.strip()[2:].strip())
-        img = d.get("Imagem", "")
-        d["img"] = None if not img or img.startswith("nenhuma") else ENTREGA / "img" / img.split()[0]
+        d["imgs"] = [ENTREGA / "img" / p for p in re.findall(r"((?:telas|modelagem)/[\w.-]+\.png)", d.get("Imagem", ""))]
+        d["img"] = d["imgs"][0] if d["imgs"] else None
+        d["layout"] = norm(d.get("Layout sugerido") or d.get("Tipo"))
         slides.append(d)
     return slides
 
 
 def put_notes(slide, d):
-    """Notas exatamente como no arquivo; só quebra a linha depois de 'Fala: Nome.'"""
-    import re
     n = d.get("Notas", "")
     m = re.match(r"(Fala: [^.]+\.)\s*(.*)$", n, re.S)
     slide.notes_slide.notes_text_frame.text = f"{m.group(1)}\n\n{m.group(2)}" if m else n
 
 
+def split_label(t):
+    if ": " in t:
+        a, b = t.split(": ", 1)
+        return a, b
+    return None, t
+
+
 # ================================================================= medida de texto
 def _font_file(bold):
-    for c in (["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
-               "/Library/Fonts/Arial Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"] if bold else
-              ["/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "C:/Windows/Fonts/arial.ttf",
-               "/Library/Fonts/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"]):
-        if pathlib.Path(c).exists():
-            return c
-    return None
+    cands = (["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
+              "/Library/Fonts/Arial Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"] if bold else
+             ["/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "C:/Windows/Fonts/arial.ttf",
+              "/Library/Fonts/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"])
+    return next((c for c in cands if pathlib.Path(c).exists()), None)
 
 
 def text_w(t, size, bold=False):
-    """Largura em polegadas de uma linha em Arial (Liberation Sans tem as mesmas métricas)."""
     from PIL import ImageFont
     f = _font_file(bold)
     if not f:
         return len(t) * size * (0.58 if bold else 0.53) / 72
-    font = ImageFont.truetype(f, 200)
-    return font.getlength(t) / 200 * size / 72
+    return ImageFont.truetype(f, 200).getlength(t) / 200 * size / 72
 
 
 def fit_size(lines, width, start, floor, bold=False):
@@ -398,204 +404,604 @@ def fit_size(lines, width, start, floor, bold=False):
     return size
 
 
-# ================================================================= layouts
+# ================================================================= imagens geradas (gradientes, perspectiva)
+def gradient_png(name, c1, c2, dots=True):
+    path = CACHE / f"grad-{name}-{c1}-{c2}.png"
+    if path.exists():
+        return path
+    import numpy as np
+    w, h = 1920, 1080
+    a = np.array([int(c1[i:i + 2], 16) for i in (0, 2, 4)], float)
+    b = np.array([int(c2[i:i + 2], 16) for i in (0, 2, 4)], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    t = np.clip((xx / w * 0.65 + yy / h * 0.35), 0, 1)[..., None]
+    img = Image.fromarray((a * (1 - t) + b * t).astype("uint8"), "RGB").convert("RGBA")
+    if dots:
+        layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(layer)
+        for y in range(15, h, 30):
+            for x in range(15, w, 30):
+                dr.ellipse([x - 1.3, y - 1.3, x + 1.3, y + 1.3], fill=(255, 255, 255, 26))
+        img = Image.alpha_composite(img, layer)
+    img.convert("RGB").save(path, quality=92)
+    return path
+
+
+def framed_png(src, dark=False, width=2000):
+    """Tela dentro de uma moldura de navegador, como PNG (para perspectiva e sobreposição)."""
+    sc = Image.open(src).convert("RGB")
+    pad, bar, r = 14, 72, 30
+    iw = width - 2 * pad
+    ih = round(iw * sc.height / sc.width)
+    h = bar + ih + pad
+    frame = Image.new("RGBA", (width, h), (0, 0, 0, 0))
+    mask = Image.new("L", (width, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, width - 1, h - 1], r, fill=255)
+    base = Image.new("RGBA", (width, h), "#" + (DCARD if dark else "FFFFFF"))
+    dr = ImageDraw.Draw(base)
+    dot = "#4A4E5A" if dark else "#D3D6DD"
+    for i in range(3):
+        dr.ellipse([36 + i * 36, bar / 2 - 10, 56 + i * 36, bar / 2 + 10], fill=dot)
+    pw = int(width * 0.36)
+    dr.rounded_rectangle([(width - pw) / 2, 16, (width + pw) / 2, bar - 16], 18,
+                         fill="#23252D" if dark else "#F1F3F7")
+    base.paste(sc.resize((iw, ih), Image.LANCZOS), (pad, bar))
+    dr.rounded_rectangle([0, 0, width - 1, h - 1], r, outline="#2E313B" if dark else "#D9DCE3", width=3)
+    frame.paste(base, (0, 0), mask)
+    return frame
+
+
+def perspective_png(src, side="left", dark=False):
+    """Moldura em perspectiva (gira em torno do eixo vertical) com sombra. side: lado que fica mais perto."""
+    import numpy as np
+    key = f"persp-{pathlib.Path(src).stem}-{side}-{int(dark)}-{int(pathlib.Path(src).stat().st_mtime)}.png"
+    path = CACHE / key
+    if path.exists():
+        return path
+    im = framed_png(src, dark)
+    w, h = im.size
+    k = 0.085  # quanto o lado distante encolhe
+    far_x = w * 0.90
+    if side == "left":
+        dst = [(0, 0), (far_x, h * k), (far_x, h * (1 - k)), (0, h)]
+    else:
+        dst = [(w - far_x, h * k), (w, 0), (w, h), (w - far_x, h * (1 - k))]
+    src_pts = [(0, 0), (w, 0), (w, h), (0, h)]
+    A, B = [], []
+    for (x, y), (u, v) in zip(dst, src_pts):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
+        B += [u, v]
+    coeffs = np.linalg.solve(np.array(A, float), np.array(B, float))
+    m = 120
+    warped = im.transform((w, h), Image.PERSPECTIVE, tuple(coeffs), Image.BICUBIC)
+    canvas = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
+    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).polygon([(x + m, y + m + 45) for x, y in dst], fill=(5, 8, 25, 120))
+    sh = sh.filter(ImageFilter.GaussianBlur(40))
+    canvas = Image.alpha_composite(canvas, sh)
+    canvas.alpha_composite(warped, (m, m))
+    canvas.save(path)
+    return path
+
+
+def crop_png(src, box, name):
+    path = CACHE / f"crop-{name}-{int(pathlib.Path(src).stat().st_mtime)}.png"
+    with Image.open(src) as im:
+        W0, H0 = im.size
+        x, y, w, h = box
+        c = im.crop((int(x * W0), int(y * H0), int((x + w) * W0), int((y + h) * H0)))
+        c.save(path)
+        return path, c.width / c.height
+
+
+# ================================================================= peças comuns
 PROFILE = {"Aluno": PRI, "Professor": TUTOR}
-ICONS = {  # um ícone por tópico (escolha visual; o texto vem do arquivo)
-    2: ["graduation-cap", "circle-help", "book-x"],
-    3: ["trending-up", "school", "compass"],
+ICONS = {
     4: ["lightbulb", "laptop", "puzzle"],
     5: ["graduation-cap", "presentation", "users"],
-    6: ["hammer", "lightbulb", "layout-dashboard"],
-    7: ["notebook-pen", "code-xml", "list-checks"],
-    8: ["hammer", "anchor", "layers"],
-    9: ["message-square-quote", "pyramid", "globe"],
-    10: ["log-in", "graduation-cap", "presentation"],
-    11: ["languages", "shield-check", "gauge"],
-    27: ["users", "plug", "messages-square"],
+    7: ["hammer", "anchor", "layers", "message-square-quote", "pyramid", "globe"],
+    8: ["graduation-cap", "presentation", "shield-check"],
+    22: ["users", "plug", "messages-square"],
 }
-TITLE_PT = 44
+# detalhe ampliado (x, y, largura, altura relativos à imagem)
+DETAIL = {
+    "03-modulo": (0.35, 0.30, 0.43, 0.43),      # dica do glossário sobre "tokens"
+    "10-painel": (0.19, 0.60, 0.46, 0.385),     # conceitos com mais erro
+    "der": (0.295, 0.625, 0.25, 0.205),         # ENTREGA e ligações
+}
 
 
-def page_no(slide, n, dark=False):
-    text(slide, W - M - 1.0, 7.0, 1.0, 0.25, f"{n}", size=10, font=MONO, color=DINK2 if dark else "A3A7B3",
-         align="r", name="Número")
+def page_no(slide, n, dark=False, x=None):
+    text(slide, W - M - 1.0 if x is None else x, 7.0, 1.0, 0.25, f"{n}", size=10, font=MONO,
+         color="9DA3B4" if dark else "A3A7B3", align="l" if x is not None else "r", name="Número")
 
 
-def eyebrow(slide, label, x, y, dark=False, w=8):
-    text(slide, x, y, w, 0.28, label.upper(), size=11, font=MONO, bold=True, color=DPRI if dark else PRI,
-         spc=1.5, name="Etiqueta")
+def eyebrow(slide, label, x, y, color=PRI, w=8):
+    if label:
+        text(slide, x, y, w, 0.28, label.upper(), size=11, font=MONO, bold=True, color=color, spc=1.5,
+             name="Etiqueta")
 
 
-def chip(slide, label, x, y):
-    color = PROFILE.get(label, PRI)
+def chip(slide, label, x, y, fill=None, color="FFFFFF", h=0.4):
+    fill = fill or PROFILE.get(label, PRI)
     w = text_w(label.upper(), 11, True) * 1.25 + 0.5
-    c = box(slide, x, y, w, 0.4, fill=color, radius=0.2, name="Perfil")
-    text(slide, 0, 0, 0, 0, label.upper(), size=11, font=MONO, bold=True, color="FFFFFF", align="c",
-         anchor="m", shape=c, spc=1.2)
+    c = box(slide, x, y, w, h, fill=fill, radius=h / 2, name="Perfil")
+    text(slide, 0, 0, 0, 0, label.upper(), size=11, font=MONO, bold=True, color=color, align="c", anchor="m",
+         shape=c, spc=1.2)
     return w
 
 
-def topic_rows(slide, topics, icons, x, y, w, size, row_h, dark=False, badge=0.7):
-    for k, t in enumerate(topics):
-        ry = y + k * row_h
-        if icons:
-            icon_badge(slide, icons[k], x, ry, badge, fill=DLINE if dark else PRI_SOFT,
-                       color=DPRI if dark else PRI)
-            tx = x + badge + 0.35
-        else:
-            tx = x
-        text(slide, tx, ry, w - (tx - x), badge, t, size=size, color=DINK if dark else INK, anchor="m",
-             name=f"Tópico {k + 1}")
+def title(slide, t, x=M, y=TI_Y, w=CW, h=0.85, size=40, color=INK, **kw):
+    return text(slide, x, y, w, h, t, size=size, bold=True, color=color, spc=-1, name="Título", **kw)
 
 
-def l_cover(prs, d):
-    s = dark_slide(prs, "cover")
-    sub, names, course = (d["topics"] + ["", "", ""])[:3]
-    picture(s, HERE / "assets" / "logo-mark.png", M, 1.75, 0.66, 0.66, name="Marca AgentLab")
-    text(s, M, 2.6, 6.3, 1.2, d["Título"], size=72, bold=True, color=DINK, spc=-2, name="Título")
-    text(s, M, 3.85, 5.6, 1.0, sub, size=24, color=DINK2, spacing=1.05)
-    text(s, M, 5.75, 6.0, 0.8, [[(names, {"bold": True, "color": DINK})], course], size=14, color=DINK2,
-         after=4)
-    if d["img"]:
-        browser(s, d["img"], 7.35, 2.05, 5.22, dark=True, url="agentlab.app")
+def solid_slide(prs, color):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    bg(s, color)
     return s
 
 
-def l_content(prs, d):
-    s = light_slide(prs)
-    eyebrow(s, d.get("Etiqueta", ""), M, EY_Y)
-    text(s, M, TI_Y, CW, 0.85, d["Título"], size=TITLE_PT, bold=True, spc=-1, name="Título")
-    icons = ICONS.get(d["num"])
-    topics = d["topics"][:3]
+def image_slide(prs, png):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    bg(s, DBG)
+    picture(s, png, 0, 0, W, H, name="Fundo")
+    return s
+
+
+def frame_shapes(slide, path, x, y, w, dark=False, h_max=None):
+    """Moldura de navegador com formas; recorta a imagem embaixo se passar de h_max (sangria)."""
+    bar, pad = 0.34, 0.06
+    iw = w - 2 * pad
+    ih = iw / img_ratio(path)
+    vis = ih if h_max is None else min(ih, h_max - bar)
+    fh = bar + vis + (pad if h_max is None or vis == ih else 0.5)
+    box(slide, x, y, w, fh, fill=DCARD if dark else CARD, line="2E313B" if dark else "D9DCE3", radius=0.14,
+        shade=dict(blur=30, dist=10, alpha=30 if dark else 16), name="Moldura do navegador")
+    for i in range(3):
+        box(slide, x + 0.18 + i * 0.17, y + bar / 2 - 0.05, 0.1, 0.1, fill="4A4E5A" if dark else "D3D6DD",
+            kind=MSO_SHAPE.OVAL)
+    pw = min(3.0, w * 0.36)
+    pill = box(slide, x + (w - pw) / 2, y + 0.075, pw, bar - 0.15, fill="23252D" if dark else "F1F3F7",
+               radius=0.09)
+    text(slide, 0, 0, 0, 0, "agentlab.app", size=8.5, font=MONO, color=DINK2 if dark else INK2, align="c",
+         anchor="m", shape=pill)
+    crop = None if vis == ih else (0, 0, 0, 1 - vis / ih)
+    picture(slide, path, x + pad, y + bar, iw, vis, crop=crop, name="Tela do protótipo")
+    return x + pad, y + bar, iw, ih
+
+
+def line(slide, x1, y1, x2, y2, color, width=1.5):
+    from pptx.enum.shapes import MSO_CONNECTOR
+    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, I(x1), I(y1), I(x2), I(y2))
+    c.line.color.rgb = rgb(color)
+    c.line.width = Pt(width)
+    return c
+
+
+def detail_zoom(slide, path, rect, crop_box, key, cx, cy, cw, dark=False):
+    """Destaca crop_box na imagem (rect = área da imagem) e mostra o recorte ampliado no cartão em (cx, cy)."""
+    ix, iy, iw, ih = rect
+    fx, fy, fw, fh = crop_box
+    hx, hy, hw, hh = ix + fx * iw, iy + fy * ih, fw * iw, fh * ih
+    png, ratio = crop_png(path, crop_box, key)
+    ch = cw / ratio
+    pad = 0.1
+    # ligações (desenhadas antes, ficam por baixo)
+    line(slide, hx + hw, hy, cx, cy, PRI, 1.25)
+    line(slide, hx + hw, hy + hh, cx, cy + ch + 2 * pad, PRI, 1.25)
+    box(slide, hx, hy, hw, hh, line=PRI, lw=2.25, radius=0.05, name="Área ampliada")
+    box(slide, cx, cy, cw + 2 * pad, ch + 2 * pad, fill=DCARD if dark else CARD, line=PRI, lw=2.25,
+        radius=0.12, shade=dict(blur=26, dist=8, alpha=22), name="Detalhe")
+    picture(slide, png, cx + pad, cy + pad, cw, ch, name="Detalhe ampliado")
+    return ch + 2 * pad
+
+
+# ================================================================= layouts
+def l_capa(prs, d):
+    s = dark_slide(prs, "cover")
+    sub, names, course = (d["topics"] + ["", "", ""])[:3]
+    picture(s, HERE / "assets" / "logo-mark.png", M, 1.7, 0.66, 0.66, name="Marca AgentLab")
+    title(s, d["Título"], M, 2.55, 6.3, 1.2, size=76, color=DINK)
+    text(s, M, 3.85, 5.5, 1.0, sub, size=24, color=DINK2, spacing=1.05)
+    text(s, M, 5.75, 6.0, 0.8, [[(names, {"bold": True, "color": DINK})], course], size=14, color=DINK2, after=4)
     if d["img"]:
-        # tópicos em cima, tela "subindo" da borda inferior
-        avail = CW - 0.85
-        size = fit_size(topics, avail, 22, 18)
-        topic_rows(s, topics, icons, M, 2.05, CW, size, 0.66, badge=0.5)
-        bw = 10.2
-        bx = (W - bw) / 2
-        by = 4.25
-        bar, pad = 0.34, 0.07
-        iw = bw - 2 * pad
-        ih = iw / img_ratio(d["img"])
-        visible = H - (by + bar)
-        box(s, bx, by, bw, H - by + 0.4, fill=CARD, line="D9DCE3", radius=0.14,
-            shade=dict(blur=30, dist=8, alpha=16), name="Moldura do navegador")
-        for i in range(3):
-            box(s, bx + 0.18 + i * 0.17, by + bar / 2 - 0.05, 0.1, 0.1, fill="D3D6DD", kind=MSO_SHAPE.OVAL)
-        pill = box(s, bx + (bw - 3.0) / 2, by + 0.075, 3.0, bar - 0.15, fill="F1F3F7", radius=0.09)
-        text(s, 0, 0, 0, 0, "agentlab.app", size=8.5, font=MONO, color=INK2, align="c", anchor="m", shape=pill)
-        picture(s, d["img"], bx + pad, by + bar, iw, visible, crop=(0, 0, 0, 1 - visible / ih),
-                name="Tela do protótipo")
-    else:
-        avail = CW - 1.05
-        size = fit_size(topics, avail, 28, 20)
-        row_h = 1.12
-        block = (len(topics) - 1) * row_h + 0.7
-        y0 = 2.0 + (6.85 - 2.0 - block) / 2
-        topic_rows(s, topics, icons, M, y0, CW, size, row_h)
-        page_no(s, d["num"])
-        return s
+        frame_shapes(s, d["img"], 7.45, 2.1, 5.12, dark=True)
+    return s
+
+
+def l_citacao(prs, d):
+    s = solid_slide(prs, BG)
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"], size=28, h=0.5)
+    q, rest = d["topics"][0], d["topics"][1:]
+    text(s, M - 0.1, 1.55, 1.6, 1.8, "\u201C", size=200, bold=True, color=PRI, name="Aspas")
+    size = 40
+    while size > 30 and text_w(q, size, True) > 2 * 10.3:
+        size -= 1
+    text(s, M + 1.35, 2.2, 10.4, 2.0, q, size=size, bold=True, spc=-0.8, spacing=1.0, name="Citação")
+    y = 4.75
+    box(s, M + 1.35, y - 0.25, 10.4, 0.015, fill=LINE)
+    for k, t in enumerate(rest):
+        text(s, M + 1.35, y + k * 0.62, 10.4, 0.5, t, size=22, color=INK2, anchor="m", name=f"Tópico {k + 2}")
     page_no(s, d["num"])
     return s
 
 
-def l_diagram(prs, d):
-    s = light_slide(prs)
-    lw = 3.25
-    eyebrow(s, d.get("Etiqueta", ""), M, EY_Y, w=lw + 0.5)
-    text(s, M, 1.0, lw, 2.0, d["Título"], size=38, bold=True, spc=-1, spacing=0.95, name="Título")
-    if d["topics"]:
-        text(s, M, 3.05, lw, 1.6, d["topics"][0], size=18, color=INK2, spacing=1.1, name="Frase")
-    cx = M + lw + 0.35
-    cy, cw, ch = 0.5, W - 0.5 - cx, 6.45
-    card(s, cx, cy, cw, ch, radius=0.18)
-    img = d["img"]
+def l_numero(prs, d):
+    s = image_slide(prs, gradient_png("num", PRI, L.get("brand-ink", "2238B8"), dots=True))
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y, color="C9D3FF")
+    title(s, d["Título"], color="FFFFFF")
+    items = [split_label(t) for t in d["topics"][:3]]
+    n = len(items)
+    gap = 0.5
+    colw = (CW - gap * (n - 1)) / n
+    bigs = []
+    for lab, _ in items:
+        m = re.match(r"^(\D*?)\s*(\d.*)$", lab or "")
+        bigs.append((m.group(1).strip(), m.group(2)) if m else ("", lab or ""))
+    size = fit_size([b for _, b in bigs], colw - 0.1, 120, 60, bold=True)
+    for k, ((pre, big), (_, cap)) in enumerate(zip(bigs, items)):
+        x = M + k * (colw + gap)
+        if pre:
+            text(s, x, 2.95, colw, 0.5, pre, size=24, bold=True, color="C9D3FF", name="Prefixo")
+        text(s, x, 3.35, colw, size / 72 * 1.25, big, size=size, bold=True, color="FFFFFF", spc=-3,
+             name="Número grande")
+        text(s, x, 3.45 + size / 72 * 1.2, colw - 0.2, 1.4, cap, size=22, color="E3E8FF", spacing=1.1,
+             name="Legenda")
+        if k:
+            box(s, x - gap / 2, 3.0, 0.012, 3.5, fill="7E92F0")
+    page_no(s, d["num"], dark=True)
+    return s
+
+
+def l_comparacao(prs, d):
+    s = solid_slide(prs, "FFFFFF")
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"])
+    items = [split_label(t) for t in d["topics"]]
+    left, right = items[:-1], items[-1]
+    lw = 6.0
+    y0, gap = 2.25, 0.3
+    ch = (4.5 - gap * (len(left) - 1)) / len(left)
+    icons = ICONS.get(d["num"], [])
+    for k, (lab, rest) in enumerate(left):
+        y = y0 + k * (ch + gap)
+        box(s, M, y, lw, ch, fill=BG, radius=0.16, name="Cartão")
+        if k < len(icons):
+            icon_badge(s, icons[k], M + 0.35, y + (ch - 0.66) / 2, 0.66, fill="FFFFFF", color=INK2)
+        text(s, M + 1.3, y, lw - 1.55, ch, [[(lab + ":", {"bold": True, "size": 22})] if lab else [],
+                                           [(rest, {"size": 18, "color": INK2})]], anchor="m", after=4,
+             spacing=1.05)
+    rx = M + lw + 0.4
+    rw = W - M - rx
+    box(s, rx, y0, rw, 4.5, fill=PRI, radius=0.2, shade=dict(blur=30, dist=10, alpha=25), name="Destaque")
+    if len(icons) >= 3:
+        icon(s, icons[2], "FFFFFF", rx + 0.5, y0 + 0.5, 0.7)
+    lab, rest = right
+    text(s, rx + 0.5, y0 + 1.5, rw - 1.0, 0.9, lab or "", size=48, bold=True, color="FFFFFF", spc=-1.5)
+    text(s, rx + 0.5, y0 + 2.5, rw - 1.0, 1.7, rest, size=24, color="E3E8FF", spacing=1.1)
+    page_no(s, d["num"])
+    return s
+
+
+def l_grade(prs, d):
+    s = solid_slide(prs, BG)
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"])
+    items = d["topics"]
+    n = len(items)
+    cols = 3 if n in (3, 6) else min(n, 4)
+    rows = (n + cols - 1) // cols
+    gap = 0.35
+    cw = (CW - gap * (cols - 1)) / cols
+    top = 2.2
+    ch = (6.75 - top - gap * (rows - 1)) / rows
+    tints = [(PRI_SOFT, PRI), (TUTOR_SOFT, TUTOR), (OK_SOFT, OK)]
+    icons = ICONS.get(d["num"], [])
+    for k, t in enumerate(items):
+        x = M + (k % cols) * (cw + gap)
+        y = top + (k // cols) * (ch + gap)
+        soft, strong = tints[k % 3]
+        box(s, x, y, cw, ch, fill=soft, radius=0.22, name="Cartão")
+        if k < len(icons):
+            d0 = 1.2
+            box(s, x + 0.45, y + 0.5, d0, d0, fill=strong, kind=MSO_SHAPE.OVAL)
+            icon(s, icons[k], "FFFFFF", x + 0.45 + d0 * 0.24, y + 0.5 + d0 * 0.24, d0 * 0.52)
+        text(s, x + 0.45, y + ch - 1.55, cw - 0.9, 1.2, t, size=fit_size([t], 2 * (cw - 0.9), 26, 20, True),
+             bold=True, color=INK, anchor="b", spacing=1.0, spc=-0.4)
+    page_no(s, d["num"])
+    return s
+
+
+def l_passos(prs, d):
+    s = dark_slide(prs, "section")
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y, color=DPRI)
+    title(s, d["Título"], color=DINK, size=44)
+    steps = []
+    for t in d["topics"][:4]:
+        m = re.match(r"^(\d+)[.)]\s*(.*)$", t)
+        steps.append((m.group(1), m.group(2)) if m else (str(len(steps) + 1), t))
+    n = len(steps)
+    colw = CW / n
+    cy = 3.55
+    dd = 1.05
+    line(s, M + colw / 2, cy, M + colw * (n - 0.5), cy, "3A4B9C", 3)
+    for k, (num, t) in enumerate(steps):
+        cx = M + colw * k + colw / 2
+        c = box(s, cx - dd / 2, cy - dd / 2, dd, dd, fill=DPRI if k == n - 1 else DBG, line=DPRI, lw=3,
+                kind=MSO_SHAPE.OVAL, name=f"Passo {num}")
+        text(s, 0, 0, 0, 0, num, size=32, bold=True, color=DBG if k == n - 1 else DINK, align="c", anchor="m",
+             shape=c)
+        text(s, cx - colw / 2 + 0.2, cy + 0.85, colw - 0.4, 1.4, t, size=22, color=DINK, align="c",
+             spacing=1.05, name=f"Texto {num}")
+    page_no(s, d["num"], dark=True)
+    return s
+
+
+def l_duas_colunas(prs, d):
+    s = solid_slide(prs, "FFFFFF")
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"])
+    items = [split_label(t) for t in d["topics"]]
+    half = (len(items) + 1) // 2
+    gap = 0.6
+    colw = (CW - gap) / 2
+    top, rh = 2.15, 1.5
+    icons = ICONS.get(d["num"], [])
+    for k, (lab, rest) in enumerate(items):
+        col, row = divmod(k, half)
+        x = M + col * (colw + gap)
+        y = top + row * rh
+        box(s, x, y, colw, 0.012, fill=LINE)
+        if k < len(icons):
+            icon(s, icons[k], PRI, x, y + 0.42, 0.5)
+        text(s, x + 0.8, y + 0.28, colw - 0.8, 1.0, [[(lab or "", {"bold": True, "size": 24, "spc": -0.4})],
+                                                    [(rest, {"size": 18, "color": INK2})]], after=3,
+             spacing=1.05)
+    page_no(s, d["num"])
+    return s
+
+
+def l_icones(prs, d):
+    s = solid_slide(prs, PRI_SOFT)
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"])
+    items = [split_label(t) for t in d["topics"][:4]]
+    n = len(items)
+    colw = CW / n
+    icons = ICONS.get(d["num"], [])
+    cols = [PRI, TUTOR, OK]
+    for k, (lab, rest) in enumerate(items):
+        cx = M + colw * k + colw / 2
+        dd = 1.5
+        box(s, cx - dd / 2, 2.35, dd, dd, fill=cols[k % 3], kind=MSO_SHAPE.OVAL,
+            shade=dict(blur=20, dist=6, alpha=18))
+        if k < len(icons):
+            icon(s, icons[k], "FFFFFF", cx - dd * 0.27, 2.35 + dd * 0.23, dd * 0.54)
+        text(s, cx - colw / 2 + 0.25, 4.15, colw - 0.5, 0.55, lab or "", size=28, bold=True, align="c", spc=-0.5)
+        text(s, cx - colw / 2 + 0.25, 4.8, colw - 0.5, 1.4, rest, size=19, color=INK2, align="c", spacing=1.1)
+    page_no(s, d["num"])
+    return s
+
+
+def _diagram_crop(img):
+    from PIL import ImageOps
     with Image.open(img) as im:
-        from PIL import ImageOps
-        g = im.convert("L")
-        bb = ImageOps.invert(g).getbbox() or (0, 0, im.width, im.height)
+        bb = ImageOps.invert(im.convert("L")).getbbox() or (0, 0, im.width, im.height)
         iwp, ihp = im.size
     l, t, r, b = max(0, bb[0] - 20), max(0, bb[1] - 20), min(iwp, bb[2] + 20), min(ihp, bb[3] + 20)
-    ratio = (r - l) / (b - t)
-    pad = 0.22
+    return (l / iwp, t / ihp, 1 - r / iwp, 1 - b / ihp), (r - l) / (b - t), (l, t, r, b, iwp, ihp)
+
+
+def l_diagrama(prs, d, with_detail=False):
+    s = solid_slide(prs, BG)
+    title(s, d["Título"], y=0.5, size=30, h=0.6)
+    img = d["img"]
+    crop, ratio, (l, t, r, b, iwp, ihp) = _diagram_crop(img)
+    cx, cy = M - 0.3, 1.3
+    cw, ch = (W - 2 * (M - 0.3)) if not with_detail else 8.9, 5.85
+    card(s, cx, cy, cw, ch, radius=0.18)
+    pad = 0.2
     iw, ih = cw - 2 * pad, (cw - 2 * pad) / ratio
     if ih > ch - 2 * pad:
         ih = ch - 2 * pad
         iw = ih * ratio
-    picture(s, img, cx + (cw - iw) / 2, cy + (ch - ih) / 2, iw, ih,
-            crop=(l / iwp, t / ihp, 1 - r / iwp, 1 - b / ihp), name="Diagrama")
+    ix, iy = cx + (cw - iw) / 2, cy + (ch - ih) / 2
+    picture(s, img, ix, iy, iw, ih, crop=crop, name="Diagrama")
+    if with_detail:
+        key = pathlib.Path(img).stem
+        fx, fy, fw, fh = DETAIL.get(key, (0.4, 0.4, 0.2, 0.2))
+        # DETAIL é relativo à imagem inteira; converte para a área recortada
+        cl, ctop = l / iwp, t / ihp
+        sw, shh = (r - l) / iwp, (b - t) / ihp
+        rel = ((fx - cl) / sw, (fy - ctop) / shh, fw / sw, fh / shh)
+        dx = cx + cw + 0.35
+        dw = W - 0.45 - dx - 0.2
+        dh = dw / (fw * iwp / (fh * ihp)) + 0.2
+        detail_zoom(s, img, (ix, iy, iw, ih), rel, key, dx, cy + (ch - dh) / 2, dw)
     page_no(s, d["num"])
     return s
 
 
-def l_section(prs, d):
-    s = dark_slide(prs, "section")
-    chip(s, d.get("Etiqueta", ""), M, 2.75)
-    text(s, M, 3.35, CW, 1.4, d["Título"], size=54, bold=True, color=DINK, spc=-1.5, name="Título")
-    page_no(s, d["num"], dark=True)
+def l_tela_cheia(prs, d):
+    s = solid_slide(prs, DBG)
+    p = d["img"]
+    r = img_ratio(p)
+    if r < W / H:
+        vis = (W / r - H) / (W / r)
+        picture(s, p, 0, 0, W, H, crop=(0, 0, 0, vis), name="Tela do protótipo")
+    else:
+        picture(s, p, 0, 0, W, H, name="Tela do protótipo")
+    lab = d.get("Etiqueta", "")
+    tw = text_w(d["Título"], 26, True)
+    cw = text_w(lab.upper(), 11, True) * 1.25 + 0.5
+    pw = 0.3 + cw + 0.25 + tw + 0.4
+    py = H - 0.45 - 0.86
+    box(s, M - 0.3, py, pw, 0.86, fill="141720", radius=0.43, shade=dict(blur=30, dist=8, alpha=40),
+        name="Chip do título")
+    chip(s, lab, M - 0.3 + 0.22, py + 0.23)
+    text(s, M - 0.3 + 0.22 + cw + 0.25, py, tw + 0.3, 0.86, d["Título"], size=26, bold=True, color="FFFFFF",
+         anchor="m", spc=-0.5, name="Título")
     return s
 
 
-def l_screen(prs, d):
-    s = light_slide(prs)
+def l_tela_inclinada(prs, d, variant=0):
+    lab = d.get("Etiqueta", "")
+    c1, c2 = (PRI, TUTOR) if variant % 2 == 0 else ("1B1E3D", PRI)
+    s = image_slide(prs, gradient_png(f"tilt{variant % 2}", c1, c2))
+    side = "left" if variant % 2 == 0 else "right"
+    png = perspective_png(d["img"], side=side)
+    with Image.open(png) as im:
+        r = im.width / im.height
+    pw = 9.6
+    ph = pw / r
+    tx = M if side == "left" else W - M - 3.6
+    px = W - pw + 0.5 if side == "left" else -0.5
+    picture(s, png, px, (H - ph) / 2 + 0.25, pw, ph, name="Tela em perspectiva")
+    chip(s, lab, tx, 2.6, fill="FFFFFF", color=PROFILE.get(lab, PRI))
+    text(s, tx, 3.2, 3.6, 2.0, d["Título"], size=fit_size(d["Título"].split(), 3.5, 44, 30, True), bold=True,
+         color="FFFFFF", spc=-1, spacing=0.95, name="Título")
+    page_no(s, d["num"], dark=True, x=None if side == "left" else M)
+    return s
+
+
+def l_tela_destaque(prs, d, variant=0):
+    s = solid_slide(prs, BG if variant % 2 == 0 else "FFFFFF")
+    lab = d.get("Etiqueta", "")
+    w0 = chip(s, lab, M, 0.55)
+    text(s, M + w0 + 0.25, 0.43, 8, 0.64, d["Título"], size=30, bold=True, anchor="m", spc=-0.6, name="Título")
+    bw = 8.2
+    rect = frame_shapes(s, d["img"], M, 1.5, bw)
+    key = pathlib.Path(d["img"]).stem
+    cb = DETAIL.get(key, (0.35, 0.35, 0.3, 0.3))
+    dx = M + bw + 0.45
+    dw = W - 0.45 - dx - 0.2
+    dh_est = dw / (cb[2] * 1440 / (cb[3] * 900)) + 0.2
+    detail_zoom(s, d["img"], rect, cb, key, dx, 1.5 + (rect[3] + 0.4 - dh_est) / 2, dw)
+    page_no(s, d["num"])
+    return s
+
+
+def l_tela_moldura(prs, d, variant=0):
+    s = solid_slide(prs, BG if variant % 2 == 0 else "FFFFFF")
     bw = 9.95
-    bx = W - 0.45 - bw
     bar, pad = 0.34, 0.06
     fh = bar + (bw - 2 * pad) / img_ratio(d["img"]) + pad
     by = (H - fh) / 2
-    sx = 0.6
-    lw = bx - sx - 0.25
-    chip(s, d.get("Etiqueta", ""), sx, by + 0.05)
-    size = 28
-    while size > 22 and max(text_w(wd, size, True) for wd in d["Título"].split()) > lw:
-        size -= 1
+    right = variant % 2 == 0
+    bx = W - 0.45 - bw if right else 0.45
+    sx = 0.6 if right else bx + bw + 0.3
+    lw = (bx - sx - 0.25) if right else (W - 0.5 - sx)
+    lab = d.get("Etiqueta", "")
+    chip(s, lab, sx, by + 0.05)
+    size = fit_size(d["Título"].split(), lw, 30, 22, True)
     text(s, sx, by + 0.7, lw, 2.4, d["Título"], size=size, bold=True, spc=-0.6, spacing=0.95, name="Título")
-    browser(s, d["img"], bx, by, bw, url="agentlab.app")
+    frame_shapes(s, d["img"], bx, by, bw)
     text(s, sx, 7.0, 1.0, 0.25, str(d["num"]), size=10, font=MONO, color="A3A7B3", name="Número")
     return s
 
 
-def l_closing(prs, d):
+def l_duas_telas(prs, d):
+    s = dark_slide(prs, "section")
+    lab = d.get("Etiqueta", "")
+    chip(s, lab, M, 0.6)
+    title(s, d["Título"], y=1.15, size=40, color=DINK)
+    imgs = d["imgs"] + [d["img"]] * (2 - len(d["imgs"]))
+    a = framed_png(imgs[0], dark=False)
+    b = framed_png(imgs[1], dark=True)
+    pa, pb = CACHE / f"frame-a-{imgs[0].stem}.png", CACHE / f"frame-b-{imgs[1].stem}.png"
+    a.save(pa)
+    b.save(pb)
+    w1 = 6.6
+    h1 = w1 * a.height / a.width
+    picture(s, pa, M, 2.2, w1, h1, name="Tela modo claro")
+    bx2, by2 = W - M - w1, 2.2 + 0.8
+    box(s, bx2, by2, w1, w1 * b.height / b.width, fill=DBG, radius=0.14,
+        shade=dict(blur=40, dist=12, alpha=55), name="Sombra")
+    picture(s, pb, bx2, by2, w1, w1 * b.height / b.width, name="Tela modo escuro")
+    page_no(s, d["num"], dark=True, x=M)
+    return s
+
+
+def l_tela_lado(prs, d):
+    s = solid_slide(prs, BG)
+    lab = d.get("Etiqueta", "")
+    col = PROFILE.get(lab, PRI)
+    pw = 4.3
+    box(s, 0, 0, pw, H, fill=col, name="Painel de cor")
+    chip(s, lab, M, 2.7, fill="FFFFFF", color=col)
+    text(s, M, 3.3, pw - M - 0.3, 2.2, d["Título"], size=fit_size(d["Título"].split(), pw - M - 0.4, 46, 30, True),
+         bold=True, color="FFFFFF", spc=-1, spacing=0.95, name="Título")
+    frame_shapes(s, d["img"], pw + 0.55, 0.9, W - pw - 0.55 + 1.2, h_max=H - 0.9)
+    page_no(s, d["num"], dark=True, x=M)
+    return s
+
+
+def l_encerramento(prs, d):
     s = dark_slide(prs, "section")
     lw = 6.6
-    text(s, M, 0.9, lw, 1.6, d["Título"], size=TITLE_PT, bold=True, color=DINK, spc=-1, spacing=0.95,
-         name="Título")
+    title(s, d["Título"], M, 0.9, lw, 1.6, size=44, color=DINK, spacing=0.95)
     topics = d["topics"][:3]
     size = fit_size(topics, lw - 1.05, 24, 18)
-    topic_rows(s, topics, ICONS.get(d["num"]), M, 3.05, lw, size, 1.05, dark=True)
+    for k, t in enumerate(topics):
+        y = 3.05 + k * 1.05
+        ic = ICONS.get(d["num"], [None] * 3)[k]
+        if ic:
+            icon_badge(s, ic, M, y, 0.7, fill=DLINE, color=DPRI)
+        text(s, M + 1.05, y, lw - 1.05, 0.7, t, size=size, color=DINK, anchor="m", name=f"Tópico {k + 1}")
     if d["img"]:
-        browser(s, d["img"], 7.75, 2.2, W - M - 7.75, dark=True, url="agentlab.app")
+        frame_shapes(s, d["img"], 7.75, 2.2, W - M - 7.75, dark=True)
     page_no(s, d["num"], dark=True)
     return s
 
 
-LAYOUTS = {"capa": l_cover, "conteúdo": l_content, "diagrama": l_diagram, "seção": l_section,
-           "tela": l_screen, "encerramento": l_closing}
+def l_conteudo(prs, d):  # reserva: título + até 3 tópicos
+    s = solid_slide(prs, BG)
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"], size=44)
+    for k, t in enumerate(d["topics"][:3]):
+        text(s, M, 2.8 + k * 1.0, CW, 0.7, t, size=fit_size(d["topics"][:3], CW, 28, 20), anchor="m")
+    page_no(s, d["num"])
+    return s
+
+
+LAYOUTS = {
+    "capa": l_capa, "citacao": l_citacao, "numero-grande": l_numero, "comparacao": l_comparacao,
+    "grade": l_grade, "3-passos": l_passos, "duas-colunas": l_duas_colunas, "icones": l_icones,
+    "diagrama-cheio": l_diagrama, "diagrama": l_diagrama,
+    "diagrama-com-destaque": lambda p, d: l_diagrama(p, d, with_detail=True),
+    "tela-cheia": l_tela_cheia, "tela-inclinada": l_tela_inclinada, "tela-com-destaque": l_tela_destaque,
+    "tela-moldura": l_tela_moldura, "tela": l_tela_moldura, "duas-telas": l_duas_telas, "tela-lado": l_tela_lado,
+    "tela-sangrando": l_tela_lado, "encerramento": l_encerramento, "conteudo": l_conteudo,
+}
+VARIANTS = {"tela-inclinada", "tela-com-destaque", "tela-moldura"}
 
 
 def build():
+    import inspect
     prs = Presentation()
     prs.slide_width, prs.slide_height = I(W), I(H)
     apply_theme(prs)
     prs.core_properties.title = "AgentLab"
     prs.core_properties.author = "Davi Guilherme, Rafael Santos e Pedro Yutaro"
     prs.core_properties.subject = "Informática Aplicada à Educação I"
-    data = parse_slides()
-    groups, cur = [], None
-    for i, d in enumerate(data):
-        kind = d.get("Tipo", "conteúdo")
-        s = LAYOUTS[kind](prs, d)
+    seen = {}
+    groups = []
+    for i, d in enumerate(parse_slides()):
+        fn = LAYOUTS.get(d["layout"], l_conteudo)
+        if d["layout"] in VARIANTS:
+            v = seen.get(d["layout"], 0)
+            seen[d["layout"]] = v + 1
+            s = fn(prs, d, variant=v)
+        else:
+            s = fn(prs, d)
         put_notes(s, d)
-        name = {"capa": "Abertura", "seção": d.get("Título"), "encerramento": "Encerramento"}.get(kind)
-        if name or cur is None:
-            cur = (name or "Problema e proposta", [])
-            groups.append(cur)
-        elif kind == "diagrama" or kind == "conteúdo":
-            if groups[-1][0] in ("Abertura",):
-                cur = ("Problema e proposta", [])
-                groups.append(cur)
-        cur[1].append(i)
+        tipo = norm(d.get("Tipo"))
+        sec = {"capa": "Abertura", "conteudo": "Problema e proposta", "diagrama": "Modelagem",
+               "tela": "Protótipo", "encerramento": "Encerramento"}.get(tipo, "Outros")
+        if not groups or groups[-1][0] != sec:
+            groups.append((sec, []))
+        groups[-1][1].append(i)
     add_sections(prs, groups)
     prs.save(OUT)
     print(f"ok: {OUT}  ({len(prs.slides)} slides; paleta: {PAL_SRC})")
