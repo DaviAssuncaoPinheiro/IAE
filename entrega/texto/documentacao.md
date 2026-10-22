@@ -260,7 +260,7 @@ O modelo possui quinze entidades. Usuários vinculam-se a turmas por MATRICULA, 
 
 ### 7.1 Decisões de design
 
-O protótipo é de alta fidelidade e navegável. Os componentes de interface derivam da biblioteca aberta Untitled UI React, utilizada com a anatomia original e com adaptação apenas dos tokens visuais, e o tom da interação toma como referência o aplicativo Headspace: fundo areia, cor principal laranja-pêssego, formas arredondadas, linguagem simples ("plano", "uso da IA") e uma única ação principal por tela. Cada tela do desafio indica a etapa em curso (Plano, Código, Resultado e Diário), e as etapas seguintes permanecem bloqueadas até a conclusão da anterior. Toda a interface está em português, com glossário para termos técnicos (RNF01), e foram observados contraste e navegação por teclado, conforme a WCAG 2.1 (W3C, 2018). Há também modo escuro. A inteligência artificial, a execução do código e a correção são simuladas com dados pré-definidos, e nenhum modelo real é chamado; fluxos alternativos como cota esgotada e entrega atrasada não são demonstrados.
+O protótipo é de alta fidelidade e navegável. Os componentes de interface derivam da biblioteca aberta Untitled UI React, utilizada com a anatomia original e com adaptação apenas dos tokens visuais, e o tom da interação toma como referência o aplicativo Headspace: fundo areia, cor principal laranja-pêssego, formas arredondadas, linguagem simples ("plano", "uso da IA") e uma única ação principal por tela. Cada tela do desafio indica a etapa em curso (Plano, Código, Resultado e Diário), e as etapas seguintes permanecem bloqueadas até a conclusão da anterior. Toda a interface está em português, com glossário para termos técnicos (RNF01), e foram observados contraste e navegação por teclado, conforme a WCAG 2.1 (W3C, 2018). Há também modo escuro.
 
 ### 7.2 Fluxos de interação
 
@@ -331,6 +331,18 @@ Indicadores da turma, estudantes que precisam de ajuda e conceitos com mais erro
 ![Tela 11: uso da IA (UC12)](../img/telas/11-cota.png)
 
 Consumo do mês e definição do teto da turma e do limite por estudante, com verificação da soma.
+
+### 7.4 Limitações do protótipo
+
+O protótipo é navegável e de alta fidelidade, mas não é um sistema funcional. Os itens a seguir são simulados com dados pré-definidos:
+
+- **Tutor de IA:** as dicas e as recusas de fornecer código são respostas escritas previamente. Nenhum modelo de linguagem é chamado.
+- **Execução de código:** o resultado exibido no console é fixo.
+- **Correção automática:** a nota, os testes e os critérios de uso responsável da IA são valores definidos antecipadamente.
+- **Dados:** usuários, turmas, painel e consumo de IA são fictícios, e o progresso fica salvo apenas no navegador.
+- **Fluxos alternativos:** situações como cota esgotada e entrega atrasada, descritas na seção 6, não aparecem nas telas.
+
+O objetivo do protótipo é demonstrar o fluxo de interação e a organização da informação, não a qualidade das respostas da IA. A integração com um modelo de linguagem real é um dos próximos passos do projeto.
 
 ## 8. Referências
 
