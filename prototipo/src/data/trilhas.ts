@@ -38,10 +38,10 @@ export const moduloAtual = {
 };
 
 export const glossario: Record<string, string> = {
-  token: 'Pedaço de texto que o modelo processa (em média, ¾ de uma palavra em português). Custos e limites de contexto são medidos em tokens.',
-  'prompt de sistema': 'Instrução fixa enviada antes da mensagem do usuário. Define papel, regras e formato da resposta.',
-  'json schema': 'Especificação formal da estrutura de um JSON: campos obrigatórios, tipos e valores permitidos (enum).',
-  temperatura: 'Parâmetro que controla a aleatoriedade da resposta. Valores próximos de 0 deixam a saída mais previsível.',
-  alucinação: 'Quando o modelo produz uma informação plausível, porém falsa ou fora do que foi pedido.',
-  'few-shot': 'Técnica de incluir poucos exemplos de entrada e saída no prompt para mostrar o padrão esperado.',
+  Token: 'Pedaço de texto que o modelo processa (em média, ¾ de uma palavra em português). Custos e limites de contexto são medidos em tokens.',
+  'Prompt de sistema': 'Instrução fixa enviada antes da mensagem do usuário. Define papel, regras e formato da resposta.',
+  'JSON Schema': 'Especificação formal da estrutura de um JSON: campos obrigatórios, tipos e valores permitidos (enum).',
+  Temperatura: 'Parâmetro que controla a aleatoriedade da resposta. Valores próximos de 0 deixam a saída mais previsível.',
+  Alucinação: 'Quando o modelo produz uma informação plausível, porém falsa ou fora do que foi pedido.',
+  'Few-shot': 'Técnica de incluir poucos exemplos de entrada e saída no prompt para mostrar o padrão esperado.',
 };

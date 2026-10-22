@@ -21,11 +21,11 @@ export function Logo({ claro = false, compacto = false }: { claro?: boolean; com
   );
 }
 
-export function Barra({ valor, cor = 'bg-brand', trilho = 'bg-sunken', altura = 'h-2', rotulo }: { valor: number; cor?: string; trilho?: string; altura?: string; rotulo?: string }) {
+export function Barra({ valor, cor = 'bg-brand', trilho = 'bg-sunken', altura = 'h-2', rotulo, corHex }: { valor: number; cor?: string; trilho?: string; altura?: string; rotulo?: string; corHex?: string }) {
   const v = Math.max(0, Math.min(1, valor));
   return (
     <div className={`w-full overflow-hidden rounded-full ${trilho} ${altura}`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={rotulo}>
-      <div className={`h-full rounded-full ${cor} transition-[width] duration-700 ease-out`} style={{ width: `${v * 100}%` }} />
+      <div className={`h-full rounded-full ${cor} transition-[width] duration-700 ease-out`} style={{ width: `${v * 100}%`, background: corHex }} />
     </div>
   );
 }
@@ -91,7 +91,7 @@ export function Toast() {
   return (
     <div aria-live="polite" className="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2">
       {toast && (
-        <div key={toast.id} className="flex items-center gap-2.5 rounded-xl bg-ink-900 px-4 py-3 text-sm font-medium text-white shadow-modal animate-pop">
+        <div key={toast.id} data-toast className="flex items-center gap-2.5 rounded-xl bg-ink-900 px-4 py-3 text-sm font-medium text-white shadow-modal animate-pop">
           <CheckCircle2 className="h-[18px] w-[18px] text-marker" aria-hidden />
           {toast.texto}
         </div>

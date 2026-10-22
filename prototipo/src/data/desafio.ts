@@ -120,13 +120,13 @@ export const dicas: Dica[] = [
     nivel: 1,
     rotulo: 'Pergunta',
     texto:
-      'Na última execução, o chamado #4823 voltou com prioridade “urgentíssima”. O que no seu código garante que um valor assim seja barrado antes de chegar ao sistema de chamados?',
+      'O chamado #4823 voltou com prioridade “urgentíssima”. O que no seu código impede que um valor assim chegue ao sistema de chamados?',
   },
   {
     nivel: 2,
     rotulo: 'Pista',
     texto:
-      'Você mesmo listou os valores permitidos na especificação, em “Entradas e saídas”. Compare a resposta do modelo com essa lista: hoje essa comparação não acontece em nenhum ponto do fluxo.',
+      'Você listou os valores permitidos na especificação, em “Entradas e saídas”. Hoje a resposta do modelo não é comparada com essa lista em nenhum ponto do fluxo.',
   },
   {
     nivel: 3,
@@ -137,7 +137,7 @@ export const dicas: Dica[] = [
 ];
 
 export const respostaRecusa =
-  'Não vou escrever a solução por você: a decisão de como validar é parte do que você está aprendendo, e é ela que vai para o seu diário. Mas posso ajudar a chegar lá. Se o modelo errar a prioridade de um chamado crítico, qual seria o impacto para o cliente? Que verificação evitaria isso?';
+  'Não vou escrever a solução por você: decidir como validar faz parte do aprendizado e vai para o seu diário. Pense comigo: se o modelo errar a prioridade de um chamado crítico, qual o impacto para o cliente? Que verificação evitaria isso?';
 
 export const respostaGenerica =
   'Boa pergunta. Antes de responder, me diga: o que você espera que aconteça nesse caso, e o que a sua especificação diz sobre ele? Comparar as duas coisas costuma mostrar o caminho.';

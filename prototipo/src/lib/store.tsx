@@ -107,18 +107,19 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       primeira.current = false;
       return;
     }
+    // Grava imediatamente (nada se perde ao recarregar); o indicador "Salvando…" é só feedback visual.
+    const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    try {
+      window.localStorage.setItem(CHAVE, JSON.stringify({ ...estado, salvoEm: agora }));
+    } catch {
+      /* armazenamento indisponível: segue só em memória */
+    }
     setSalvando(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      try {
-        window.localStorage.setItem(CHAVE, JSON.stringify({ ...estado, salvoEm: agora }));
-      } catch {
-        /* armazenamento indisponível: segue só em memória */
-      }
       setSalvando(false);
       setEstado((e) => (e.salvoEm === agora ? e : { ...e, salvoEm: agora }));
-    }, 650);
+    }, 600);
     return () => window.clearTimeout(timer.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify({ ...estado, salvoEm: null })]);

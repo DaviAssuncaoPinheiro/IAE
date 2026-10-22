@@ -43,6 +43,7 @@
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
   .marker-hl { background: linear-gradient(104deg, transparent 0.6%, #F6C453 2%, #F6C453 96%, transparent 98%); background-size: 100% 42%; background-repeat: no-repeat; background-position: 0 88%; padding: 0 0.1em; }
   .dot-grid { background-image: radial-gradient(rgba(246,196,83,0.16) 1px, transparent 1px); background-size: 22px 22px; }
+  code, pre, textarea.font-mono, .font-mono { font-variant-ligatures: none; }
   .scroll-thin { scrollbar-width: thin; scrollbar-color: #C4BBA7 transparent; }
   .scroll-dark { scrollbar-width: thin; scrollbar-color: #3A404B transparent; }
 }
