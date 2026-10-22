@@ -353,7 +353,7 @@ def parse_slides(path=TEXT):
         d = {"num": int(re.match(r"## Slide (\d+)", blk).group(1)), "topics": []}
         cur = None
         for line in blk.splitlines()[1:]:
-            m = re.match(r"- (Tipo|Layout sugerido|Etiqueta|Título|Tópicos|Imagem|Notas):\s*(.*)$", line)
+            m = re.match(r"- (Tipo|Layout sugerido|Etiqueta|Título|Subtítulo|Tópicos|Fonte|Imagem|Notas):\s*(.*)$", line)
             if m:
                 cur, val = m.group(1), m.group(2).strip()
                 if cur != "Tópicos":
@@ -506,7 +506,7 @@ ICONS = {
 # detalhe ampliado (x, y, largura, altura relativos à imagem)
 DETAIL = {
     "03-modulo": (0.35, 0.30, 0.43, 0.43),      # dica do glossário sobre "tokens"
-    "10-painel": (0.19, 0.60, 0.46, 0.385),     # conceitos com mais erro
+    "10-painel": (0.19, 0.60, 0.46, 0.36),      # conceitos com mais erro
     "der": (0.295, 0.625, 0.25, 0.205),         # ENTREGA e ligações
 }
 
@@ -533,6 +533,25 @@ def chip(slide, label, x, y, fill=None, color="FFFFFF", h=0.4):
 
 def title(slide, t, x=M, y=TI_Y, w=CW, h=0.85, size=40, color=INK, **kw):
     return text(slide, x, y, w, h, t, size=size, bold=True, color=color, spc=-1, name="Título", **kw)
+
+
+def subtitle(slide, d, dark=False):
+    if d.get("Subtítulo"):
+        text(slide, M, 1.66, CW, 0.42, d["Subtítulo"], size=20, color=DINK2 if dark else INK2, name="Subtítulo")
+
+
+DARK_LAYOUTS = {"capa", "numero-grande", "3-passos", "tela-cheia", "tela-inclinada", "encerramento"}
+
+
+def source_line(slide, d):
+    """Linha de fonte no rodapé, para qualquer slide com '- Fonte:' no texto."""
+    src = d.get("Fonte")
+    if not src:
+        return
+    dark = d["layout"] in DARK_LAYOUTS
+    color = {"numero-grande": "D5DCFF"}.get(d["layout"], DINK2 if dark else INK2)
+    label = "Fontes: " if " · " in src else "Fonte: "
+    text(slide, M, 6.93, CW - 1.3, 0.3, [[(label, {"bold": True}), src]], size=11, color=color, name="Fonte")
 
 
 def solid_slide(prs, color):
@@ -631,6 +650,7 @@ def l_numero(prs, d):
     s = image_slide(prs, gradient_png("num", PRI, L.get("brand-ink", "2238B8"), dots=True))
     eyebrow(s, d.get("Etiqueta"), M, EY_Y, color="C9D3FF")
     title(s, d["Título"], color="FFFFFF")
+    subtitle(s, d, dark=True)
     items = [split_label(t) for t in d["topics"][:3]]
     n = len(items)
     gap = 0.5
@@ -658,6 +678,7 @@ def l_comparacao(prs, d):
     s = solid_slide(prs, "FFFFFF")
     eyebrow(s, d.get("Etiqueta"), M, EY_Y)
     title(s, d["Título"])
+    subtitle(s, d, dark=False)
     items = [split_label(t) for t in d["topics"]]
     left, right = items[:-1], items[-1]
     lw = 6.0
@@ -688,6 +709,7 @@ def l_grade(prs, d):
     s = solid_slide(prs, BG)
     eyebrow(s, d.get("Etiqueta"), M, EY_Y)
     title(s, d["Título"])
+    subtitle(s, d, dark=False)
     items = d["topics"]
     n = len(items)
     cols = 3 if n in (3, 6) else min(n, 4)
@@ -717,6 +739,7 @@ def l_passos(prs, d):
     s = dark_slide(prs, "section")
     eyebrow(s, d.get("Etiqueta"), M, EY_Y, color=DPRI)
     title(s, d["Título"], color=DINK, size=44)
+    subtitle(s, d, dark=True)
     steps = []
     for t in d["topics"][:4]:
         m = re.match(r"^(\d+)[.)]\s*(.*)$", t)
@@ -742,6 +765,7 @@ def l_duas_colunas(prs, d):
     s = solid_slide(prs, "FFFFFF")
     eyebrow(s, d.get("Etiqueta"), M, EY_Y)
     title(s, d["Título"])
+    subtitle(s, d, dark=False)
     items = [split_label(t) for t in d["topics"]]
     half = (len(items) + 1) // 2
     gap = 0.6
@@ -766,6 +790,7 @@ def l_icones(prs, d):
     s = solid_slide(prs, PRI_SOFT)
     eyebrow(s, d.get("Etiqueta"), M, EY_Y)
     title(s, d["Título"])
+    subtitle(s, d, dark=False)
     items = [split_label(t) for t in d["topics"][:4]]
     n = len(items)
     colw = CW / n
@@ -824,24 +849,23 @@ def l_diagrama(prs, d, with_detail=False):
 
 
 def l_tela_cheia(prs, d):
+    """Palco escuro: faixa superior com etiqueta e título; o print inteiro abaixo, encostado na borda de baixo."""
     s = solid_slide(prs, DBG)
     p = d["img"]
-    r = img_ratio(p)
-    if r < W / H:
-        vis = (W / r - H) / (W / r)
-        picture(s, p, 0, 0, W, H, crop=(0, 0, 0, vis), name="Tela do protótipo")
-    else:
-        picture(s, p, 0, 0, W, H, name="Tela do protótipo")
     lab = d.get("Etiqueta", "")
-    tw = text_w(d["Título"], 26, True)
-    cw = text_w(lab.upper(), 11, True) * 1.25 + 0.5
-    pw = 0.3 + cw + 0.25 + tw + 0.4
-    py = H - 0.45 - 0.86
-    box(s, M - 0.3, py, pw, 0.86, fill="141720", radius=0.43, shade=dict(blur=30, dist=8, alpha=40),
-        name="Chip do título")
-    chip(s, lab, M - 0.3 + 0.22, py + 0.23)
-    text(s, M - 0.3 + 0.22 + cw + 0.25, py, tw + 0.3, 0.86, d["Título"], size=26, bold=True, color="FFFFFF",
-         anchor="m", spc=-0.5, name="Título")
+    band = 0.95
+    cw = chip(s, lab, M, (band - 0.4) / 2 + 0.05)
+    text(s, M + cw + 0.25, 0.05, 9, band, d["Título"], size=28, bold=True, color=DINK, anchor="m", spc=-0.6,
+         name="Título")
+    ih = H - band
+    iw = ih * img_ratio(p)
+    if iw > W - 0.4:
+        iw = W - 0.4
+        ih = iw / img_ratio(p)
+    ix = (W - iw) / 2
+    box(s, ix - 0.05, H - ih - 0.05, iw + 0.1, ih + 0.5, fill="2A2D36", radius=0.1,
+        shade=dict(blur=40, dist=0, alpha=60), name="Borda da tela")
+    picture(s, p, ix, H - ih, iw, ih, name="Tela do protótipo")
     return s
 
 
@@ -902,24 +926,22 @@ def l_tela_moldura(prs, d, variant=0):
 
 
 def l_duas_telas(prs, d):
-    s = dark_slide(prs, "section")
+    """Tela clara grande + a mesma tela no modo escuro, menor, sobreposta no canto inferior esquerdo."""
+    s = solid_slide(prs, BG)
     lab = d.get("Etiqueta", "")
-    chip(s, lab, M, 0.6)
-    title(s, d["Título"], y=1.15, size=40, color=DINK)
+    cw = chip(s, lab, M, 0.55)
+    text(s, M + cw + 0.25, 0.43, 7, 0.64, d["Título"], size=30, bold=True, anchor="m", spc=-0.6, name="Título")
     imgs = d["imgs"] + [d["img"]] * (2 - len(d["imgs"]))
-    a = framed_png(imgs[0], dark=False)
+    bw = 9.2
+    frame_shapes(s, imgs[0], W - 0.4 - bw, 1.25, bw)
     b = framed_png(imgs[1], dark=True)
-    pa, pb = CACHE / f"frame-a-{imgs[0].stem}.png", CACHE / f"frame-b-{imgs[1].stem}.png"
-    a.save(pa)
+    pb = CACHE / f"frame-b-{imgs[1].stem}-{int(imgs[1].stat().st_mtime)}.png"
     b.save(pb)
-    w1 = 6.6
-    h1 = w1 * a.height / a.width
-    picture(s, pa, M, 2.2, w1, h1, name="Tela modo claro")
-    bx2, by2 = W - M - w1, 2.2 + 0.8
-    box(s, bx2, by2, w1, w1 * b.height / b.width, fill=DBG, radius=0.14,
-        shade=dict(blur=40, dist=12, alpha=55), name="Sombra")
-    picture(s, pb, bx2, by2, w1, w1 * b.height / b.width, name="Tela modo escuro")
-    page_no(s, d["num"], dark=True, x=M)
+    w2 = 4.3
+    h2 = w2 * b.height / b.width
+    x2, y2 = 0.45, H - 0.35 - h2
+    box(s, x2, y2, w2, h2, fill=DBG, radius=0.14, shade=dict(blur=40, dist=12, alpha=45), name="Sombra")
+    picture(s, pb, x2, y2, w2, h2, name="Tela modo escuro")
     return s
 
 
@@ -995,6 +1017,7 @@ def build():
             s = fn(prs, d, variant=v)
         else:
             s = fn(prs, d)
+        source_line(s, d)
         put_notes(s, d)
         tipo = norm(d.get("Tipo"))
         sec = {"capa": "Abertura", "conteudo": "Problema e proposta", "diagrama": "Modelagem",

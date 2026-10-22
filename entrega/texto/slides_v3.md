@@ -39,6 +39,7 @@ Layouts: dois slides seguidos nunca repetem o layout.
   - Quase 40%: das habilidades de trabalho vão mudar até 2030
   - 7 em 10: alunos do ensino médio já usam IA nos estudos
   - 1 em 3: recebeu orientação da escola
+- Fonte: Fórum Econômico Mundial, Future of Jobs Report 2025 (40%) · Cetic.br, TIC Educação 2024 (7 em 10 e 1 em 3)
 - Imagem: nenhuma
 - Notas: Fala: Davi. O primeiro número vem de um relatório do Fórum Econômico Mundial, de 2025. Os outros dois vêm da pesquisa TIC Educação 2024, do Cetic.br. Para ser honesto: esses dados falam do ensino médio e do mercado em geral, não só de cursos de TI. Por isso tratamos como sinais de que o problema é real, não como prova.
 
@@ -71,6 +72,7 @@ Layouts: dois slides seguidos nunca repetem o layout.
 - Layout sugerido: 3-passos
 - Etiqueta: Nossa ideia
 - Título: Aprender fazendo, com cuidado
+- Subtítulo: Objetivo: ajudar o aluno a usar IA para programar, sabendo o que está fazendo.
 - Tópicos:
   - 1. Escreve o plano do que vai construir
   - 2. Constrói com dicas do tutor
