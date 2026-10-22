@@ -2,7 +2,10 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { DemoProvider, useDemo } from './lib/store';
 import type { Perfil } from './data/usuarios';
 import AppShell from './components/AppShell';
-import { Toast } from './components/ui';
+import { ToastBridge } from './components/app/toast-bridge';
+import { TooltipProvider } from './components/ui/tooltip';
+import { ThemeProvider } from './lib/theme';
+import { MotionConfig } from 'motion/react';
 import Login from './pages/Login';
 import InicioEstudante from './pages/estudante/Inicio';
 import Modulo from './pages/estudante/Modulo';
@@ -32,6 +35,9 @@ function Raiz() {
 
 export default function App() {
   return (
+    <ThemeProvider>
+    <MotionConfig reducedMotion="user">
+    <TooltipProvider delayDuration={200}>
     <DemoProvider>
       <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
@@ -60,8 +66,11 @@ export default function App() {
           </Route>
           <Route path="*" element={<Raiz />} />
         </Routes>
-        <Toast />
+        <ToastBridge />
       </HashRouter>
     </DemoProvider>
+    </TooltipProvider>
+    </MotionConfig>
+    </ThemeProvider>
   );
 }

@@ -1,9 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Eye, GraduationCap, KeyRound, Lightbulb, Mail, ShieldCheck, Users } from 'lucide-react';
-import { Logo, Modal } from '../components/ui';
-import { useDemo } from '../lib/store';
-import { usuarios, type Perfil } from '../data/usuarios';
+import { motion } from 'motion/react';
+import { ArrowRight, CircleAlert, Eye, GraduationCap, Play, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet, FieldTitle } from '@/components/ui/field';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DotPattern } from '@/components/magicui/dot-pattern';
+import { AnimatedGradientText } from '@/components/magicui/animated-gradient-text';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { Logo } from '@/components/app/brand';
+import { useDemo } from '@/lib/store';
+import { usuarios, type Perfil } from '@/data/usuarios';
 
 const opcoes: { perfil: Perfil; rotulo: string; icone: typeof Users; texto: string }[] = [
   { perfil: 'estudante', rotulo: 'Estudante', icone: GraduationCap, texto: 'Trilhas, desafios e tutor' },
@@ -13,27 +23,31 @@ const opcoes: { perfil: Perfil; rotulo: string; icone: typeof Users; texto: stri
 
 const destino: Record<Perfil, string> = { estudante: '/estudante', professor: '/professor/turmas', monitor: '/monitor/painel' };
 
+/** Vitrine do produto no painel lateral: mini editor + resposta do tutor. */
 function Vitrine() {
   return (
-    <div className="relative mx-auto mt-12 w-full max-w-[440px]" aria-hidden>
-      <div className="rounded-2xl border border-white/10 bg-ink-800/90 p-5 shadow-modal">
-        <div className="flex items-center gap-2 font-mono text-2xs uppercase text-[#8C909A]">
-          <span className="h-2 w-2 rounded-full bg-marker" /> especificação · antes do código
+    <div className="relative mx-auto mt-10 w-full max-w-[460px]" aria-hidden>
+      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="relative overflow-hidden rounded-xl border border-white/10 bg-code-bg shadow-2xl shadow-black/40">
+        <div className="flex items-center gap-2 border-b border-white/10 bg-code-chrome px-3.5 py-2.5">
+          <span className="flex gap-1.5"><span className="size-2.5 rounded-full bg-[#ff5f57]" /><span className="size-2.5 rounded-full bg-[#febc2e]" /><span className="size-2.5 rounded-full bg-[#28c840]" /></span>
+          <span className="ml-2 font-mono text-[11.5px] text-code-muted">triagem.py</span>
+          <span className="ml-auto inline-flex items-center gap-1 rounded-md bg-[#238636] px-2 py-0.5 text-[11px] font-medium text-white"><Play className="size-3 fill-current" /> Executar</span>
         </div>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-[#D9D4C8]">
-          <span className="text-white">Critério:</span> 100% das respostas em JSON válido; confiança &lt; 0,6 vai para revisão humana.
-        </p>
-        <pre className="mt-4 overflow-hidden rounded-lg bg-ink-950 p-3.5 font-mono text-[12px] leading-6 text-[#E6E1D6]">
-{`{ `}<span className="text-[#9DB8FF]">"categoria"</span>{`: `}<span className="text-[#8FD6B4]">"técnico"</span>{`,
-  `}<span className="text-[#9DB8FF]">"prioridade"</span>{`: `}<span className="text-[#F59E8B]">"urgentíssima"</span>{` }`}
+        <pre className="px-4 py-3.5 font-mono text-[12px] leading-[21px] text-code-text">
+<span className="text-code-gutter">24 </span><span className="text-code-keyword">dados</span> = json.<span className="text-code-func">loads</span>(resposta.texto){'\n'}
+<span className="text-code-gutter">25 </span><span className="text-code-keyword">return</span> dados{'\n'}
+<span className="text-code-gutter">   </span><span className="text-code-muted"># #4823 → </span><span className="text-code-warn">"prioridade": "urgentíssima"</span>
         </pre>
-      </div>
-      <div className="absolute -bottom-10 -right-4 w-[78%] rounded-2xl border border-tutor/30 bg-white p-4 shadow-modal sm:-right-10">
-        <div className="flex items-center gap-2 text-xs font-semibold text-tutor-ink">
-          <Lightbulb className="h-4 w-4" /> Tutor · dica nível 1
+        <BorderBeam size={90} duration={7} colorFrom="#79c0ff" colorTo="#d2a8ff" />
+      </motion.div>
+      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }} className="relative -mt-4 ml-auto w-[84%] rounded-xl border border-white/10 bg-white/[0.07] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="grid size-6 place-items-center rounded-full bg-[conic-gradient(from_200deg,#79c0ff,#a78bfa,#f472b6,#79c0ff)]"><Sparkles className="size-3.5 text-white" /></span>
+          <span className="font-medium text-white">Tutor</span>
+          <span className="rounded-full bg-sky-400/15 px-2 py-0.5 text-[10.5px] font-medium text-sky-200">Nível 1 · Pergunta</span>
         </div>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">O que no seu código impede que “urgentíssima” chegue ao sistema de chamados?</p>
-      </div>
+        <p className="mt-2 text-[13px] leading-relaxed text-white/80">O que no seu código impede que “urgentíssima” chegue ao sistema de chamados?</p>
+      </motion.div>
     </div>
   );
 }
@@ -46,6 +60,7 @@ export default function Login() {
   const [erro, setErro] = useState(false);
   const [termo, setTermo] = useState(false);
   const u = usuarios[perfil];
+  const invalido = erro && !consentiu;
 
   const entrar = (e: FormEvent) => {
     e.preventDefault();
@@ -55,108 +70,107 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <section className="dark-scope relative hidden overflow-hidden bg-ink-900 px-12 py-10 text-white lg:flex lg:flex-col xl:px-16">
-        <div className="dot-grid absolute inset-0" aria-hidden />
-        <div className="absolute -left-24 bottom-[-180px] h-[420px] w-[420px] rounded-full bg-brand/40 blur-3xl" aria-hidden />
-        <div className="relative"><Logo claro /></div>
-        <div className="relative my-auto py-10">
-          <p className="font-mono text-2xs uppercase text-marker">Para os períodos finais de TI</p>
-          <h1 className="mt-4 max-w-[15ch] font-display text-[52px] font-bold leading-[1.02] text-white">
-            Use IA no seu código <span className="text-marker">sabendo por quê.</span>
-          </h1>
-          <p className="mt-5 max-w-md text-[16px] leading-relaxed text-[#BDB8AC]">
-            Especifique antes de implementar, peça dicas em vez de respostas e registre cada decisão tomada com ajuda da IA.
-          </p>
-          <Vitrine />
+    <div className="grid min-h-svh bg-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <section className="flex flex-col gap-4 p-6 md:p-10">
+        <Logo />
+        <div className="flex flex-1 items-center justify-center py-8">
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="w-full max-w-[400px]">
+            <h1 className="text-[28px] font-semibold tracking-[-0.03em]">Entrar no AgentLab</h1>
+            <p className="mt-1.5 text-[15px] text-muted-foreground">Escolha o perfil para ver a experiência correspondente.</p>
+
+            <form onSubmit={entrar} className="mt-8" noValidate>
+              <FieldGroup className="gap-6">
+                <FieldSet>
+                  <FieldLegend variant="label">Perfil de acesso</FieldLegend>
+                  <RadioGroup value={perfil} onValueChange={(v) => setPerfil(v as Perfil)} className="grid grid-cols-3 gap-2" aria-label="Perfil de acesso">
+                    {opcoes.map((o) => (
+                      <FieldLabel key={o.perfil} htmlFor={`perfil-${o.perfil}`} className="cursor-pointer rounded-lg! transition-colors hover:bg-accent/60">
+                        <Field className="relative gap-2 p-3!">
+                          <RadioGroupItem value={o.perfil} id={`perfil-${o.perfil}`} className="absolute right-3 top-3" />
+                          <o.icone className={`size-5 ${perfil === o.perfil ? 'text-primary' : 'text-muted-foreground'}`} aria-hidden />
+                          <FieldContent className="gap-0.5">
+                            <FieldTitle>{o.rotulo}</FieldTitle>
+                            <FieldDescription className="text-xs leading-snug">{o.texto}</FieldDescription>
+                          </FieldContent>
+                        </Field>
+                      </FieldLabel>
+                    ))}
+                  </RadioGroup>
+                </FieldSet>
+
+                <Field>
+                  <FieldLabel htmlFor="email">E-mail institucional</FieldLabel>
+                  <Input id="email" type="email" value={u.email} readOnly autoComplete="username" className="h-10" />
+                </Field>
+                <Field>
+                  <div className="flex items-center">
+                    <FieldLabel htmlFor="senha">Senha</FieldLabel>
+                    <button type="button" className="ml-auto text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Esqueci a senha</button>
+                  </div>
+                  <Input id="senha" type="password" defaultValue="demonstracao" autoComplete="current-password" className="h-10" />
+                  <FieldDescription>Conta de demonstração de {u.nome}. Os dados já vêm preenchidos.</FieldDescription>
+                </Field>
+
+                <Field orientation="horizontal" data-invalid={invalido} className={`rounded-lg border p-3.5 transition-colors ${invalido ? 'border-destructive/50 bg-danger-soft' : 'bg-muted/40'}`}>
+                  <Checkbox id="lgpd" checked={consentiu} onCheckedChange={(c) => { setConsentiu(c === true); setErro(false); }} aria-invalid={invalido} aria-describedby="lgpd-texto" />
+                  <FieldContent>
+                    <FieldLabel htmlFor="lgpd" className="font-medium text-foreground">Concordo com o uso pedagógico dos meus dados</FieldLabel>
+                    <FieldDescription id="lgpd-texto" className="text-[13px]">
+                      Código, interações com o tutor e consumo de tokens, apenas para fins pedagógicos, conforme a LGPD.{' '}
+                      <button type="button" onClick={() => setTermo(true)} className="font-medium text-primary underline-offset-4 hover:underline">Ler o termo</button>
+                    </FieldDescription>
+                    {invalido && <FieldError role="alert" className="flex items-center gap-1.5"><CircleAlert className="size-3.5" /> Para entrar, é preciso aceitar o termo de uso de dados.</FieldError>}
+                  </FieldContent>
+                </Field>
+
+                <Button type="submit" size="lg" className="h-11 w-full text-[15px] shadow-[0_1px_0_rgb(255_255_255/0.2)_inset,0_6px_16px_-6px_color-mix(in_oklch,var(--primary)_60%,transparent)]">
+                  Entrar como {opcoes.find((o) => o.perfil === perfil)!.rotulo.toLowerCase()} <ArrowRight />
+                </Button>
+              </FieldGroup>
+            </form>
+            <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+              <ShieldCheck className="mt-px size-4 shrink-0 text-success" aria-hidden /> Você pode revogar o consentimento e pedir a exclusão dos dados a qualquer momento.
+            </p>
+          </motion.div>
         </div>
-        <p className="relative text-xs text-[#8C909A]">Informática Aplicada à Educação I · Davi Guilherme, Rafael Santos e Pedro Yutaro</p>
+        <p className="text-xs text-muted-foreground">Informática Aplicada à Educação I · Davi Guilherme, Rafael Santos e Pedro Yutaro</p>
       </section>
 
-      <section className="flex items-center justify-center px-5 py-10 sm:px-10">
-        <div className="w-full max-w-[440px] animate-rise">
-          <div className="mb-8 lg:hidden"><Logo /></div>
-          <h2 className="text-[32px] font-bold leading-tight">Entrar no AgentLab</h2>
-          <p className="mt-2 text-ink-2">Escolha o perfil para ver a experiência correspondente.</p>
-
-          <form onSubmit={entrar} className="mt-8 space-y-5" noValidate>
-            <fieldset>
-              <legend className="label">Perfil de acesso</legend>
-              <div role="radiogroup" aria-label="Perfil de acesso" className="grid grid-cols-3 gap-2">
-                {opcoes.map((o) => {
-                  const sel = o.perfil === perfil;
-                  return (
-                    <label key={o.perfil} className={`relative cursor-pointer rounded-xl border p-3 transition-all ${sel ? 'border-brand bg-brand-soft/60 shadow-[0_0_0_1px_#0E5E57]' : 'border-line-strong bg-white hover:border-ink-3'}`}>
-                      <input type="radio" name="perfil" value={o.perfil} checked={sel} onChange={() => setPerfil(o.perfil)} className="peer sr-only" />
-                      <span className="pointer-events-none absolute inset-0 rounded-xl peer-focus-visible:outline peer-focus-visible:outline-[2.5px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand" />
-                      <o.icone className={`h-5 w-5 ${sel ? 'text-brand' : 'text-ink-3'}`} aria-hidden />
-                      <span className="mt-2 block text-sm font-semibold">{o.rotulo}</span>
-                      <span className="block text-xs leading-snug text-ink-3">{o.texto}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            <div>
-              <label htmlFor="email" className="label">E-mail institucional</label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-3" aria-hidden />
-                <input id="email" type="email" className="field pl-10" value={u.email} readOnly autoComplete="username" />
-              </div>
-            </div>
-            <div>
-              <div className="flex items-baseline justify-between">
-                <label htmlFor="senha" className="label">Senha</label>
-                <button type="button" className="text-[13px] font-medium text-brand hover:underline">Esqueci a senha</button>
-              </div>
-              <div className="relative">
-                <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-3" aria-hidden />
-                <input id="senha" type="password" className="field pl-10" defaultValue="demonstracao" autoComplete="current-password" />
-              </div>
-              <p className="hint mt-1.5">Conta de demonstração de {u.nome}. Os dados já vêm preenchidos.</p>
-            </div>
-
-            <div className={`rounded-xl border p-4 transition-colors ${erro && !consentiu ? 'border-bad bg-bad-soft/50' : 'border-line bg-white'}`}>
-              <label className="flex cursor-pointer gap-3">
-                <input
-                  type="checkbox"
-                  checked={consentiu}
-                  onChange={(e) => { setConsentiu(e.target.checked); setErro(false); }}
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-brand"
-                  aria-describedby="lgpd-texto"
-                  aria-invalid={erro && !consentiu}
-                />
-                <span id="lgpd-texto" className="text-[13.5px] leading-relaxed text-ink-2">
-                  Concordo com o uso dos meus dados de aprendizagem (código, interações com o tutor e consumo de tokens) apenas para fins pedagógicos, conforme a LGPD.{' '}
-                  <button type="button" onClick={() => setTermo(true)} className="font-semibold text-brand underline-offset-2 hover:underline">Ler o termo</button>
-                </span>
-              </label>
-              {erro && !consentiu && <p className="mt-2 pl-[30px] text-[13px] font-semibold text-bad" role="alert">Para entrar, é preciso aceitar o termo de uso de dados.</p>}
-            </div>
-
-            <button type="submit" className="btn-primary h-12 w-full text-[15px]">
-              Entrar como {opcoes.find((o) => o.perfil === perfil)!.rotulo.toLowerCase()} <ArrowRight className="h-[18px] w-[18px]" aria-hidden />
-            </button>
-          </form>
-          <p className="mt-6 flex items-center gap-2 text-xs text-ink-3">
-            <ShieldCheck className="h-4 w-4 text-ok" aria-hidden /> Você pode revogar o consentimento e pedir a exclusão dos dados a qualquer momento.
-          </p>
+      <section className="relative hidden p-3 lg:block">
+        <div className="relative flex h-full flex-col justify-center overflow-hidden rounded-2xl bg-[radial-gradient(120%_80%_at_80%_0%,oklch(0.42_0.2_275)_0%,oklch(0.22_0.06_272)_45%,oklch(0.15_0.02_272)_100%)] px-12 py-12 text-white xl:px-16">
+          <DotPattern width={22} height={22} cr={1} className="text-white/[0.12] [mask-image:radial-gradient(70%_60%_at_60%_40%,black,transparent)]" />
+          <div className="relative">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">Para os períodos finais de TI</p>
+            <h2 className="mt-4 max-w-[16ch] text-[46px] font-semibold leading-[1.04] tracking-[-0.035em]">
+              Use IA no seu código{' '}
+              <AnimatedGradientText colorFrom="#a5b4fc" colorTo="#f0abfc" speed={1.2}>sabendo por quê.</AnimatedGradientText>
+            </h2>
+            <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-white/70">
+              Especifique antes de implementar, peça dicas em vez de respostas e registre cada decisão tomada com ajuda da IA.
+            </p>
+            <Vitrine />
+          </div>
         </div>
       </section>
 
-      <Modal aberto={termo} aoFechar={() => setTermo(false)} titulo="Termo de uso de dados" descricao="Resumo em linguagem simples (LGPD, Lei nº 13.709/2018).">
-        <div className="space-y-3 px-6 py-5 text-[14px] leading-relaxed text-ink-2">
-          <p><strong className="text-ink">O que coletamos:</strong> nome, e-mail institucional, especificações e código enviados, mensagens trocadas com o tutor e quantidade de tokens consumidos.</p>
-          <p><strong className="text-ink">Para quê:</strong> acompanhar seu progresso, gerar feedback e permitir que o professor ajuste a turma. Nada é vendido nem usado para treinar modelos.</p>
-          <p><strong className="text-ink">Quem vê:</strong> você, o professor da turma e a monitoria. Dados pessoais são mascarados antes de qualquer envio a serviços de IA.</p>
-          <p><strong className="text-ink">Seus direitos:</strong> consultar, corrigir, exportar ou excluir seus dados pelo menu do perfil.</p>
-        </div>
-        <div className="flex justify-end gap-2 border-t border-line px-6 py-4">
-          <button className="btn-secondary" onClick={() => setTermo(false)}>Fechar</button>
-          <button className="btn-primary" onClick={() => { setConsentiu(true); setErro(false); setTermo(false); }}>Li e concordo</button>
-        </div>
-      </Modal>
+      <Dialog open={termo} onOpenChange={setTermo}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Termo de uso de dados</DialogTitle>
+            <DialogDescription>Resumo em linguagem simples (LGPD, Lei nº 13.709/2018).</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p><strong className="font-medium text-foreground">O que coletamos:</strong> nome, e-mail institucional, especificações e código enviados, mensagens trocadas com o tutor e quantidade de tokens consumidos.</p>
+            <p><strong className="font-medium text-foreground">Para quê:</strong> acompanhar seu progresso, gerar feedback e permitir que o professor ajuste a turma. Nada é vendido nem usado para treinar modelos.</p>
+            <p><strong className="font-medium text-foreground">Quem vê:</strong> você, o professor da turma e a monitoria. Dados pessoais são mascarados antes de qualquer envio a serviços de IA.</p>
+            <p><strong className="font-medium text-foreground">Seus direitos:</strong> consultar, corrigir, exportar ou excluir seus dados pelo menu do perfil.</p>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setTermo(false)}>Fechar</Button>
+            <Button onClick={() => { setConsentiu(true); setErro(false); setTermo(false); }}>Li e concordo</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

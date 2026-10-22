@@ -1,9 +1,18 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Copy, LayoutDashboard, Plus, Send, Users } from 'lucide-react';
-import { Barra, Modal } from '../../components/ui';
-import { useDemo, pct } from '../../lib/store';
-import type { Turma } from '../../data/turmas';
+import { Check, Copy, Info, LayoutDashboard, Plus, Send, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { PageHeader, Stagger, StaggerItem } from '@/components/app/page';
+import { useDemo, pct } from '@/lib/store';
+import type { Turma } from '@/data/turmas';
 
 const cores = ['#0E5E57', '#5B3FD1', '#B4561F', '#1F5FA8', '#8A3B6F'];
 
@@ -11,6 +20,11 @@ function gerarCodigo(nome: string) {
   const prefixo = nome.replace(/[^A-Za-zÀ-ú]/g, '').slice(0, 3).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '') || 'TUR';
   const sufixo = Math.random().toString(36).slice(2, 6).toUpperCase();
   return `${prefixo}-${sufixo}`;
+}
+
+function iniciais(nome: string) {
+  const partes = nome.replace(/·/g, ' ').split(/\s+/).filter((p) => p.length > 2 || /^[A-Z]$/.test(p));
+  return (partes[0]?.[0] ?? 'T') + (partes[partes.length - 1]?.[0] ?? '');
 }
 
 function CartaoTurma({ t }: { t: Turma }) {
@@ -21,33 +35,43 @@ function CartaoTurma({ t }: { t: Turma }) {
     window.setTimeout(() => setCopiado(false), 1600);
   };
   return (
-    <article className="card group relative flex flex-col overflow-hidden transition-shadow hover:shadow-lift">
-      <span className="absolute inset-x-0 top-0 h-1" style={{ background: t.cor }} aria-hidden />
-      <div className="p-5 pb-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="eyebrow">{t.semestre} · {t.turno}</p>
-            <h2 className="mt-1 font-sans text-[17px] font-semibold leading-snug">{t.nome}</h2>
+    <StaggerItem as="article" className="group flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-[box-shadow,border-color,transform] hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-md">
+      <div className="p-5">
+        <div className="flex items-start gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg text-[13px] font-semibold uppercase text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]" style={{ background: `linear-gradient(145deg, ${t.cor}, color-mix(in oklch, ${t.cor} 70%, black))` }} aria-hidden>
+            {iniciais(t.nome)}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-[15px] font-semibold leading-snug tracking-[-0.01em]">{t.nome}</h2>
+            <p className="text-[13px] text-muted-foreground">{t.semestre} · {t.turno}</p>
           </div>
-          <span className="chip shrink-0 bg-paper text-ink-2"><Users className="h-3.5 w-3.5" aria-hidden /> {t.estudantes}</span>
+          <Badge variant="secondary" className="shrink-0"><Users aria-hidden /> {t.estudantes}</Badge>
         </div>
-        <dl className="mt-5 grid grid-cols-3 gap-3 text-sm">
-          <div><dt className="text-xs text-ink-3">Progresso</dt><dd className="font-display text-xl font-semibold">{pct(t.progressoMedio)}</dd></div>
-          <div><dt className="text-xs text-ink-3">Desafios</dt><dd className="font-display text-xl font-semibold">{t.desafiosAtivos}</dd></div>
-          <div><dt className="text-xs text-ink-3">Cota usada</dt><dd className="font-display text-xl font-semibold">{pct(t.usoCota)}</dd></div>
+        <dl className="mt-5 grid grid-cols-3 gap-3">
+          {[['Progresso', pct(t.progressoMedio)], ['Desafios', String(t.desafiosAtivos)], ['Cota usada', pct(t.usoCota)]].map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-xs text-muted-foreground">{k}</dt>
+              <dd className="num mt-0.5 text-xl font-semibold">{v}</dd>
+            </div>
+          ))}
         </dl>
-        <div className="mt-3"><Barra valor={t.progressoMedio} altura="h-1.5" corHex={t.cor} rotulo={`Progresso médio de ${t.nome}`} /></div>
+        <Progress value={t.progressoMedio * 100} className="mt-3 h-1.5" aria-label={`Progresso médio de ${t.nome}`} />
       </div>
-      <div className="mt-auto flex items-center gap-2 border-t border-line bg-paper/50 px-5 py-3">
-        <button onClick={copiar} className="flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-[12.5px] text-ink-2 hover:bg-sunken hover:text-ink" aria-label={`Copiar código de convite ${t.codigoConvite}`}>
-          {copiado ? <Check className="h-3.5 w-3.5 text-ok" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />} {copiado ? 'Copiado' : t.codigoConvite}
-        </button>
+      <div className="mt-auto flex items-center gap-2 border-t bg-muted/30 px-4 py-2.5">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button onClick={copiar} className="flex items-center gap-1.5 rounded-md border border-dashed bg-background px-2 py-1 font-mono text-[12px] text-muted-foreground transition-colors hover:border-solid hover:text-foreground" aria-label={`Copiar código de convite ${t.codigoConvite}`}>
+              {copiado ? <Check className="size-3.5 text-success" aria-hidden /> : <Copy className="size-3.5" aria-hidden />} {copiado ? 'Copiado' : t.codigoConvite}
+            </button>
+          </TooltipTrigger>
+          <TooltipContent>Código de convite da turma</TooltipContent>
+        </Tooltip>
         <div className="ml-auto flex gap-1">
-          <Link to="/professor/atribuir" state={{ turmaId: t.id }} className="btn-ghost btn-sm"><Send className="h-3.5 w-3.5" aria-hidden /> Atribuir</Link>
-          <Link to="/professor/painel" className="btn-secondary btn-sm"><LayoutDashboard className="h-3.5 w-3.5" aria-hidden /> Painel</Link>
+          <Button asChild variant="ghost" size="sm"><Link to="/professor/atribuir" state={{ turmaId: t.id }}><Send /> Atribuir</Link></Button>
+          <Button asChild variant="outline" size="sm"><Link to="/professor/painel"><LayoutDashboard /> Painel</Link></Button>
         </div>
       </div>
-    </article>
+    </StaggerItem>
   );
 }
 
@@ -75,67 +99,72 @@ export default function Turmas() {
 
   return (
     <div className="space-y-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">Semestre 2026.2</p>
-          <h1 className="mt-2 text-[34px] font-bold leading-tight">Suas turmas</h1>
-          <p className="mt-1 text-ink-2">{estado.turmas.length} turmas · {total} estudantes matriculados</p>
-        </div>
-        <button onClick={() => setAberto(true)} className="btn-primary"><Plus className="h-4 w-4" aria-hidden /> Criar turma</button>
-      </header>
+      <PageHeader
+        eyebrow="Semestre 2026.2"
+        title="Suas turmas"
+        description={`${estado.turmas.length} turmas · ${total} estudantes matriculados`}
+        actions={<Button onClick={() => setAberto(true)}><Plus /> Criar turma</Button>}
+      />
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <Stagger className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {estado.turmas.map((t) => <CartaoTurma key={t.id} t={t} />)}
-        <button onClick={() => setAberto(true)} className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line-strong text-ink-2 transition-colors hover:border-brand hover:bg-brand-soft/40 hover:text-brand-ink">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-card"><Plus className="h-5 w-5" aria-hidden /></span>
-          <span className="font-semibold">Nova turma</span>
-          <span className="max-w-[24ch] text-center text-[13px] text-ink-3">Gera um código de convite para os estudantes entrarem.</span>
-        </button>
-      </div>
+        <StaggerItem>
+          <button onClick={() => setAberto(true)} className="group flex h-full min-h-[226px] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed text-muted-foreground transition-colors hover:border-primary/50 hover:bg-brand-soft/40 hover:text-foreground">
+            <span className="grid size-10 place-items-center rounded-full bg-background shadow-sm ring-1 ring-border transition-transform group-hover:scale-105"><Plus className="size-5" aria-hidden /></span>
+            <span className="text-sm font-medium text-foreground">Nova turma</span>
+            <span className="max-w-[26ch] text-center text-[13px]">Gera um código de convite para os estudantes entrarem.</span>
+          </button>
+        </StaggerItem>
+      </Stagger>
 
-      <Modal aberto={aberto} aoFechar={() => { setAberto(false); setErro(''); }} titulo="Criar turma" descricao="Os estudantes entram com o código de convite gerado ao final.">
-        <form onSubmit={criar} noValidate>
-          <div className="space-y-4 px-6 py-5">
-            <div>
-              <label htmlFor="nome-turma" className="label">Nome da turma</label>
-              <input id="nome-turma" className={`field ${erro ? 'border-bad focus:border-bad focus:ring-bad/15' : ''}`} placeholder="Ex.: Engenharia de Software · Turma C" value={nome} onChange={(e) => { setNome(e.target.value); setErro(''); }} aria-invalid={!!erro} aria-describedby={erro ? 'erro-nome' : undefined} />
-              {erro && <p id="erro-nome" className="mt-1.5 text-[13px] font-semibold text-bad">{erro}</p>}
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="disciplina" className="label">Disciplina</label>
-                <select id="disciplina" className="field" value={disciplina} onChange={(e) => setDisciplina(e.target.value)}>
-                  <option>Engenharia de Software</option>
-                  <option>Projeto Integrador</option>
-                  <option>Desenvolvimento Web</option>
-                </select>
+      <Dialog open={aberto} onOpenChange={(o) => { setAberto(o); if (!o) setErro(''); }}>
+        <DialogContent className="sm:max-w-lg">
+          <form onSubmit={criar} noValidate className="grid gap-5">
+            <DialogHeader>
+              <DialogTitle>Criar turma</DialogTitle>
+              <DialogDescription>Os estudantes entram com o código de convite gerado ao final.</DialogDescription>
+            </DialogHeader>
+            <FieldGroup className="gap-5">
+              <Field data-invalid={!!erro}>
+                <FieldLabel htmlFor="nome-turma">Nome da turma</FieldLabel>
+                <Input id="nome-turma" placeholder="Ex.: Engenharia de Software · Turma C" value={nome} onChange={(e) => { setNome(e.target.value); setErro(''); }} aria-invalid={!!erro} aria-describedby={erro ? 'erro-nome' : undefined} />
+                {erro && <FieldError id="erro-nome">{erro}</FieldError>}
+              </Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field>
+                  <FieldLabel htmlFor="disciplina">Disciplina</FieldLabel>
+                  <Select value={disciplina} onValueChange={setDisciplina}>
+                    <SelectTrigger id="disciplina" className="w-full"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {['Engenharia de Software', 'Projeto Integrador', 'Desenvolvimento Web'].map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="semestre">Semestre</FieldLabel>
+                  <Select value={semestre} onValueChange={setSemestre}>
+                    <SelectTrigger id="semestre" className="w-full"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {['2026.2', '2027.1'].map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </Field>
               </div>
-              <div>
-                <label htmlFor="semestre" className="label">Semestre</label>
-                <select id="semestre" className="field" value={semestre} onChange={(e) => setSemestre(e.target.value)}>
-                  <option>2026.2</option>
-                  <option>2027.1</option>
-                </select>
-              </div>
-            </div>
-            <fieldset>
-              <legend className="label">Turno</legend>
-              <div className="flex gap-2">
-                {['Matutino', 'Vespertino', 'Noturno'].map((t) => (
-                  <label key={t} className={`flex-1 cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[2.5px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${turno === t ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line-strong text-ink-2 hover:border-ink-3'}`}>
-                    <input type="radio" name="turno" className="sr-only" checked={turno === t} onChange={() => setTurno(t)} /> {t}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <p className="rounded-lg bg-paper p-3 text-[13px] text-ink-2">A turma começa com a cota padrão: 1.500.000 tokens no mês e 50.000 por estudante. Dá para ajustar depois em <strong className="text-ink">Cota de uso</strong>.</p>
-          </div>
-          <div className="flex justify-end gap-2 border-t border-line px-6 py-4">
-            <button type="button" className="btn-secondary" onClick={() => setAberto(false)}>Cancelar</button>
-            <button type="submit" className="btn-primary"><Plus className="h-4 w-4" aria-hidden /> Criar turma</button>
-          </div>
-        </form>
-      </Modal>
+              <Field>
+                <FieldLabel id="turno-l">Turno</FieldLabel>
+                <ToggleGroup type="single" variant="outline" value={turno} onValueChange={(v) => v && setTurno(v)} aria-labelledby="turno-l" className="w-full">
+                  {['Matutino', 'Vespertino', 'Noturno'].map((t) => <ToggleGroupItem key={t} value={t} className="flex-1 data-[state=on]:bg-brand-soft data-[state=on]:text-brand-ink">{t}</ToggleGroupItem>)}
+                </ToggleGroup>
+              </Field>
+              <p className="flex gap-2 rounded-lg bg-muted/60 p-3 text-[13px] text-muted-foreground"><Info className="mt-px size-4 shrink-0" aria-hidden /> <span>A turma começa com a cota padrão: 1.500.000 tokens no mês e 50.000 por estudante. Dá para ajustar depois em <strong className="font-medium text-foreground">Cota de uso</strong>.</span></p>
+            </FieldGroup>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setAberto(false)}>Cancelar</Button>
+              <Button type="submit"><Plus /> Criar turma</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

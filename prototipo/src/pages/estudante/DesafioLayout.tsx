@@ -1,7 +1,12 @@
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { CalendarClock, Check, ChevronRight, Lock } from 'lucide-react';
-import { useDemo } from '../../lib/store';
-import { desafio } from '../../data/desafio';
+import { motion } from 'motion/react';
+import { CalendarClock, Check, Clock, GraduationCap, Lock } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { TrailGlyph } from '@/components/app/trail-glyph';
+import { useDemo } from '@/lib/store';
+import { cn } from '@/lib/utils';
+import { desafio } from '@/data/desafio';
 
 export default function DesafioLayout() {
   const { estado } = useDemo();
@@ -17,41 +22,54 @@ export default function DesafioLayout() {
 
   return (
     <div>
-      <nav aria-label="Caminho" className="flex flex-wrap items-center gap-1.5 text-[13px] text-ink-3">
-        <Link to="/estudante" className="hover:text-ink">Início</Link><ChevronRight className="h-3.5 w-3.5" aria-hidden />
-        <span>Desafios</span><ChevronRight className="h-3.5 w-3.5" aria-hidden />
-        <span className="text-ink-2">{desafio.titulo}</span>
-      </nav>
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[28px] font-bold leading-tight sm:text-[32px]">{desafio.titulo}</h1>
-          <p className="mt-1 text-sm text-ink-2">{desafio.trilha} · Bloom: {desafio.nivelBloom} · {desafio.duracaoEstimada}</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
+          <TrailGlyph id={2} />
+          <div className="min-w-0">
+            <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.03em] sm:text-[26px]">{desafio.titulo}</h1>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+              <span>{desafio.trilha}</span>
+              <span className="inline-flex items-center gap-1"><GraduationCap className="size-3.5" aria-hidden /> Bloom: {desafio.nivelBloom}</span>
+              <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> {desafio.duracaoEstimada}</span>
+            </p>
+          </div>
         </div>
-        <span className="chip bg-marker-soft py-1 text-[13px] text-marker-ink"><CalendarClock className="h-4 w-4" aria-hidden /> Prazo {desafio.prazoTexto}</span>
+        <Badge variant="outline" className="h-7 border-warning/30 bg-warning-soft px-3 text-[13px] text-warning"><CalendarClock aria-hidden /> Prazo {desafio.prazoTexto}</Badge>
       </div>
 
-      <nav aria-label="Etapas do desafio" className="mt-6 border-b border-line">
-        <ol className="-mb-px flex gap-1 overflow-x-auto scroll-thin">
+      <nav aria-label="Etapas do desafio" className="mt-5">
+        <ol className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card shadow-xs md:grid-cols-4">
           {passos.map((p, i) => {
             const ativo = atual?.slug === p.slug;
+            const status = p.feito ? 'Concluída' : ativo ? 'Em andamento' : p.liberado ? 'Disponível' : 'Bloqueada';
             const conteudo = (
               <>
-                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${p.feito ? 'bg-brand text-white' : ativo ? 'bg-ink text-white' : p.liberado ? 'border border-line-strong text-ink-2' : 'bg-sunken text-ink-3'}`}>
-                  {p.feito ? <Check className="h-3.5 w-3.5" aria-hidden /> : !p.liberado ? <Lock className="h-3 w-3" aria-hidden /> : i + 1}
+                <span className={cn('grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold transition-colors',
+                  p.feito ? 'bg-primary text-primary-foreground' : ativo ? 'bg-foreground text-background' : p.liberado ? 'ring-1 ring-border text-foreground' : 'bg-muted text-muted-foreground')}>
+                  {p.feito ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : !p.liberado ? <Lock className="size-3" aria-hidden /> : i + 1}
                 </span>
-                {p.rotulo}
+                <span className="grid min-w-0 leading-tight">
+                  <span className={cn('truncate text-[14px] font-medium', !p.liberado && 'text-muted-foreground')}>{p.rotulo}</span>
+                  <span className="truncate text-xs text-muted-foreground">{status}</span>
+                </span>
+                {ativo && <motion.span layoutId="etapa-ativa" className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
               </>
             );
-            const base = 'flex items-center gap-2.5 whitespace-nowrap border-b-2 px-4 py-3 text-[14.5px] font-semibold transition-colors';
+            const base = cn('relative flex h-full items-center gap-3 px-4 py-3 transition-colors', i > 0 && 'md:border-l', i % 2 === 1 && 'border-l', i > 1 && 'border-t md:border-t-0');
             return (
-              <li key={p.slug}>
+              <li key={p.slug} className="min-w-0">
                 {p.liberado ? (
-                  <Link to={`/estudante/desafio/${p.slug}`} aria-current={ativo ? 'step' : undefined} className={`${base} ${ativo ? 'border-ink text-ink' : 'border-transparent text-ink-2 hover:border-line-strong hover:text-ink'}`}>{conteudo}</Link>
+                  <Link to={`/estudante/desafio/${p.slug}`} aria-current={ativo ? 'step' : undefined} className={cn(base, ativo ? 'bg-accent/50' : 'hover:bg-accent/40')}>{conteudo}</Link>
                 ) : (
-                  <span className={`${base} group relative cursor-not-allowed border-transparent text-ink-3`} aria-disabled="true" tabIndex={0} title={p.motivo}>
-                    {conteudo}
-                    <span className="sr-only">: bloqueado. {p.motivo}.</span>
-                  </span>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className={cn(base, 'cursor-not-allowed')} aria-disabled="true" tabIndex={0}>
+                        {conteudo}
+                        <span className="sr-only">: bloqueado. {p.motivo}.</span>
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent>{p.motivo}</TooltipContent>
+                  </Tooltip>
                 )}
               </li>
             );

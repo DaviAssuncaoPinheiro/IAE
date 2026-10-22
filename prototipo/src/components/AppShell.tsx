@@ -1,15 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Fragment, useEffect } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import {
-  BookOpenText, ChevronDown, CircleCheck, FlaskConical, Gauge, Home, LayoutDashboard, LogOut, Menu, RotateCcw, Send, Users, X, Eye,
+  BookOpenText, ChevronsUpDown, CloudCheck, Eye, FlaskConical, Gauge, House, LayoutDashboard, Loader2, LogOut, Moon, RotateCcw, Send, Sun, Users,
 } from 'lucide-react';
-import { Logo, Barra } from './ui';
-import { useDemo, fmt } from '../lib/store';
-import { usuarios, rotuloPerfil, type Perfil } from '../data/usuarios';
+import {
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
+  SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger, useSidebar,
+} from '@/components/ui/sidebar';
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
+  DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { LogoMark } from '@/components/app/brand';
+import { useDemo, fmt } from '@/lib/store';
+import { useTheme } from '@/lib/theme';
+import { usuarios, rotuloPerfil, type Perfil } from '@/data/usuarios';
 
-const navs: Record<Perfil, { to: string; rotulo: string; icone: typeof Home; match?: string }[]> = {
+type Item = { to: string; rotulo: string; icone: typeof House; match?: string };
+
+const navs: Record<Perfil, Item[]> = {
   estudante: [
-    { to: '/estudante', rotulo: 'Início', icone: Home },
+    { to: '/estudante', rotulo: 'Início', icone: House },
     { to: '/estudante/modulo', rotulo: 'Módulo atual', icone: BookOpenText },
     { to: '/estudante/desafio/especificacao', rotulo: 'Desafio em andamento', icone: FlaskConical, match: '/estudante/desafio' },
   ],
@@ -23,170 +42,232 @@ const navs: Record<Perfil, { to: string; rotulo: string; icone: typeof Home; mat
 };
 
 const inicioPorPerfil: Record<Perfil, string> = { estudante: '/estudante', professor: '/professor/turmas', monitor: '/monitor/painel' };
+const subtitulo: Record<Perfil, string> = { estudante: 'Eng. de Software · Turma A', professor: 'UNIFACS · 2026.2', monitor: 'Monitoria · Turma A' };
 
-function Sidebar({ perfil, aoNavegar }: { perfil: Perfil; aoNavegar?: () => void }) {
+const etapas: Record<string, string> = { especificacao: 'Especificação', ambiente: 'Implementação', resultado: 'Resultado', diario: 'Diário de decisões' };
+
+function migalhas(pathname: string): { rotulo: string; to?: string }[] {
+  if (pathname === '/estudante') return [{ rotulo: 'Início' }];
+  if (pathname === '/estudante/modulo') return [{ rotulo: 'Trilha 2 · APIs de IA', to: '/estudante' }, { rotulo: 'Módulo 4 de 6' }];
+  if (pathname.startsWith('/estudante/desafio')) {
+    const slug = pathname.split('/').pop() ?? '';
+    return [{ rotulo: 'Desafios', to: '/estudante' }, { rotulo: 'Triagem de chamados', to: '/estudante/desafio/especificacao' }, { rotulo: etapas[slug] ?? '' }];
+  }
+  const mapa: Record<string, string> = { turmas: 'Turmas', atribuir: 'Atribuir desafio', painel: 'Painel da turma', cota: 'Cota de uso' };
+  const fim = pathname.split('/').pop() ?? '';
+  return [{ rotulo: pathname.startsWith('/monitor') ? 'Monitoria' : 'Gestão' }, { rotulo: mapa[fim] ?? '' }];
+}
+
+function NavUser({ perfil }: { perfil: Perfil }) {
+  const { isMobile } = useSidebar();
+  const navegar = useNavigate();
+  const { atualizar, reiniciar, mostrarToast } = useDemo();
+  const u = usuarios[perfil];
+  const trocar = (p: string) => {
+    atualizar({ perfil: p as Perfil });
+    navegar(inicioPorPerfil[p as Perfil]);
+  };
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton size="lg" aria-label="Menu do perfil" className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+              <Avatar className="size-8 rounded-lg">
+                <AvatarFallback className="rounded-lg bg-brand-soft text-xs font-semibold text-brand-ink">{u.iniciais}</AvatarFallback>
+              </Avatar>
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-medium">{u.nome}</span>
+                <span className="truncate text-xs text-muted-foreground">{rotuloPerfil[perfil]}</span>
+              </div>
+              <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-(--radix-dropdown-menu-trigger-width) min-w-64 rounded-lg" side={isMobile ? 'bottom' : 'right'} align="end" sideOffset={4}>
+            <DropdownMenuLabel className="p-0 font-normal">
+              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                <Avatar className="size-8 rounded-lg"><AvatarFallback className="rounded-lg bg-brand-soft text-xs font-semibold text-brand-ink">{u.iniciais}</AvatarFallback></Avatar>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-medium">{u.nome}</span>
+                  <span className="truncate text-xs text-muted-foreground">{u.email}</span>
+                </div>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="eyebrow py-1">Trocar perfil · demonstração</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={perfil} onValueChange={trocar}>
+              {(Object.keys(usuarios) as Perfil[]).map((p) => (
+                <DropdownMenuRadioItem key={p} value={p}>
+                  <span className="grid leading-tight">
+                    <span>{usuarios[p].nome}</span>
+                    <span className="text-xs text-muted-foreground">{rotuloPerfil[p]}</span>
+                  </span>
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem onSelect={() => { reiniciar(); navegar('/login'); mostrarToast('Demonstração reiniciada'); }}>
+                <RotateCcw /> Reiniciar demonstração
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => { atualizar({ perfil: null }); navegar('/login'); }}>
+                <LogOut /> Sair
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
+
+function CotaSidebar() {
   const { estado } = useDemo();
-  const { pathname } = useLocation();
   const limite = estado.cota.limitePorEstudante;
   const restante = Math.max(0, limite - estado.tokensUsados);
   const uso = estado.tokensUsados / limite;
   return (
-    <div className="dark-scope flex h-full flex-col bg-ink-900 text-[#D9D4C8]">
-      <div className="flex h-16 items-center px-5">
-        <Logo claro />
+    <div className="rounded-xl border bg-background/70 p-3.5 shadow-xs group-data-[collapsible=icon]:hidden">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-medium text-muted-foreground">Cota de IA · outubro</span>
+        <span className={`size-1.5 rounded-full ${uso > 0.8 ? 'bg-danger' : 'bg-success'}`} aria-hidden />
       </div>
-      <p className="px-5 pb-2 pt-4 font-mono text-2xs uppercase text-[#8C909A]">{perfil === 'estudante' ? 'Aprender' : perfil === 'professor' ? 'Gestão' : 'Monitoria'}</p>
-      <nav aria-label="Navegação principal" className="flex flex-col gap-0.5 px-3">
-        {navs[perfil].map((n) => {
-          const ativo = n.match ? pathname.startsWith(n.match) : pathname === n.to;
-          return (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              onClick={aoNavegar}
-              aria-current={ativo ? 'page' : undefined}
-              className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14.5px] font-medium transition-colors ${ativo ? 'bg-white/[0.08] text-white' : 'text-[#BDB8AC] hover:bg-white/[0.05] hover:text-white'}`}
-            >
-              {ativo && <span className="absolute -left-3 top-2 bottom-2 w-1 rounded-r-full bg-marker" aria-hidden />}
-              <n.icone className={`h-[18px] w-[18px] ${ativo ? 'text-marker' : 'text-[#8C909A] group-hover:text-[#D9D4C8]'}`} aria-hidden />
-              {n.rotulo}
-            </NavLink>
-          );
-        })}
-      </nav>
-
-      {perfil === 'monitor' && (
-        <div className="mx-4 mt-6 rounded-xl border border-white/10 p-3.5 text-[13px] leading-relaxed text-[#BDB8AC]">
-          <Eye className="mb-2 h-4 w-4 text-marker" aria-hidden />
-          Acesso de monitoria: você acompanha o painel, mas não altera turmas, prazos ou cotas.
-        </div>
-      )}
-
-      <div className="mt-auto p-4">
-        {perfil === 'estudante' && (
-          <div className="rounded-xl bg-white/[0.06] p-4">
-            <div className="flex items-baseline justify-between">
-              <span className="text-[13px] font-semibold text-white">Cota de IA</span>
-              <span className="font-mono text-2xs text-[#8C909A]">OUT/2026</span>
-            </div>
-            <p className="mt-2 font-display text-2xl font-semibold text-white">{fmt(restante)}</p>
-            <p className="text-xs text-[#A8A396]">tokens restantes de {fmt(limite)}</p>
-            <div className="mt-3">
-              <Barra valor={uso} cor={uso > 0.8 ? 'bg-[#F59E8B]' : 'bg-marker'} trilho="bg-white/10" altura="h-1.5" rotulo="Uso da cota individual" />
-            </div>
-          </div>
-        )}
-        <p className="mt-4 px-1 text-[11.5px] leading-snug text-[#8C909A]">Protótipo acadêmico · respostas de IA e correções são simuladas.</p>
-      </div>
+      <p className="num mt-1.5 text-lg font-semibold">{fmt(restante)}</p>
+      <p className="text-xs text-muted-foreground">tokens restantes de {fmt(limite)}</p>
+      <Progress value={uso * 100} className="mt-2.5 h-1.5" aria-label="Uso da cota individual" />
     </div>
   );
 }
 
-function MenuPerfil({ perfil }: { perfil: Perfil }) {
-  const [aberto, setAberto] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const navegar = useNavigate();
-  const { atualizar, reiniciar, mostrarToast } = useDemo();
-  const u = usuarios[perfil];
-  useEffect(() => {
-    if (!aberto) return;
-    const fora = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setAberto(false);
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setAberto(false);
-    document.addEventListener('mousedown', fora);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', esc); };
-  }, [aberto]);
-  const trocar = (p: Perfil) => {
-    atualizar({ perfil: p });
-    setAberto(false);
-    navegar(inicioPorPerfil[p]);
-  };
+function AppSidebar({ perfil }: { perfil: Perfil }) {
+  const { pathname } = useLocation();
+  const { setOpenMobile } = useSidebar();
   return (
-    <div ref={ref} className="relative">
-      <button onClick={() => setAberto((a) => !a)} aria-expanded={aberto} aria-haspopup="menu" className="flex items-center gap-2.5 rounded-xl py-1.5 pl-1.5 pr-2.5 transition-colors hover:bg-sunken">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-soft font-display text-sm font-bold text-brand-ink">{u.iniciais}</span>
-        <span className="hidden text-left leading-tight sm:block">
-          <span className="block text-sm font-semibold">{u.nome}</span>
-          <span className="block text-xs text-ink-3">{rotuloPerfil[perfil]}</span>
-        </span>
-        <ChevronDown className={`h-4 w-4 text-ink-3 transition-transform ${aberto ? 'rotate-180' : ''}`} aria-hidden />
-      </button>
-      {aberto && (
-        <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-72 rounded-xl border border-line bg-white p-1.5 shadow-lift animate-pop">
-          <p className="px-3 pb-1.5 pt-2 eyebrow">Trocar perfil · demonstração</p>
-          {(Object.keys(usuarios) as Perfil[]).map((p) => (
-            <button key={p} role="menuitemradio" aria-checked={p === perfil} onClick={() => trocar(p)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-sunken ${p === perfil ? 'bg-sunken' : ''}`}>
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-paper text-[11px] font-bold text-ink-2">{usuarios[p].iniciais}</span>
-              <span className="flex-1">
-                <span className="block font-semibold">{usuarios[p].nome}</span>
-                <span className="block text-xs text-ink-3">{rotuloPerfil[p]}</span>
-              </span>
-              {p === perfil && <span className="h-2 w-2 rounded-full bg-brand" aria-hidden />}
-            </button>
-          ))}
-          <div className="my-1.5 h-px bg-line" />
-          <button role="menuitem" onClick={() => { reiniciar(); setAberto(false); navegar('/login'); mostrarToast('Demonstração reiniciada'); }} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-2 hover:bg-sunken hover:text-ink">
-            <RotateCcw className="h-4 w-4" aria-hidden /> Reiniciar demonstração
-          </button>
-          <button role="menuitem" onClick={() => { atualizar({ perfil: null }); navegar('/login'); }} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-2 hover:bg-sunken hover:text-ink">
-            <LogOut className="h-4 w-4" aria-hidden /> Sair
-          </button>
-        </div>
-      )}
-    </div>
+    <Sidebar collapsible="icon" variant="inset">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <Link to={inicioPorPerfil[perfil]} onClick={() => setOpenMobile(false)}>
+                <LogoMark />
+                <span className="grid flex-1 text-left leading-tight">
+                  <span className="truncate text-[15px] font-semibold tracking-[-0.02em]">AgentLab</span>
+                  <span className="truncate text-xs text-muted-foreground">{subtitulo[perfil]}</span>
+                </span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>{perfil === 'estudante' ? 'Aprender' : perfil === 'professor' ? 'Gestão' : 'Monitoria'}</SidebarGroupLabel>
+          <SidebarMenu aria-label="Navegação principal">
+            {navs[perfil].map((n) => {
+              const ativo = n.match ? pathname.startsWith(n.match) : pathname === n.to;
+              return (
+                <SidebarMenuItem key={n.to}>
+                  <SidebarMenuButton asChild isActive={ativo} tooltip={n.rotulo}>
+                    <Link to={n.to} onClick={() => setOpenMobile(false)} aria-current={ativo ? 'page' : undefined}>
+                      <n.icone />
+                      <span>{n.rotulo}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              );
+            })}
+          </SidebarMenu>
+        </SidebarGroup>
+        {perfil === 'monitor' && (
+          <div className="mx-2 rounded-xl border border-dashed bg-background/60 p-3 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
+            <Eye className="mb-1.5 size-4 text-tutor" aria-hidden />
+            Acesso de monitoria: você acompanha o painel, mas não altera turmas, prazos ou cotas.
+          </div>
+        )}
+      </SidebarContent>
+      <SidebarFooter>
+        {perfil === 'estudante' && <CotaSidebar />}
+        <p className="px-2 text-[11px] leading-snug text-muted-foreground group-data-[collapsible=icon]:hidden">Protótipo acadêmico · respostas de IA e correções são simuladas.</p>
+        <NavUser perfil={perfil} />
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
   );
 }
 
 function IndicadorSalvamento() {
   const { salvando, estado } = useDemo();
   return (
-    <span className="inline-flex items-center gap-2 text-[13px] text-ink-3" aria-live="polite">
+    <span className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground" aria-live="polite">
       {salvando ? (
-        <>
-          <span className="h-2 w-2 rounded-full bg-marker animate-blink" aria-hidden /> Salvando…
-        </>
+        <><Loader2 className="size-3.5 animate-spin" aria-hidden /> Salvando…</>
       ) : (
-        <>
-          <CircleCheck className="h-4 w-4 text-ok" aria-hidden /> {estado.salvoEm ? `Salvo automaticamente às ${estado.salvoEm}` : 'Progresso salvo automaticamente'}
-        </>
+        <><CloudCheck className="size-4 text-success" aria-hidden /> {estado.salvoEm ? `Salvo às ${estado.salvoEm}` : 'Salvo automaticamente'}</>
       )}
     </span>
   );
 }
 
-export default function AppShell({ perfil }: { perfil: Perfil }) {
-  const [gaveta, setGaveta] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => { setGaveta(false); window.scrollTo(0, 0); }, [pathname]);
+function AlternarTema() {
+  const { theme, alternar } = useTheme();
+  const escuro = theme === 'dark';
   return (
-    <div className="min-h-screen lg:pl-[248px]">
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Pular para o conteúdo</a>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] lg:block">
-        <Sidebar perfil={perfil} />
-      </aside>
-      {gaveta && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-ink-950/50 animate-fade" onClick={() => setGaveta(false)} aria-hidden />
-          <div className="relative h-full w-[264px] animate-rise">
-            <Sidebar perfil={perfil} aoNavegar={() => setGaveta(false)} />
-            <button onClick={() => setGaveta(false)} className="absolute right-3 top-4 grid h-9 w-9 place-items-center rounded-lg text-white hover:bg-white/10" aria-label="Fechar menu">
-              <X className="h-5 w-5" />
-            </button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="ghost" size="icon-sm" onClick={alternar} aria-label={escuro ? 'Usar tema claro' : 'Usar tema escuro'} aria-pressed={escuro}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }} className="grid">
+              {escuro ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </motion.span>
+          </AnimatePresence>
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{escuro ? 'Tema claro' : 'Tema escuro'}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+export default function AppShell({ perfil }: { perfil: Perfil }) {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const trilha = migalhas(pathname);
+  return (
+    <SidebarProvider style={{ '--sidebar-width': '15.5rem' } as React.CSSProperties}>
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:shadow-lg">Pular para o conteúdo</a>
+      <AppSidebar perfil={perfil} />
+      <SidebarInset className="min-w-0">
+        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur-md md:rounded-t-xl md:px-5">
+          <SidebarTrigger className="-ml-1" aria-label="Alternar barra lateral" />
+          <Separator orientation="vertical" className="mx-1.5 data-[orientation=vertical]:h-4" />
+          <Breadcrumb className="min-w-0">
+            <BreadcrumbList className="flex-nowrap">
+              {trilha.map((m, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <BreadcrumbSeparator className={i < trilha.length - 1 ? 'hidden md:block' : 'hidden sm:block'} />}
+                  <BreadcrumbItem className={i < trilha.length - 1 ? 'hidden md:inline-flex' : 'truncate'}>
+                    {i === trilha.length - 1 ? <BreadcrumbPage className="truncate">{m.rotulo}</BreadcrumbPage> : m.to ? <BreadcrumbLink asChild><Link to={m.to}>{m.rotulo}</Link></BreadcrumbLink> : <span>{m.rotulo}</span>}
+                  </BreadcrumbItem>
+                </Fragment>
+              ))}
+            </BreadcrumbList>
+          </Breadcrumb>
+          <div className="ml-auto flex items-center gap-2">
+            {perfil === 'estudante' && <span className="hidden md:inline-flex"><IndicadorSalvamento /></span>}
+            <Badge variant="outline" className="hidden border-dashed font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted-foreground lg:inline-flex">Modo demonstração</Badge>
+            <AlternarTema />
           </div>
-        </div>
-      )}
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 sm:px-8">
-        <button onClick={() => setGaveta(true)} className="btn-ghost h-10 w-10 px-0 lg:hidden" aria-label="Abrir menu">
-          <Menu className="h-5 w-5" />
-        </button>
-        <span className="lg:hidden"><Logo compacto /></span>
-        <div className="flex-1">{perfil === 'estudante' && <span className="hidden md:inline-flex"><IndicadorSalvamento /></span>}</div>
-        <span className="hidden rounded-full border border-dashed border-line-strong px-2.5 py-1 font-mono text-2xs uppercase text-ink-3 md:inline-block">Modo demonstração</span>
-        <MenuPerfil perfil={perfil} />
-      </header>
-      <main id="conteudo" key={pathname} className="mx-auto w-full max-w-[1320px] px-4 pb-16 pt-8 animate-rise sm:px-8">
-        <Outlet />
-      </main>
-    </div>
+        </header>
+        <motion.div
+          id="conteudo"
+          key={pathname}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+          className="mx-auto w-full max-w-[1320px] px-4 pb-14 pt-6 md:px-7 md:pt-7"
+        >
+          <Outlet />
+        </motion.div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

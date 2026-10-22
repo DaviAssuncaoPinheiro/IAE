@@ -1,8 +1,20 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { CalendarClock, Check, Clock, Lightbulb, Lock, Send, Users } from 'lucide-react';
-import { useDemo } from '../../lib/store';
-import { catalogoDesafios } from '../../data/turmas';
+import { CalendarClock, Check, Clock, GraduationCap, Lightbulb, Lock, NotebookPen, Send, Users } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from '@/components/ui/field';
+import { Separator } from '@/components/ui/separator';
+import { PageHeader } from '@/components/app/page';
+import { TrailGlyph } from '@/components/app/trail-glyph';
+import { useDemo } from '@/lib/store';
+import { cn } from '@/lib/utils';
+import { catalogoDesafios } from '@/data/turmas';
 
 const HOJE = '2026-10-22';
 
@@ -18,20 +30,32 @@ function dataLonga(data: string, hora: string) {
   return `${d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}, ${hora}`;
 }
 
-function Passo({ n, titulo, children }: { n: number; titulo: string; children: ReactNode }) {
+function trilhaId(trilha: string) {
+  const m = trilha.match(/Trilha (\d)/);
+  return m ? Number(m[1]) : 0;
+}
+
+function Passo({ n, titulo, descricao, children }: { n: number; titulo: string; descricao: string; children: ReactNode }) {
   return (
-    <fieldset className="card p-6">
-      <legend className="sr-only">{titulo}</legend>
-      <div className="mb-4 flex items-center gap-3">
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-ink font-mono text-xs font-bold text-white">{n}</span>
-        <h2 className="font-sans text-[16px] font-semibold" aria-hidden>{titulo}</h2>
-      </div>
-      {children}
-    </fieldset>
+    <Card className="gap-0 py-0">
+      <fieldset>
+        <legend className="sr-only">{titulo}</legend>
+        <CardHeader className="flex items-center gap-3 border-b py-4">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground font-mono text-xs font-semibold text-background">{n}</span>
+          <div>
+            <CardTitle className="text-[15px]" aria-hidden>{titulo}</CardTitle>
+            <p className="text-[13px] text-muted-foreground">{descricao}</p>
+          </div>
+        </CardHeader>
+        <CardContent className="p-6">{children}</CardContent>
+      </fieldset>
+    </Card>
   );
 }
 
-const radioCard = 'relative cursor-pointer rounded-xl border p-4 transition-all has-[:focus-visible]:outline has-[:focus-visible]:outline-[2.5px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand';
+const choice = 'cursor-pointer rounded-lg! transition-colors hover:bg-accent/50';
+const nivelInfo = { 1: 'Só perguntas orientadoras.', 2: 'Perguntas e pistas.', 3: 'Até a indicação concreta de onde olhar. Nunca código.' } as const;
+const nivelCor = { 1: 'data-[state=on]:bg-hint-1-soft data-[state=on]:text-hint-1', 2: 'data-[state=on]:bg-hint-2-soft data-[state=on]:text-hint-2', 3: 'data-[state=on]:bg-hint-3-soft data-[state=on]:text-hint-3' } as const;
 
 export default function Atribuir() {
   const { estado, atualizar, mostrarToast } = useDemo();
@@ -61,129 +85,137 @@ export default function Atribuir() {
 
   return (
     <form onSubmit={atribuir} className="space-y-6" noValidate>
-      <header>
-        <p className="eyebrow">Atribuição</p>
-        <h1 className="mt-2 text-[34px] font-bold leading-tight">Atribuir desafio</h1>
-        <p className="mt-1 text-ink-2">Escolha a turma, o desafio e o prazo. Os estudantes são avisados na hora.</p>
-      </header>
+      <PageHeader eyebrow="Atribuição" title="Atribuir desafio" description="Escolha a turma, o desafio e o prazo. Os estudantes são avisados na hora." />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
-          <Passo n={1} titulo="Turma">
-            <div className="grid gap-3 md:grid-cols-3">
+          <Passo n={1} titulo="Turma" descricao="Quem recebe o desafio">
+            <RadioGroup value={turmaId} onValueChange={setTurmaId} className="grid gap-2.5 md:grid-cols-3" aria-label="Turma">
               {estado.turmas.map((t) => (
-                <label key={t.id} className={`${radioCard} ${turmaId === t.id ? 'border-brand bg-brand-soft/50 shadow-[0_0_0_1px_#0E5E57]' : 'border-line-strong hover:border-ink-3'}`}>
-                  <input type="radio" name="turma" className="sr-only" checked={turmaId === t.id} onChange={() => setTurmaId(t.id)} />
-                  <span className="block text-[14.5px] font-semibold leading-snug">{t.nome}</span>
-                  <span className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-3"><Users className="h-3.5 w-3.5" aria-hidden /> {t.estudantes} estudantes · {t.turno}</span>
-                </label>
+                <FieldLabel key={t.id} htmlFor={`turma-${t.id}`} className={choice}>
+                  <Field orientation="horizontal" className="p-3.5!">
+                    <FieldContent>
+                      <FieldTitle className="leading-snug">{t.nome}</FieldTitle>
+                      <FieldDescription className="flex items-center gap-1.5 text-[12.5px]"><Users className="size-3.5" aria-hidden /> {t.estudantes} estudantes · {t.turno}</FieldDescription>
+                    </FieldContent>
+                    <RadioGroupItem value={t.id} id={`turma-${t.id}`} />
+                  </Field>
+                </FieldLabel>
               ))}
-            </div>
+            </RadioGroup>
           </Passo>
 
-          <Passo n={2} titulo="Desafio">
-            <div className="space-y-2.5">
+          <Passo n={2} titulo="Desafio" descricao="Catálogo alinhado às trilhas">
+            <RadioGroup value={desafioId} onValueChange={setDesafioId} className="gap-2" aria-label="Desafio">
               {catalogoDesafios.map((d) => {
-                const sel = desafioId === d.id;
                 const ativo = estado.atribuicoes.some((a) => a.turmaId === turmaId && a.desafioId === d.id);
                 return (
-                  <label key={d.id} className={`${radioCard} flex gap-4 ${sel ? 'border-brand bg-brand-soft/50 shadow-[0_0_0_1px_#0E5E57]' : 'border-line-strong hover:border-ink-3'}`}>
-                    <input type="radio" name="desafio" className="sr-only" checked={sel} onChange={() => setDesafioId(d.id)} />
-                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${sel ? 'border-brand bg-brand' : 'border-line-strong bg-white'}`} aria-hidden>{sel && <span className="h-1.5 w-1.5 rounded-full bg-white" />}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-[15px] font-semibold">{d.titulo}</span>
-                        {ativo && <span className="chip bg-marker-soft text-marker-ink">Já atribuído a esta turma</span>}
-                      </span>
-                      <span className="mt-0.5 block text-[13.5px] text-ink-2">{d.descricao}</span>
-                      <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-ink-3">
-                        <span>{d.trilha}</span><span>Bloom: {d.bloom}</span><span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden />{d.duracao}</span>
-                      </span>
-                    </span>
-                  </label>
+                  <FieldLabel key={d.id} htmlFor={`des-${d.id}`} className={choice}>
+                    <Field orientation="horizontal" className="items-start! gap-3.5 p-3.5!">
+                      <TrailGlyph id={trilhaId(d.trilha)} size="sm" className="mt-0.5" />
+                      <FieldContent className="gap-1">
+                        <FieldTitle className="flex flex-wrap items-center gap-2 text-[14.5px]">
+                          {d.titulo}
+                          {ativo && <Badge variant="outline" className="border-warning/30 bg-warning-soft font-normal text-warning">Já atribuído a esta turma</Badge>}
+                        </FieldTitle>
+                        <FieldDescription className="text-[13px]">{d.descricao}</FieldDescription>
+                        <span className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
+                          <span>{d.trilha}</span>
+                          <span className="inline-flex items-center gap-1"><GraduationCap className="size-3.5" aria-hidden />{d.bloom}</span>
+                          <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{d.duracao}</span>
+                        </span>
+                      </FieldContent>
+                      <RadioGroupItem value={d.id} id={`des-${d.id}`} className="mt-1" />
+                    </Field>
+                  </FieldLabel>
                 );
               })}
-            </div>
+            </RadioGroup>
           </Passo>
 
-          <Passo n={3} titulo="Prazo e regras">
+          <Passo n={3} titulo="Prazo e regras" descricao="Entrega e limites do tutor">
             <div className="grid gap-4 md:grid-cols-[1fr_160px]">
-              <div>
-                <label htmlFor="data" className="label">Data de entrega</label>
-                <input id="data" type="date" min={somarDias(1)} className={`field ${dataInvalida ? 'border-bad' : ''}`} value={data} onChange={(e) => setData(e.target.value)} aria-invalid={dataInvalida} aria-describedby="data-ajuda" />
-              </div>
-              <div>
-                <label htmlFor="hora" className="label">Horário</label>
-                <input id="hora" type="time" className="field" value={hora} onChange={(e) => setHora(e.target.value)} />
-              </div>
+              <Field data-invalid={dataInvalida}>
+                <FieldLabel htmlFor="data">Data de entrega</FieldLabel>
+                <Input id="data" type="date" min={somarDias(1)} value={data} onChange={(e) => setData(e.target.value)} aria-invalid={dataInvalida} aria-describedby="data-ajuda" />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="hora">Horário</FieldLabel>
+                <Input id="hora" type="time" value={hora} onChange={(e) => setHora(e.target.value)} />
+              </Field>
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2" id="data-ajuda">
-              {dataInvalida ? <p className="text-[13px] font-semibold text-bad">Escolha uma data a partir de amanhã.</p> : <span className="text-[13px] text-ink-3">Atalhos:</span>}
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5" id="data-ajuda">
+              {dataInvalida ? <p className="mr-1 text-[13px] font-medium text-danger">Escolha uma data a partir de amanhã.</p> : <span className="mr-1 text-[13px] text-muted-foreground">Atalhos:</span>}
               {[['+7 dias', 7], ['+14 dias', 14], ['+21 dias', 21]].map(([r, d]) => (
-                <button key={r} type="button" onClick={() => setData(somarDias(d as number))} className="rounded-full border border-line-strong px-2.5 py-0.5 text-[12.5px] font-medium text-ink-2 hover:border-ink-3 hover:text-ink">{r}</button>
+                <Button key={r} type="button" variant="outline" size="sm" onClick={() => setData(somarDias(d as number))} className={cn('h-7 rounded-full px-3 text-[12.5px]', data === somarDias(d as number) && 'border-primary/40 bg-brand-soft text-brand-ink')}>{r}</Button>
               ))}
             </div>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div>
-                <p className="label flex items-center gap-1.5"><Lightbulb className="h-4 w-4 text-tutor" aria-hidden /> Nível máximo de dica do tutor</p>
-                <div className="grid grid-cols-3 gap-1 rounded-xl bg-sunken p-1" role="radiogroup" aria-label="Nível máximo de dica">
-                  {([1, 2, 3] as const).map((n) => (
-                    <label key={n} className={`cursor-pointer rounded-lg py-2 text-center text-[13px] font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${nivel === n ? 'bg-white text-ink shadow-card' : 'text-ink-2 hover:text-ink'}`}>
-                      <input type="radio" name="nivel" className="sr-only" checked={nivel === n} onChange={() => setNivel(n)} />
-                      Nível {n}
-                    </label>
-                  ))}
-                </div>
-                <p className="hint mt-1.5">{nivel === 1 ? 'Só perguntas orientadoras.' : nivel === 2 ? 'Perguntas e pistas.' : 'Até a indicação concreta de onde olhar. Nunca código.'}</p>
-              </div>
+            <Separator className="my-6" />
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <Field>
+                <FieldLabel id="nivel-l" className="flex items-center gap-1.5"><Lightbulb className="size-4 text-tutor" aria-hidden /> Nível máximo de dica do tutor</FieldLabel>
+                <ToggleGroup type="single" variant="outline" value={String(nivel)} onValueChange={(v) => v && setNivel(Number(v) as 1 | 2 | 3)} aria-labelledby="nivel-l" className="w-full">
+                  {([1, 2, 3] as const).map((n) => <ToggleGroupItem key={n} value={String(n)} className={cn('flex-1', nivelCor[n])}>Nível {n}</ToggleGroupItem>)}
+                </ToggleGroup>
+                <FieldDescription>{nivelInfo[nivel]}</FieldDescription>
+              </Field>
               <div className="space-y-2.5">
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
-                  <input type="checkbox" checked={diario} onChange={(e) => setDiario(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] accent-brand" />
-                  <span className="text-[14px]"><span className="font-semibold">Diário de decisões obrigatório</span><span className="block text-[13px] text-ink-3">A entrega só finaliza com o diário completo.</span></span>
-                </label>
-                <div className="flex items-start gap-3 rounded-xl border border-dashed border-line-strong bg-paper/60 p-3">
-                  <Lock className="mt-0.5 h-[18px] w-[18px] text-ink-3" aria-hidden />
-                  <span className="text-[14px]"><span className="font-semibold">Especificação antes do código</span><span className="block text-[13px] text-ink-3">Regra da plataforma, sempre ativa.</span></span>
+                <FieldLabel htmlFor="diario" className={choice}>
+                  <Field orientation="horizontal" className="p-3!">
+                    <FieldContent>
+                      <FieldTitle>Diário de decisões obrigatório</FieldTitle>
+                      <FieldDescription className="text-[12.5px]">A entrega só finaliza com o diário completo.</FieldDescription>
+                    </FieldContent>
+                    <Switch id="diario" checked={diario} onCheckedChange={setDiario} />
+                  </Field>
+                </FieldLabel>
+                <div className="flex items-start gap-3 rounded-lg border border-dashed bg-muted/40 p-3">
+                  <Lock className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <span className="text-sm"><span className="font-medium">Especificação antes do código</span><span className="block text-[12.5px] text-muted-foreground">Regra da plataforma, sempre ativa.</span></span>
                 </div>
               </div>
             </div>
           </Passo>
         </div>
 
-        <aside className="xl:sticky xl:top-20 xl:self-start">
-          <div className="overflow-hidden rounded-card bg-ink-900 text-white shadow-lift">
-            <div className="p-6">
-              <p className="font-mono text-2xs uppercase text-marker">Resumo</p>
-              <p className="mt-3 font-display text-xl font-semibold leading-snug">{desafio.titulo}</p>
-              <p className="mt-1 text-[13px] text-[#BDB8AC]">{desafio.trilha}</p>
-              <dl className="mt-5 space-y-3 text-[14px]">
-                <div className="flex gap-3"><Users className="mt-0.5 h-4 w-4 shrink-0 text-[#8C909A]" aria-hidden /><div><dt className="sr-only">Turma</dt><dd>{turma.nome}<span className="block text-[13px] text-[#A8A396]">{turma.estudantes} estudantes serão avisados</span></dd></div></div>
-                <div className="flex gap-3"><CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[#8C909A]" aria-hidden /><div><dt className="sr-only">Prazo</dt><dd className="first-letter:uppercase">{dataInvalida ? 'Prazo inválido' : dataLonga(data, hora)}</dd></div></div>
-                <div className="flex gap-3"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#8C909A]" aria-hidden /><div><dt className="sr-only">Tutor</dt><dd>Dicas até o nível {nivel}{diario ? ' · diário obrigatório' : ''}</dd></div></div>
-              </dl>
+        <aside className="space-y-4 xl:sticky xl:top-20">
+          <Card className="gap-0 overflow-hidden py-0 shadow-md">
+            <div className="relative bg-[linear-gradient(140deg,oklch(0.5_0.215_268),oklch(0.42_0.2_285))] p-5 text-white">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/70">Resumo</p>
+              <p className="mt-2 text-[17px] font-semibold leading-snug tracking-[-0.015em]">{desafio.titulo}</p>
+              <p className="mt-1 text-[13px] text-white/75">{desafio.trilha}</p>
             </div>
-            <div className="dark-scope border-t border-white/10 p-4">
-              <button type="submit" disabled={dataInvalida || jaAtribuido} className="btn w-full bg-marker text-ink hover:bg-[#F8CF6E] disabled:bg-white/10 disabled:text-[#8C909A]">
-                {jaAtribuido ? <><Check className="h-4 w-4" aria-hidden /> Já atribuído</> : <><Send className="h-4 w-4" aria-hidden /> Atribuir desafio</>}
-              </button>
+            <dl className="space-y-3.5 p-5 text-sm">
+              <div className="flex gap-3"><Users className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><div><dt className="sr-only">Turma</dt><dd className="font-medium">{turma.nome}<span className="block text-[13px] font-normal text-muted-foreground">{turma.estudantes} estudantes serão avisados</span></dd></div></div>
+              <div className="flex gap-3"><CalendarClock className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><div><dt className="sr-only">Prazo</dt><dd className={cn('first-letter:uppercase', dataInvalida && 'text-danger')}>{dataInvalida ? 'Prazo inválido' : dataLonga(data, hora)}</dd></div></div>
+              <div className="flex gap-3"><Lightbulb className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><div><dt className="sr-only">Tutor</dt><dd>Dicas até o nível {nivel}</dd></div></div>
+              <div className="flex gap-3"><NotebookPen className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><div><dt className="sr-only">Diário</dt><dd>{diario ? 'Diário obrigatório' : 'Diário opcional'}</dd></div></div>
+            </dl>
+            <div className="border-t p-4">
+              <Button type="submit" size="lg" disabled={dataInvalida || jaAtribuido} className="w-full">
+                {jaAtribuido ? <><Check /> Já atribuído</> : <><Send /> Atribuir desafio</>}
+              </Button>
             </div>
-          </div>
-          <div className="mt-4 card p-5">
-            <p className="text-sm font-semibold">Atribuições ativas</p>
-            <ul className="mt-3 space-y-2.5">
-              {estado.atribuicoes.map((a) => {
-                const t = estado.turmas.find((x) => x.id === a.turmaId);
-                const d = catalogoDesafios.find((x) => x.id === a.desafioId);
-                return (
-                  <li key={a.id} className="text-[13.5px] leading-snug">
-                    <span className="font-semibold">{d?.titulo}</span>
-                    <span className="block text-ink-3">{t?.nome} · até {new Date(a.prazo).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          </Card>
+          <Card className="gap-3 py-5">
+            <CardHeader className="px-5"><CardTitle className="text-sm">Atribuições ativas</CardTitle></CardHeader>
+            <CardContent className="px-5">
+              <ul className="space-y-3">
+                {estado.atribuicoes.map((a) => {
+                  const t = estado.turmas.find((x) => x.id === a.turmaId);
+                  const d = catalogoDesafios.find((x) => x.id === a.desafioId);
+                  return (
+                    <li key={a.id} className="flex gap-2.5 text-[13px] leading-snug">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                      <span><span className="font-medium">{d?.titulo}</span><span className="block text-muted-foreground">{t?.nome} · até {new Date(a.prazo).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </CardContent>
+          </Card>
         </aside>
       </div>
     </form>
