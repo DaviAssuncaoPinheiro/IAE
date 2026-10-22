@@ -509,7 +509,7 @@ ICONS = {
     7: ["hammer", "anchor", "layers"],
     8: ["message-square-quote", "pyramid", "globe"],
     9: ["graduation-cap", "presentation", "shield-check"],
-    23: ["users", "plug", "messages-square"],
+    23: ["users", "gauge", "messages-square"],
 }
 # detalhe ampliado (x, y, largura, altura relativos à imagem)
 DETAIL = {

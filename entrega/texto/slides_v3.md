@@ -240,10 +240,10 @@ Layouts: dois slides seguidos nunca repetem o layout.
 - Título: Próximos passos e perguntas
 - Tópicos:
   - Testar com um professor e uma turma
-  - Ligar a IA de verdade
-  - Criar fórum e portfólio do aluno
+  - Medir se o aluno aprende mais com o tutor
+  - Ouvir os professores e ajustar os desafios
 - Imagem: telas/10-painel-dark.png (pequena, opcional)
-- Notas: Fala: Pedro. O protótipo mostra como o sistema funciona, mas a IA e as notas ainda são simuladas. Os próximos passos são testar com um professor e uma turma de verdade, ligar a IA de verdade e criar o que ficou para depois, como fórum e portfólio. Obrigado. Agora podemos responder perguntas.
+- Notas: Fala: Pedro. O protótipo mostra como o sistema funciona, mas a IA e as notas ainda são simuladas. Os próximos passos são testar com um professor e uma turma de verdade, medir se o aluno realmente aprende mais com o tutor e ouvir os professores para ajustar os desafios. Obrigado. Agora podemos responder perguntas.
 
 ---
 
