@@ -1,52 +1,37 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, CircleAlert, CircleCheck, CircleX, Coins, FlaskConical, Info, MessageSquareQuote, NotebookPen, ShieldCheck } from 'lucide-react';
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { NumberTicker } from '@/components/magicui/number-ticker';
-import { ProgressRing } from '@/components/app/progress-ring';
-import { Stagger, StaggerItem } from '@/components/app/page';
+import { AlertCircle, ArrowRight, CheckCircle, Edit05, XCircle } from '@untitledui/icons';
+import { Button } from '@/components/base/buttons/button';
+import { Badge } from '@/components/base/badges/badges';
+import { ProgressBarCircle } from '@/components/base/progress-indicators/progress-circles';
+import { Accordion, Card } from '@/components/app/ui';
 import { useDemo } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cx } from '@/utils/cx';
 import { feedbackGeral, resultadoTestes, resultadoUsoCritico, type ResultadoCriterio, type StatusCriterio } from '@/data/desafio';
 
-const estilo: Record<StatusCriterio, { icone: typeof CircleCheck; cor: string; badge: string; rotulo: string }> = {
-  passou: { icone: CircleCheck, cor: 'text-success', badge: 'border-success/30 bg-success-soft text-success', rotulo: 'Atendido' },
-  falhou: { icone: CircleX, cor: 'text-danger', badge: 'border-destructive/30 bg-danger-soft text-danger', rotulo: 'Não atendido' },
-  parcial: { icone: CircleAlert, cor: 'text-warning', badge: 'border-warning/30 bg-warning-soft text-warning', rotulo: 'Parcial' },
+const estilo: Record<StatusCriterio, { icone: typeof CheckCircle; cor: string; rotulo: string; badge: 'success' | 'error' | 'warning' }> = {
+  passou: { icone: CheckCircle, cor: 'text-fg-success-primary', rotulo: 'Atendido', badge: 'success' },
+  falhou: { icone: XCircle, cor: 'text-fg-error-primary', rotulo: 'Ainda não', badge: 'error' },
+  parcial: { icone: AlertCircle, cor: 'text-fg-warning-primary', rotulo: 'Em parte', badge: 'warning' },
 };
 
-function Lista({ titulo, descricao, icone: Icone, itens, id }: { titulo: string; descricao: string; icone: typeof FlaskConical; itens: ResultadoCriterio[]; id: string }) {
-  const ok = itens.filter((i) => i.status === 'passou').length;
+function Lista({ itens }: { itens: ResultadoCriterio[] }) {
   return (
-    <Card aria-labelledby={id} className="gap-0 overflow-hidden py-0">
-      <CardHeader className="border-b py-4">
-        <CardTitle id={id} className="flex items-center gap-2 text-[15px]"><Icone className="size-4 text-muted-foreground" aria-hidden /> {titulo}</CardTitle>
-        <CardDescription>{descricao}</CardDescription>
-        <CardAction className="flex items-center gap-2.5 self-center">
-          <span className="flex gap-0.5" aria-hidden>{itens.map((it) => <span key={it.id} className={cn('h-4 w-1.5 rounded-sm', it.status === 'passou' ? 'bg-success' : it.status === 'falhou' ? 'bg-danger' : 'bg-warning')} />)}</span>
-          <span className="num font-mono text-[13px] text-muted-foreground">{ok}/{itens.length}</span>
-        </CardAction>
-      </CardHeader>
-      <ul className="divide-y">
-        {itens.map((it) => {
-          const e = estilo[it.status];
-          return (
-            <li key={it.id} className="flex gap-3 px-6 py-3.5 transition-colors hover:bg-muted/40">
-              <e.icone className={cn('mt-0.5 size-[18px] shrink-0', e.cor)} aria-hidden />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="min-w-0 flex-1 text-[14px] font-medium leading-snug">{it.descricao}</p>
-                  <Badge variant="outline" className={cn('shrink-0', e.badge)}>{e.rotulo}</Badge>
-                </div>
-                <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{it.detalhe}</p>
-                <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">peso {it.peso}</p>
+    <ul className="divide-y divide-border-secondary">
+      {itens.map((it) => {
+        const e = estilo[it.status];
+        return (
+          <li key={it.id} className="flex gap-3 py-3.5">
+            <e.icone className={cx('mt-0.5 size-5 shrink-0', e.cor)} aria-hidden />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="text-md font-semibold text-primary">{it.descricao}</p>
+                <Badge type="pill-color" color={e.badge} size="sm">{e.rotulo}</Badge>
               </div>
-            </li>
-          );
-        })}
-      </ul>
-    </Card>
+              <p className="mt-0.5 text-sm text-tertiary">{it.detalhe}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -55,69 +40,55 @@ export default function Resultado() {
   const testesOk = resultadoTestes.filter((t) => t.status === 'passou').length;
   const usoOk = resultadoUsoCritico.filter((t) => t.status === 'passou').length;
   return (
-    <Stagger className="space-y-5">
-      <StaggerItem as="section" className="overflow-hidden rounded-xl border bg-card shadow-sm">
-        <div className="grid gap-6 bg-[radial-gradient(70%_120%_at_0%_0%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_70%)] p-6 md:grid-cols-[auto_1fr_auto] md:items-center">
-          <ProgressRing value={feedbackGeral.nota / 10} size={112} stroke={9} from="oklch(0.65 0.18 250)" to="oklch(0.5 0.22 285)" label={`Nota ${feedbackGeral.nota.toLocaleString('pt-BR')} de 10`}>
-            <span className="text-center leading-none">
-              <NumberTicker value={feedbackGeral.nota} decimalPlaces={1} className="block text-[32px] font-semibold tracking-[-0.04em]" />
-              <span className="text-[11px] text-muted-foreground">de 10</span>
-            </span>
-          </ProgressRing>
-          <div>
-            <p className="eyebrow">Nota preliminar · avaliação automática</p>
-            <h2 className="mt-1.5 text-[24px] font-semibold leading-tight tracking-[-0.03em]">Bom caminho, falta validar a saída do modelo</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Badge variant="outline" className={estilo.passou.badge}><CircleCheck aria-hidden /> {testesOk + usoOk} critérios atendidos</Badge>
-              <Badge variant="outline" className={estilo.falhou.badge}><CircleX aria-hidden /> 2 não atendidos</Badge>
-              <Badge variant="outline" className={estilo.parcial.badge}><CircleAlert aria-hidden /> 1 parcial</Badge>
-            </div>
-          </div>
-          {estado.entregaFinalizada ? (
-            <Badge variant="outline" className="h-8 px-3 text-[13px] text-success"><CircleCheck aria-hidden /> Entrega finalizada</Badge>
-          ) : (
-            <Button asChild size="lg"><Link to="/estudante/desafio/diario"><NotebookPen /> Registrar diário para finalizar <ArrowRight /></Link></Button>
-          )}
+    <div className="flex flex-col gap-6">
+      <Card as="section" aria-labelledby="nota-h" className="grid gap-8 p-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
+        <div className="mx-auto">
+          <ProgressBarCircle value={feedbackGeral.nota} max={10} size="xs" label="Nota" valueFormatter={(v) => v.toLocaleString('pt-BR')} />
         </div>
-        <dl className="grid grid-cols-1 divide-y border-t sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {[
-            { k: 'Testes automatizados', v: `${testesOk}/${resultadoTestes.length}`, d: 'aprovados', i: FlaskConical },
-            { k: 'Uso crítico da IA', v: `${usoOk}/${resultadoUsoCritico.length}`, d: 'atendidos', i: ShieldCheck },
-            { k: 'Tokens no teste', v: '4.812', d: 'de 6.000', i: Coins },
-          ].map((x) => (
-            <div key={x.k} className="flex items-center gap-3 px-6 py-3.5">
-              <x.i className="size-4 text-muted-foreground" aria-hidden />
-              <dt className="text-[13px] text-muted-foreground">{x.k}</dt>
-              <dd className="ml-auto text-right"><span className="num text-[15px] font-semibold">{x.v}</span> <span className="text-xs text-muted-foreground">{x.d}</span></dd>
-            </div>
-          ))}
-        </dl>
-      </StaggerItem>
+        <div>
+          <p className="text-sm font-semibold text-brand-secondary">Correção automática · nota preliminar</p>
+          <h2 id="nota-h" className="mt-2 text-display-xs font-bold text-primary">Bom trabalho, Lucas. Falta validar a resposta do modelo.</h2>
+          <p className="mt-3 text-md text-tertiary">{feedbackGeral.resumo}</p>
+        </div>
+      </Card>
 
-      <div className="grid items-start gap-5 lg:grid-cols-2">
-        <StaggerItem><Lista id="testes-h" titulo="Testes automatizados" descricao="20 chamados do conjunto de avaliação" icone={FlaskConical} itens={resultadoTestes} /></StaggerItem>
-        <StaggerItem><Lista id="uso-h" titulo="Critérios de uso crítico da IA" descricao="Especificação, privacidade e revisão humana" icone={ShieldCheck} itens={resultadoUsoCritico} /></StaggerItem>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <Card as="section" aria-labelledby="melhorar-h" className="p-6">
+          <h2 id="melhorar-h" className="text-lg font-bold text-primary">O que melhorar agora</h2>
+          <ol className="mt-4 flex flex-col gap-4">
+            {feedbackGeral.proximosPassos.map((p, i) => (
+              <li key={p} className="flex gap-3 text-md text-secondary">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-secondary text-sm font-bold text-brand-secondary">{i + 1}</span>
+                <span className="pt-0.5">{p}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+
+        <div className="flex flex-col gap-3">
+          <Accordion title="Testes automáticos" meta={`${testesOk} de ${resultadoTestes.length} passaram`}>
+            <Lista itens={resultadoTestes} />
+          </Accordion>
+          <Accordion title="Uso responsável da IA" meta={`${usoOk} de ${resultadoUsoCritico.length} atendidos`}>
+            <Lista itens={resultadoUsoCritico} />
+          </Accordion>
+          <p className="px-1 text-sm text-tertiary">Nota simulada neste protótipo. Na plataforma, a professora revisa e pode ajustar.</p>
+        </div>
       </div>
 
-      <StaggerItem as="section">
-        <Card aria-labelledby="feedback-h" className="gap-0 py-0">
-          <CardContent className="grid gap-6 p-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <div>
-              <h2 id="feedback-h" className="flex items-center gap-2 text-[15px] font-semibold"><MessageSquareQuote className="size-4 text-primary" aria-hidden /> Feedback geral</h2>
-              <blockquote className="mt-3 border-l-2 border-primary/40 pl-4 text-[15.5px] leading-relaxed text-foreground/80">{feedbackGeral.resumo}</blockquote>
+      <Card className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
+        {estado.entregaFinalizada ? (
+          <p className="flex flex-1 items-center gap-2 text-md font-semibold text-success-primary"><CheckCircle className="size-5" aria-hidden /> Entrega finalizada. A professora já recebeu seu diário.</p>
+        ) : (
+          <>
+            <div className="flex-1">
+              <p className="text-md font-bold text-primary">Último passo: o diário</p>
+              <p className="text-md text-tertiary">Conte o que fez com cada sugestão da IA para finalizar a entrega.</p>
             </div>
-            <div className="rounded-lg border bg-muted/40 p-5">
-              <p className="text-sm font-semibold">Próximos passos sugeridos</p>
-              <ol className="mt-3 space-y-2.5">
-                {feedbackGeral.proximosPassos.map((p, i) => (
-                  <li key={p} className="flex gap-3 text-[13.5px] leading-snug text-foreground/80"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-background font-mono text-[11px] font-semibold ring-1 ring-border">{i + 1}</span>{p}</li>
-                ))}
-              </ol>
-            </div>
-          </CardContent>
-        </Card>
-      </StaggerItem>
-      <p className="flex items-center gap-2 text-[13px] text-muted-foreground"><Info className="size-4" aria-hidden /> Correção simulada neste protótipo. Na plataforma, a professora pode revisar e ajustar a nota.</p>
-    </Stagger>
+            <Button href="#/estudante/desafio/diario" size="lg" iconLeading={Edit05} iconTrailing={ArrowRight}>Escrever diário</Button>
+          </>
+        )}
+      </Card>
+    </div>
   );
 }

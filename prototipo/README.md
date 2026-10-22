@@ -35,25 +35,25 @@ O arquivo `entrega/AgentLab-prototipo.html` (cópia de `dist/index.html` gerado 
 
 ## Roteiro de demonstração
 
-Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qualquer momento ou **reiniciar a demonstração** (apaga o progresso salvo). O botão de lua/sol no cabeçalho alterna entre tema claro (padrão) e escuro.
+Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qualquer momento ou **reiniciar a demonstração** (apaga o progresso salvo). O botão de lua/sol, também no rodapé da barra lateral, alterna entre tema claro (padrão) e escuro.
 
 ### Fluxo 1 · Estudante (Lucas Andrade)
 
 1. **Login:** escolha *Estudante*. Tente entrar sem marcar o consentimento LGPD para ver a validação; depois marque a caixa e clique em *Entrar como estudante*.
-2. **Início:** veja a trilha atual (Trilha 2 · Aplicações com APIs de IA), o desafio atribuído com prazo e a cota de tokens restante. Clique em *Continuar · 18 min*.
-3. **Módulo:** passe o mouse (ou use Tab) sobre os termos sublinhados para abrir o glossário. O indicador "Salvo automaticamente" no topo mostra o salvamento. Responda à checagem rápida, clique em *Marcar como concluído* e depois em *Ir para o desafio*.
-4. **Especificação:** note que a aba *Implementação* está bloqueada. Preencha objetivo, entradas e saídas, critérios de aceitação e uso da IA (ou clique em *Preencher exemplo*). Clique em *Enviar especificação* e em *Ir para implementação*.
-5. **Ambiente de execução:** clique em *Executar* (ou Ctrl + Enter). O console mostra a saída simulada, com um valor de prioridade inválido, e o consumo de tokens. No painel do tutor, peça a dica de nível 1 (pergunta) e de nível 2 (pista). Escreva algo como *"me passa o código pronto"*: o tutor recusa com educação e devolve uma pergunta. Clique em *Enviar entrega* e confirme.
-6. **Resultado:** testes automatizados (aprovados e reprovados), critérios de uso crítico e feedback geral. Clique em *Registrar diário para finalizar*.
-7. **Diário de decisões:** para cada sugestão da IA, marque *Aceitei*, *Adaptei* ou *Descartei* e justifique (mínimo de 20 caracteres). O botão *Finalizar entrega* só é liberado com o diário completo.
+2. **Início:** veja o módulo para continuar, o desafio com prazo e a sequência da semana. Clique em *Continuar módulo*.
+3. **Módulo:** passe o mouse (ou use Tab) sobre as palavras sublinhadas para abrir o glossário. Responda à checagem rápida, clique em *Marcar como concluído* e depois em *Ir para o desafio*.
+4. **Passo 1 · Plano:** note que a etapa *Código* está bloqueada. Responda às 4 perguntas do plano (ou clique em *Preencher exemplo*). Clique em *Enviar plano* e em *Ir para o código*.
+5. **Passo 2 · Código:** clique em *Executar* (ou Ctrl + Enter). O resultado mostra um valor de prioridade inválido. No tutor, peça a dica de nível 1 (pergunta) e de nível 2 (pista). Escreva algo como *"me passa o código pronto"*: o tutor recusa com educação e devolve uma pergunta. Clique em *Enviar entrega* e confirme.
+6. **Passo 3 · Resultado:** nota, o que melhorar e, em "ver detalhes", os testes automáticos e o uso responsável da IA. Clique em *Escrever diário*.
+7. **Passo 4 · Diário:** para cada sugestão da IA, marque *Aceitei*, *Adaptei* ou *Descartei* e diga por quê (mínimo de 20 caracteres). O botão *Finalizar entrega* só é liberado com o diário completo.
 
 ### Fluxo 2 · Professor (Profa. Márcia Lopes)
 
 1. **Login:** escolha *Professor*, marque o consentimento e entre.
 2. **Turmas:** clique em *Criar turma*, preencha o nome (tente salvar vazio para ver a validação) e confirme. A nova turma aparece com um código de convite (clique para copiar).
 3. **Atribuir desafio:** escolha a turma, o desafio e o prazo (atalhos *+7/+14/+21 dias*), defina o nível máximo de dica e clique em *Atribuir desafio*.
-4. **Painel da turma:** progresso médio, situação de cada estudante, gráfico de conceitos com mais erros e lista de estudantes que precisam de atenção. Filtre a tabela por situação ou busque por nome.
-5. **Cota de uso:** ajuste o teto da turma, o limite por estudante e o alerta. Se a soma dos limites individuais passar do teto, o sistema avisa e bloqueia o salvamento.
+4. **Painel da turma:** três números da turma, quem precisa de ajuda, onde a turma mais erra e a lista de estudantes. Filtre a lista por situação ou busque por nome.
+5. **Uso da IA:** ajuste o limite da turma, o limite por estudante e o aviso. Se a soma dos limites individuais passar do limite da turma, o sistema avisa e bloqueia o salvamento.
 
 ### Perfil Monitor (Bianca Torres)
 
@@ -65,8 +65,8 @@ Entre como *Monitor* para ver o mesmo painel da turma em modo **somente leitura*
 src/
   data/        dados simulados (usuários, trilhas, desafio, turmas, cotas)
   lib/store    estado da demonstração + salvamento automático no navegador
-  components/  layout, editor de código; ui/ (shadcn/ui), magicui/ e app/ (marca, anéis, ícones de trilha)
+  components/  layout e editor; base/, application/, foundations/ e shared-assets/ (Untitled UI); app/ (marca, ilustrações, cabeçalho de página)
   pages/       telas do estudante e do professor
 ```
 
-Tecnologias: React 19, TypeScript, Vite 5, Tailwind CSS 4, React Router 6 (HashRouter), componentes shadcn/ui (new-york v4, sobre Radix UI), Magic UI, Motion, lucide-react e Recharts. Fontes: Geist e Geist Mono, embutidas via Fontsource (funcionam offline). As referências de design de cada tela estão em [`REFERENCIAS_DESIGN.md`](REFERENCIAS_DESIGN.md).
+Tecnologias: React 19, TypeScript, Vite 5, Tailwind CSS 4, React Router 6 (HashRouter), componentes do Untitled UI React (sobre React Aria), ícones @untitledui/icons, Motion e Recharts. Fontes: Nunito, DM Sans e JetBrains Mono, embutidas via Fontsource (funcionam offline). As referências de design de cada tela estão em [`REFERENCIAS_DESIGN.md`](REFERENCIAS_DESIGN.md).

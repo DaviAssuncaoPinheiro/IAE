@@ -19,7 +19,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Tema>(inicial);
   useEffect(() => {
     const raiz = document.documentElement;
-    raiz.classList.toggle('dark', theme === 'dark');
+    raiz.classList.toggle('dark-mode', theme === 'dark');
     raiz.style.colorScheme = theme;
     try { window.localStorage.setItem(CHAVE, theme); } catch { /* ignora */ }
   }, [theme]);

@@ -76,12 +76,12 @@ export const conceitosErro = [
   { conceito: 'Tratamento de alucinação', taxa: 0.48, alunos: 13 },
   { conceito: 'Exemplos no prompt (few-shot)', taxa: 0.39, alunos: 11 },
   { conceito: 'Dados pessoais no prompt', taxa: 0.29, alunos: 8 },
-  { conceito: 'Controle de custo em tokens', taxa: 0.21, alunos: 6 },
+  { conceito: 'Controle do custo da IA', taxa: 0.21, alunos: 6 },
 ];
 
 export const alunosAtencao = [
   { nome: 'Caio Menezes', motivo: 'Sem atividade há 6 dias e especificação incompleta', tipo: 'inatividade' as const },
-  { nome: 'Daniela Souza', motivo: 'Usou 92% do limite individual de tokens', tipo: 'cota' as const },
+  { nome: 'Daniela Souza', motivo: 'Usou 92% do seu limite de uso da IA', tipo: 'cota' as const },
   { nome: 'Igor Batista', motivo: 'Pediu 9 dicas, 5 delas no nível 3', tipo: 'dependencia' as const },
   { nome: 'Gabriel Nunes', motivo: 'Ainda não iniciou o desafio; prazo em 9 dias', tipo: 'inatividade' as const },
 ];

@@ -1,36 +1,45 @@
 # Referências de design · AgentLab
 
-Este documento lista, para cada tela, a referência de produto usada e os componentes de biblioteca usados no redesenho visual.
+## Plano por tela (fica · sai · ação principal)
 
-**Sobre o Mobbin:** a busca no Mobbin não pôde ser usada porque a conta conectada não tem plano pago. Por isso as referências abaixo são produtos públicos e os blocos oficiais do shadcn/ui, que já seguem esses padrões. Não há links do Mobbin.
+1. **Login:** fica perfil, e-mail, senha e consentimento; sai a vitrine de código; entra uma ilustração acolhedora. Ação: **Entrar**.
+2. **Início:** fica "continue de onde parou" (módulo 4), o desafio com prazo e a sequência da semana; as 6 trilhas vão para um acordeão. Ação: **Continuar módulo**.
+3. **Módulo:** fica a leitura em uma coluna e o glossário em tooltip; saem a coluna de glossário e os chips. Ação: **Marcar como concluído** (depois, Ir para o desafio).
+4. **Plano (passo 1 de 4):** fica o desafio resumido e as 4 perguntas do plano; regras e exemplos vão para acordeão; sai "Bloom". Ação: **Enviar plano**.
+5. **Código (passo 2 de 4):** ficam editor, resultado e tutor; o tutor explica os 3 níveis de dica em linguagem simples; saem "sandbox", "rede bloqueada" e contagens de tokens. Ação: **Executar**.
+6. **Resultado (passo 3 de 4):** ficam nota, mensagem calorosa e "o que melhorar"; testes e uso responsável vão para acordeão. Ação: **Escrever diário**.
+7. **Diário (passo 4 de 4):** fica uma sugestão por cartão (decisão + justificativa) e o progresso; sucesso com ilustração. Ação: **Finalizar entrega**.
+8. **Turmas:** ficam cartões simples (nome, estudantes, progresso, convite). Ação: **Criar turma**.
+9. **Atribuir:** ficam 3 passos numa coluna e um resumo fixo; saem metadados de catálogo. Ação: **Atribuir desafio**.
+10. **Painel:** ficam 3 números grandes, "quem precisa de ajuda", onde a turma mais erra e a lista de estudantes. Ação: **Atribuir desafio** (monitor só lê).
+11. **Uso da IA (cota):** ficam o uso do mês, o gráfico e os limites. Ação: **Salvar limites**.
 
-## Bibliotecas (código copiado, não inventado)
+## Base: Untitled UI React (MIT)
 
-| Origem | Versão / caminho | O que foi usado |
-|---|---|---|
-| **shadcn/ui** (new-york v4) | tag `shadcn@3.5.0`, `apps/v4/registry/new-york-v4/ui/*` | alert, avatar, badge, breadcrumb, button, card, chart, checkbox, dialog, dropdown-menu, field, input, kbd, label, progress, radio-group, select, separator, sheet, sidebar, skeleton, slider, sonner, switch, table, tabs, textarea, toggle-group, tooltip |
-| **shadcn/ui blocks** | `blocks/dashboard-01`, `blocks/login-02`/`login-04`, `blocks/sidebar-07` | layout com barra lateral *inset* recolhível, menu do usuário no rodapé (NavUser), cartões de KPI com gradiente (SectionCards), tela de login dividida |
-| **Magic UI** | `magicuidesign/magicui`, `apps/www/registry/magicui/*` | border-beam (módulo atual e vitrine do login), number-ticker (indicadores), animated-gradient-text (título do login), dot-pattern (fundo do login) |
-| Radix UI | primitivos `@radix-ui/react-*` | base acessível dos componentes acima |
-| Motion | `motion` 12 | transições de página, entrada escalonada e microinterações |
-| Recharts | 2.15, via `chart` do shadcn | gráficos de conceitos e de uso diário |
-| Tipografia | Geist e Geist Mono (Vercel, OFL) | interface e código |
-| Paleta do editor | GitHub Dark (Primer) | realce de sintaxe e console |
+Repositório `untitleduico/react`, commit `1d410cb` (09/10/2026). Os componentes foram copiados sem mudar a anatomia; só os tokens mudaram (cor, raio dos botões, fonte e sombra).
 
-## Tela por tela
+| Origem no Untitled UI | Uso no AgentLab |
+|---|---|
+| `styles/theme.css` (tokens semânticos) | base de cores, textos, bordas e modo escuro (`.dark-mode`) |
+| `base/buttons` (Button, ButtonUtility) | ação principal laranja em pílula, ações secundárias |
+| `base/input`, `base/textarea`, `base/checkbox`, `base/radio-buttons`, `base/toggle`, `base/slider`, `base/select` | formulários (login, plano, diário, turma, limites) |
+| `base/button-group` | Aceitei / Adaptei / Descartei, turno, nível de dica |
+| `base/badges`, `base/avatar`, `base/tooltip`, `base/dropdown` | situação, pessoas, glossário, menu do perfil |
+| `base/progress-indicators` (barra e círculo) | progresso da trilha, nota, diário, uso da IA |
+| `application/app-navigation` (NavList, NavItem, MobileHeader) | barra lateral e menu no celular |
+| `application/modals`, `application/tabs`, `application/table` | criar turma, termo LGPD, envio; filtro e lista de estudantes |
+| `application/charts/charts-base` | tooltip do gráfico de uso por dia |
+| `foundations/featured-icon` | ícones de destaque nos modais e no aviso de uso responsável |
 
-| Tela | Referência principal | Componentes |
-|---|---|---|
-| 01 Login | Vercel / Linear (login dividido com vitrine do produto) · bloco `login-02` | Field (cartões de escolha), RadioGroup, Input, Checkbox, Dialog, Button; Magic UI dot-pattern, animated-gradient-text, border-beam |
-| 02 Início do estudante | Brilliant (trilha em caminho vertical), Duolingo (sequência de dias), Codecademy (continuar de onde parou) | Card, Progress, Badge, anel de progresso, iconografia por trilha; Magic UI border-beam, number-ticker |
-| 03 Módulo | Brilliant (leitura guiada) e documentação da Stripe (sumário lateral e glossário) | Tooltip (glossário), Alert, RadioGroup, Card, Badge |
-| 04 Especificação | stepper de onboarding da Vercel / Linear | etapas do desafio com Tooltip, Card, Textarea, Input, Separator |
-| 05 Ambiente + tutor | Replit / GitHub Codespaces (editor e console escuros); GitHub Copilot Chat / Cursor (painel de chat) | Button, Kbd, Tooltip, Dialog, Badge; editor com paleta GitHub Dark; escada de dicas em três cores |
-| 06 Resultado | GitHub Actions (lista de checks) e resumo de deploy da Vercel | Card, Badge, anel de nota, number-ticker |
-| 07 Diário | formulário de revisão do GitHub Pull Request | ToggleGroup, Textarea, Badge, Card |
-| 08 Turmas | grade de projetos da Vercel e de times do Linear | Card, Dialog, Select, ToggleGroup, Field, Tooltip |
-| 09 Atribuir desafio | checkout da Stripe (formulário + resumo fixo) | Field (cartões de escolha), RadioGroup, ToggleGroup, Switch, Input |
-| 10 Painel da turma | bloco `dashboard-01` (Linear / PostHog) | SectionCards, Chart (barras horizontais), Tabs, Table, Avatar, Input |
-| 11 Cota de uso | páginas de uso da Vercel e da OpenAI | Chart (barras + linha de referência), Slider, Input, Alert, Avatar |
+Ícones: `@untitledui/icons`. O "acordeão" (ver detalhes) usa `details/summary` com o visual do Untitled UI, que não tem acordeão na versão aberta.
 
-Tema claro por padrão e tema escuro pelo botão no cabeçalho. Exemplos: `05-ambiente-tutor-dark.png` e `10-painel-dark.png`.
+## Princípios do Headspace aplicados
+
+- **Calor antes de informação:** fundo areia (#FBF7F2), superfícies brancas suaves, laranja-pêssego como cor principal e apoio em verde-sálvia, azul suave e amarelo-manteiga. Texto em marrom-grafite, com contraste AA (botão laranja: 4,6:1 com branco).
+- **Formas macias:** cartões com cantos de 20 px, botões em pílula, sombras quentes quase invisíveis e nenhuma borda dura.
+- **Uma coisa de cada vez:** cada tela tem um título que diz onde a pessoa está ("Passo 2 de 4 · Rode e melhore seu código") e uma única ação laranja.
+- **Linguagem gentil e simples:** "Plano" no lugar de "Especificação", "uso da IA" no lugar de "tokens", "Uso responsável da IA" no lugar de "critérios de uso crítico"; mensagens de sucesso calorosas.
+- **Personagens calmos:** ilustrações orgânicas em SVG com rostos de olhos fechados e sorriso (feitas com a paleta), só no login, nas boas-vindas, no sucesso e no estado vazio.
+- **Tipografia amigável:** títulos em Nunito (arredondada) e texto em DM Sans, com corpo de 16 px.
+
+Mobbin não foi usado: a conta conectada não tem plano pago.

@@ -1,77 +1,46 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { Check, Copy, Info, LayoutDashboard, Plus, Send, Users } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Progress } from '@/components/ui/progress';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { PageHeader, Stagger, StaggerItem } from '@/components/app/page';
-import { useDemo, pct } from '@/lib/store';
+import { ArrowRight, Check, Copy01, Plus, Users01 } from '@untitledui/icons';
+import { Button } from '@/components/base/buttons/button';
+import { Input } from '@/components/base/input/input';
+import { Select } from '@/components/base/select/select';
+import { ButtonGroup, ButtonGroupItem } from '@/components/base/button-group/button-group';
+import { ProgressBar } from '@/components/base/progress-indicators/progress-indicators';
+import { FeaturedIcon } from '@/components/foundations/featured-icon/featured-icon';
+import { Dialog, Modal, ModalOverlay } from '@/components/application/modals/modal';
+import { Card, PageHeader } from '@/components/app/ui';
+import { useDemo } from '@/lib/store';
 import type { Turma } from '@/data/turmas';
 
 const cores = ['#0E5E57', '#5B3FD1', '#B4561F', '#1F5FA8', '#8A3B6F'];
 
 function gerarCodigo(nome: string) {
   const prefixo = nome.replace(/[^A-Za-zÀ-ú]/g, '').slice(0, 3).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '') || 'TUR';
-  const sufixo = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `${prefixo}-${sufixo}`;
-}
-
-function iniciais(nome: string) {
-  const partes = nome.replace(/·/g, ' ').split(/\s+/).filter((p) => p.length > 2 || /^[A-Z]$/.test(p));
-  return (partes[0]?.[0] ?? 'T') + (partes[partes.length - 1]?.[0] ?? '');
+  return `${prefixo}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 }
 
 function CartaoTurma({ t }: { t: Turma }) {
   const [copiado, setCopiado] = useState(false);
   const copiar = async () => {
-    try { await navigator.clipboard.writeText(t.codigoConvite); } catch { /* sem permissão: mantém só o feedback visual */ }
+    try { await navigator.clipboard.writeText(t.codigoConvite); } catch { /* sem permissão: só feedback visual */ }
     setCopiado(true);
     window.setTimeout(() => setCopiado(false), 1600);
   };
   return (
-    <StaggerItem as="article" className="group flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-[box-shadow,border-color,transform] hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-md">
-      <div className="p-5">
-        <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg text-[13px] font-semibold uppercase text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]" style={{ background: `linear-gradient(145deg, ${t.cor}, color-mix(in oklch, ${t.cor} 70%, black))` }} aria-hidden>
-            {iniciais(t.nome)}
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em]">{t.nome}</h2>
-            <p className="text-[13px] text-muted-foreground">{t.semestre} · {t.turno}</p>
-          </div>
-          <Badge variant="secondary" className="shrink-0"><Users aria-hidden /> {t.estudantes}</Badge>
-        </div>
-        <dl className="mt-5 grid grid-cols-3 gap-3">
-          {[['Progresso', pct(t.progressoMedio)], ['Desafios', String(t.desafiosAtivos)], ['Cota usada', pct(t.usoCota)]].map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-xs text-muted-foreground">{k}</dt>
-              <dd className="num mt-0.5 text-xl font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <Progress value={t.progressoMedio * 100} className="mt-3 h-1.5" aria-label={`Progresso médio de ${t.nome}`} />
+    <Card as="article" className="flex flex-col p-6">
+      <h2 className="text-lg font-bold text-primary">{t.nome}</h2>
+      <p className="mt-1 flex items-center gap-1.5 text-md text-tertiary"><Users01 className="size-4" aria-hidden /> {t.estudantes} estudantes · {t.turno} · {t.semestre}</p>
+      <div className="mt-6">
+        <p className="mb-2 text-sm font-medium text-secondary">Progresso médio</p>
+        <ProgressBar value={Math.round(t.progressoMedio * 100)} labelPosition="right" />
       </div>
-      <div className="mt-auto flex items-center gap-2 border-t bg-muted/30 px-4 py-2.5">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button onClick={copiar} className="flex items-center gap-1.5 rounded-md border border-dashed bg-background px-2 py-1 font-mono text-[12px] text-muted-foreground transition-colors hover:border-solid hover:text-foreground" aria-label={`Copiar código de convite ${t.codigoConvite}`}>
-              {copiado ? <Check className="size-3.5 text-success" aria-hidden /> : <Copy className="size-3.5" aria-hidden />} {copiado ? 'Copiado' : t.codigoConvite}
-            </button>
-          </TooltipTrigger>
-          <TooltipContent>Código de convite da turma</TooltipContent>
-        </Tooltip>
-        <div className="ml-auto flex gap-1">
-          <Button asChild variant="ghost" size="sm"><Link to="/professor/atribuir" state={{ turmaId: t.id }}><Send /> Atribuir</Link></Button>
-          <Button asChild variant="outline" size="sm"><Link to="/professor/painel"><LayoutDashboard /> Painel</Link></Button>
-        </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-secondary pt-5">
+        <button onClick={copiar} className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary outline-focus-ring transition hover:bg-secondary_hover focus-visible:outline-2" aria-label={`Copiar código de convite ${t.codigoConvite}`}>
+          {copiado ? <Check className="size-4 text-fg-success-primary" aria-hidden /> : <Copy01 className="size-4 text-fg-quaternary" aria-hidden />}
+          {copiado ? 'Código copiado' : <>Convite: <span className="font-mono">{t.codigoConvite}</span></>}
+        </button>
+        <Button href="#/professor/painel" color="secondary" size="md" iconTrailing={ArrowRight}>Abrir painel</Button>
       </div>
-    </StaggerItem>
+    </Card>
   );
 }
 
@@ -98,73 +67,52 @@ export default function Turmas() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-8">
       <PageHeader
         eyebrow="Semestre 2026.2"
         title="Suas turmas"
-        description={`${estado.turmas.length} turmas · ${total} estudantes matriculados`}
-        actions={<Button onClick={() => setAberto(true)}><Plus /> Criar turma</Button>}
+        description={`${estado.turmas.length} turmas e ${total} estudantes. Compartilhe o código de convite para os estudantes entrarem.`}
+        actions={<Button size="lg" iconLeading={Plus} onPress={() => setAberto(true)}>Criar turma</Button>}
       />
 
-      <Stagger className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {estado.turmas.map((t) => <CartaoTurma key={t.id} t={t} />)}
-        <StaggerItem>
-          <button onClick={() => setAberto(true)} className="group flex h-full min-h-[226px] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed text-muted-foreground transition-colors hover:border-primary/50 hover:bg-brand-soft/40 hover:text-foreground">
-            <span className="grid size-10 place-items-center rounded-full bg-background shadow-sm ring-1 ring-border transition-transform group-hover:scale-105"><Plus className="size-5" aria-hidden /></span>
-            <span className="text-sm font-medium text-foreground">Nova turma</span>
-            <span className="max-w-[26ch] text-center text-[13px]">Gera um código de convite para os estudantes entrarem.</span>
-          </button>
-        </StaggerItem>
-      </Stagger>
+      </div>
 
-      <Dialog open={aberto} onOpenChange={(o) => { setAberto(o); if (!o) setErro(''); }}>
-        <DialogContent className="sm:max-w-lg">
-          <form onSubmit={criar} noValidate className="grid gap-5">
-            <DialogHeader>
-              <DialogTitle>Criar turma</DialogTitle>
-              <DialogDescription>Os estudantes entram com o código de convite gerado ao final.</DialogDescription>
-            </DialogHeader>
-            <FieldGroup className="gap-5">
-              <Field data-invalid={!!erro}>
-                <FieldLabel htmlFor="nome-turma">Nome da turma</FieldLabel>
-                <Input id="nome-turma" placeholder="Ex.: Engenharia de Software · Turma C" value={nome} onChange={(e) => { setNome(e.target.value); setErro(''); }} aria-invalid={!!erro} aria-describedby={erro ? 'erro-nome' : undefined} />
-                {erro && <FieldError id="erro-nome">{erro}</FieldError>}
-              </Field>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field>
-                  <FieldLabel htmlFor="disciplina">Disciplina</FieldLabel>
-                  <Select value={disciplina} onValueChange={setDisciplina}>
-                    <SelectTrigger id="disciplina" className="w-full"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {['Engenharia de Software', 'Projeto Integrador', 'Desenvolvimento Web'].map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}
-                    </SelectContent>
+      <ModalOverlay isOpen={aberto} onOpenChange={(o) => { setAberto(o); if (!o) setErro(''); }} isDismissable>
+        <Modal className="max-w-[520px]">
+          <Dialog aria-label="Criar turma">
+            <form onSubmit={criar} noValidate>
+              <div className="flex flex-col gap-5 p-6">
+                <div>
+                  <FeaturedIcon icon={Users01} color="brand" theme="light" size="lg" />
+                  <h2 className="mt-4 text-lg font-bold text-primary">Criar turma</h2>
+                  <p className="mt-1 text-md text-tertiary">Ao final, você recebe um código de convite para os estudantes.</p>
+                </div>
+                <Input id="nome-turma" label="Nome da turma" placeholder="Ex.: Engenharia de Software · Turma C" value={nome} onChange={(v) => { setNome(v); setErro(''); }} isInvalid={!!erro} hint={erro || undefined} size="md" />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Select label="Disciplina" aria-label="Disciplina" selectedKey={disciplina} onSelectionChange={(k) => setDisciplina(String(k))} items={['Engenharia de Software', 'Projeto Integrador', 'Desenvolvimento Web'].map((d) => ({ id: d, label: d }))}>
+                    {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
                   </Select>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="semestre">Semestre</FieldLabel>
-                  <Select value={semestre} onValueChange={setSemestre}>
-                    <SelectTrigger id="semestre" className="w-full"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {['2026.2', '2027.1'].map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}
-                    </SelectContent>
+                  <Select label="Semestre" aria-label="Semestre" selectedKey={semestre} onSelectionChange={(k) => setSemestre(String(k))} items={['2026.2', '2027.1'].map((d) => ({ id: d, label: d }))}>
+                    {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
                   </Select>
-                </Field>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <span id="turno-l" className="text-sm font-medium text-secondary">Turno</span>
+                  <ButtonGroup aria-labelledby="turno-l" selectedKeys={[turno]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setTurno(String(v)); }} className="w-full">
+                    {['Matutino', 'Vespertino', 'Noturno'].map((t) => <ButtonGroupItem key={t} id={t} className="flex-1 justify-center selected:bg-brand-primary selected:text-brand-secondary selected:ring-brand">{t}</ButtonGroupItem>)}
+                  </ButtonGroup>
+                </div>
               </div>
-              <Field>
-                <FieldLabel id="turno-l">Turno</FieldLabel>
-                <ToggleGroup type="single" variant="outline" value={turno} onValueChange={(v) => v && setTurno(v)} aria-labelledby="turno-l" className="w-full">
-                  {['Matutino', 'Vespertino', 'Noturno'].map((t) => <ToggleGroupItem key={t} value={t} className="flex-1 data-[state=on]:bg-brand-soft data-[state=on]:text-brand-ink">{t}</ToggleGroupItem>)}
-                </ToggleGroup>
-              </Field>
-              <p className="flex gap-2 rounded-lg bg-muted/60 p-3 text-[13px] text-muted-foreground"><Info className="mt-px size-4 shrink-0" aria-hidden /> <span>A turma começa com a cota padrão: 1.500.000 tokens no mês e 50.000 por estudante. Dá para ajustar depois em <strong className="font-medium text-foreground">Cota de uso</strong>.</span></p>
-            </FieldGroup>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setAberto(false)}>Cancelar</Button>
-              <Button type="submit"><Plus /> Criar turma</Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+              <div className="flex flex-col-reverse gap-3 border-t border-secondary p-6 pt-5 sm:flex-row sm:justify-end">
+                <Button color="secondary" size="lg" onPress={() => setAberto(false)}>Cancelar</Button>
+                <Button type="submit" size="lg">Criar turma</Button>
+              </div>
+            </form>
+          </Dialog>
+        </Modal>
+      </ModalOverlay>
     </div>
   );
 }

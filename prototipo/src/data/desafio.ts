@@ -176,7 +176,7 @@ export const resultadoUsoCritico: ResultadoCriterio[] = [
 export const feedbackGeral = {
   nota: 7.4,
   resumo:
-    'Sua especificação está entre as mais claras da turma e a proteção de dados pessoais foi bem resolvida. O ponto fraco é confiar na saída do modelo sem validá-la: o mesmo problema derrubou o teste de prioridade e deixou a revisão humana só no papel.',
+    'Seu plano está entre os mais claros da turma e a proteção de dados pessoais foi bem resolvida. O ponto fraco é confiar na saída do modelo sem validá-la: o mesmo problema derrubou o teste de prioridade e deixou a revisão humana só no papel.',
   proximosPassos: [
     'Valide categoria e prioridade contra as listas antes de devolver o resultado.',
     'Use o campo confianca para encaminhar casos duvidosos à fila humana.',

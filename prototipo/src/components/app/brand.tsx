@@ -1,31 +1,34 @@
-import { cn } from '@/lib/utils';
+import { cx } from '@/utils/cx';
 
-/** Marca do AgentLab: frasco de laboratório com uma faísca (IA) em um ladrilho ultramar. */
+/** Rosto calmo (olhos fechados sorrindo), no espírito dos personagens do Headspace. */
+export function Rosto({ x, y, s = 1, cor = '#2e2622' }: { x: number; y: number; s?: number; cor?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={cor} strokeWidth={2.4} strokeLinecap="round">
+      <path d="M-9 -2 q3 3.2 6 0" />
+      <path d="M3 -2 q3 3.2 6 0" />
+      <path d="M-4 6 q4 3.6 8 0" />
+    </g>
+  );
+}
+
+/** Marca do AgentLab: um "blob" laranja sorridente. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden
-      className={cn(
-        'relative grid size-8 shrink-0 place-items-center rounded-[9px] bg-[linear-gradient(145deg,oklch(0.6_0.2_268),oklch(0.45_0.23_272)_55%,oklch(0.42_0.2_290))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(0_0_0/0.2)]',
-        className,
-      )}
-    >
-      <svg viewBox="0 0 24 24" className="size-[62%]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 3h6M10 3v5.2L5.2 16.8A2.2 2.2 0 0 0 7.1 20h9.8a2.2 2.2 0 0 0 1.9-3.2L14 8.2V3" />
-        <path d="M7.8 14.5h8.4" opacity={0.55} />
-        <path d="M17.5 2.5v3M16 4h3" strokeWidth={1.6} />
-      </svg>
-    </span>
+    <svg viewBox="0 0 40 40" className={cx('size-9 shrink-0', className)} aria-hidden>
+      <path d="M20 3c9.5 0 17 6.8 17 16.4C37 29.7 29.8 37 20 37S3 30.2 3 20.5C3 10.6 10.4 3 20 3Z" fill="#f2772a" />
+      <path d="M11 9c3-2.6 6.6-3.6 10-3.4" stroke="#ffcaa5" strokeWidth={2.4} strokeLinecap="round" fill="none" />
+      <Rosto x={20} y={21} s={0.9} cor="#3d1a07" />
+    </svg>
   );
 }
 
 export function Logo({ className, subtitulo }: { className?: string; subtitulo?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
+    <span className={cx('inline-flex items-center gap-2.5', className)}>
       <LogoMark />
       <span className="grid leading-tight">
-        <span className="text-[15px] font-semibold tracking-[-0.02em]">AgentLab</span>
-        {subtitulo && <span className="truncate text-xs text-muted-foreground">{subtitulo}</span>}
+        <span className="font-display text-lg font-extrabold tracking-[-0.01em] text-primary">AgentLab</span>
+        {subtitulo && <span className="truncate text-xs text-tertiary">{subtitulo}</span>}
       </span>
     </span>
   );

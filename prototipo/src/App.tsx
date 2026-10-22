@@ -3,7 +3,6 @@ import { DemoProvider, useDemo } from './lib/store';
 import type { Perfil } from './data/usuarios';
 import AppShell from './components/AppShell';
 import { ToastBridge } from './components/app/toast-bridge';
-import { TooltipProvider } from './components/ui/tooltip';
 import { ThemeProvider } from './lib/theme';
 import { MotionConfig } from 'motion/react';
 import Login from './pages/Login';
@@ -37,7 +36,6 @@ export default function App() {
   return (
     <ThemeProvider>
     <MotionConfig reducedMotion="user">
-    <TooltipProvider delayDuration={200}>
     <DemoProvider>
       <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
@@ -69,7 +67,6 @@ export default function App() {
         <ToastBridge />
       </HashRouter>
     </DemoProvider>
-    </TooltipProvider>
     </MotionConfig>
     </ThemeProvider>
   );

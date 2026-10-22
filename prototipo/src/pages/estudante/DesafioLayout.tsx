@@ -1,84 +1,92 @@
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { CalendarClock, Check, Clock, GraduationCap, Lock } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { TrailGlyph } from '@/components/app/trail-glyph';
+import { Calendar, Check, Lock01 } from '@untitledui/icons';
+import { BadgeWithIcon } from '@/components/base/badges/badges';
+import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 import { useDemo } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cx } from '@/utils/cx';
 import { desafio } from '@/data/desafio';
+
+const textos: Record<string, { titulo: string; apoio: string }> = {
+  especificacao: { titulo: 'Escreva seu plano', apoio: 'Antes de abrir o código, explique o que vai construir e como a IA entra na solução.' },
+  ambiente: { titulo: 'Rode e melhore seu código', apoio: 'Execute, leia o resultado e peça uma dica ao tutor se travar.' },
+  resultado: { titulo: 'Veja como foi', apoio: 'A correção automática terminou. Veja o que já está bom e o que dá para melhorar.' },
+  diario: { titulo: 'Registre suas decisões', apoio: 'Conte o que você fez com cada sugestão da IA. Isso finaliza a entrega.' },
+};
 
 export default function DesafioLayout() {
   const { estado } = useDemo();
   const { pathname } = useLocation();
   const passos = [
-    { slug: 'especificacao', rotulo: 'Especificação', liberado: true, feito: estado.especificacaoEnviada, motivo: '' },
-    { slug: 'ambiente', rotulo: 'Implementação', liberado: estado.especificacaoEnviada, feito: estado.entregaEnviada, motivo: 'Envie a especificação para liberar' },
-    { slug: 'resultado', rotulo: 'Resultado', liberado: estado.entregaEnviada, feito: estado.entregaEnviada, motivo: 'Disponível após enviar a entrega' },
-    { slug: 'diario', rotulo: 'Diário de decisões', liberado: estado.entregaEnviada, feito: estado.entregaFinalizada, motivo: 'Disponível após enviar a entrega' },
+    { slug: 'especificacao', rotulo: 'Plano', liberado: true, feito: estado.especificacaoEnviada, motivo: '' },
+    { slug: 'ambiente', rotulo: 'Código', liberado: estado.especificacaoEnviada, feito: estado.entregaEnviada, motivo: 'Envie o plano para liberar o código.' },
+    { slug: 'resultado', rotulo: 'Resultado', liberado: estado.entregaEnviada, feito: estado.entregaEnviada, motivo: 'Aparece depois que você enviar o código.' },
+    { slug: 'diario', rotulo: 'Diário', liberado: estado.entregaEnviada, feito: estado.entregaFinalizada, motivo: 'Aparece depois que você enviar o código.' },
   ];
-  const atual = passos.find((p) => pathname.endsWith(p.slug));
+  const idx = passos.findIndex((p) => pathname.endsWith(p.slug));
+  const atual = passos[idx];
   if (atual && !atual.liberado) return <Navigate to="/estudante/desafio/especificacao" replace />;
+  const t = textos[atual?.slug ?? 'especificacao'];
+  const compacto = atual?.slug === 'ambiente';
+
+  const titulo = (
+    <div className="min-w-0 max-w-2xl">
+      <p className="text-sm font-semibold text-brand-secondary">Desafio · {desafio.titulo}</p>
+      <h1 className={cx('mt-2 font-bold text-primary', compacto ? 'text-display-xs' : 'text-display-xs md:text-display-sm')}>Passo {idx + 1} de 4 · {t.titulo}</h1>
+      <p className={cx('mt-2 text-tertiary', compacto ? 'text-md' : 'text-lg')}>{t.apoio}</p>
+    </div>
+  );
+
+  const etapas = (
+    <nav aria-label="Etapas do desafio">
+      <ol className="flex items-center gap-1.5 rounded-full bg-primary p-1.5 shadow-xs ring-1 ring-secondary">
+        {passos.map((p, i) => {
+          const ativo = i === idx;
+          const conteudo = (
+            <>
+              <span className={cx('grid size-7 shrink-0 place-items-center rounded-full text-sm font-semibold',
+                ativo ? 'bg-white text-brand-700' : p.feito ? 'bg-brand-solid text-white' : p.liberado ? 'bg-secondary text-secondary' : 'bg-secondary text-quaternary')}>
+                {p.feito && !ativo ? <Check className="size-4" aria-hidden /> : !p.liberado ? <Lock01 className="size-3.5" aria-hidden /> : i + 1}
+              </span>
+              <span className="truncate">{p.rotulo}</span>
+            </>
+          );
+          const base = cx('flex w-full items-center justify-center gap-2 rounded-full py-2 font-semibold', compacto ? 'px-2 text-sm' : 'px-3 text-md', ' transition outline-focus-ring focus-visible:outline-2',
+            ativo ? 'bg-brand-solid text-white' : p.liberado ? 'text-secondary hover:bg-primary_hover' : 'cursor-not-allowed text-quaternary');
+          return (
+            <li key={p.slug} className="min-w-0 flex-1">
+              {p.liberado ? (
+                <Link to={`/estudante/desafio/${p.slug}`} aria-current={ativo ? 'step' : undefined} className={base}>{conteudo}</Link>
+              ) : (
+                <Tooltip title="Ainda bloqueado" description={p.motivo} placement="bottom">
+                  <TooltipTrigger className={base} aria-disabled="true">
+                    {conteudo}
+                    <span className="sr-only">: bloqueado. {p.motivo}</span>
+                  </TooltipTrigger>
+                </Tooltip>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-4">
-          <TrailGlyph id={2} />
-          <div className="min-w-0">
-            <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.03em] sm:text-[26px]">{desafio.titulo}</h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
-              <span>{desafio.trilha}</span>
-              <span className="inline-flex items-center gap-1"><GraduationCap className="size-3.5" aria-hidden /> Bloom: {desafio.nivelBloom}</span>
-              <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> {desafio.duracaoEstimada}</span>
-            </p>
-          </div>
-        </div>
-        <Badge variant="outline" className="h-7 border-warning/30 bg-warning-soft px-3 text-[13px] text-warning"><CalendarClock aria-hidden /> Prazo {desafio.prazoTexto}</Badge>
-      </div>
+    <div className={cx('flex flex-col', compacto ? 'gap-5' : 'gap-6')}>
+      {compacto ? (
+        <header className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+          {titulo}
+          <div className="xl:w-[540px] xl:shrink-0">{etapas}</div>
+        </header>
+      ) : (
+        <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          {titulo}
+          <BadgeWithIcon type="pill-color" color="warning" size="lg" iconLeading={Calendar} className="self-start lg:self-end">Entrega até {desafio.prazoTexto}</BadgeWithIcon>
+        </header>
+      )}
 
-      <nav aria-label="Etapas do desafio" className="mt-5">
-        <ol className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card shadow-xs md:grid-cols-4">
-          {passos.map((p, i) => {
-            const ativo = atual?.slug === p.slug;
-            const status = p.feito ? 'Concluída' : ativo ? 'Em andamento' : p.liberado ? 'Disponível' : 'Bloqueada';
-            const conteudo = (
-              <>
-                <span className={cn('grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold transition-colors',
-                  p.feito ? 'bg-primary text-primary-foreground' : ativo ? 'bg-foreground text-background' : p.liberado ? 'ring-1 ring-border text-foreground' : 'bg-muted text-muted-foreground')}>
-                  {p.feito ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : !p.liberado ? <Lock className="size-3" aria-hidden /> : i + 1}
-                </span>
-                <span className="grid min-w-0 leading-tight">
-                  <span className={cn('truncate text-[14px] font-medium', !p.liberado && 'text-muted-foreground')}>{p.rotulo}</span>
-                  <span className="truncate text-xs text-muted-foreground">{status}</span>
-                </span>
-                {ativo && <motion.span layoutId="etapa-ativa" className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-              </>
-            );
-            const base = cn('relative flex h-full items-center gap-3 px-4 py-3 transition-colors', i > 0 && 'md:border-l', i % 2 === 1 && 'border-l', i > 1 && 'border-t md:border-t-0');
-            return (
-              <li key={p.slug} className="min-w-0">
-                {p.liberado ? (
-                  <Link to={`/estudante/desafio/${p.slug}`} aria-current={ativo ? 'step' : undefined} className={cn(base, ativo ? 'bg-accent/50' : 'hover:bg-accent/40')}>{conteudo}</Link>
-                ) : (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <span className={cn(base, 'cursor-not-allowed')} aria-disabled="true" tabIndex={0}>
-                        {conteudo}
-                        <span className="sr-only">: bloqueado. {p.motivo}.</span>
-                      </span>
-                    </TooltipTrigger>
-                    <TooltipContent>{p.motivo}</TooltipContent>
-                  </Tooltip>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
-      <div className="pt-6">
-        <Outlet />
-      </div>
+      {!compacto && etapas}
+      <Outlet />
     </div>
   );
 }
