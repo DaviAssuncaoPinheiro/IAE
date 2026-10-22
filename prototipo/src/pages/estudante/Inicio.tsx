@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useReducedMotion } from 'motion/react';
 import { ArrowRight, BookOpenText, CalendarClock, Check, CircleCheck, Clock, Coins, Flame, FlaskConical, Lock, Sparkles } from 'lucide-react';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,8 @@ function etapaDesafio(e: ReturnType<typeof useDemo>['estado']) {
 }
 
 const semana = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
-const HOJE = 2; // quarta-feira
+const HOJE = 3; // quinta-feira, 22/10/2026
+const feito = (i: number) => i <= HOJE && i > HOJE - 3; // sequência de 3 dias até hoje
 
 export default function InicioEstudante() {
   const { estado } = useDemo();
@@ -44,12 +46,13 @@ export default function InicioEstudante() {
   const restante = Math.max(0, limite - estado.tokensUsados);
   const uso = estado.tokensUsados / limite;
   const atualIdx = estado.moduloConcluido ? 4 : 3;
+  const semMovimento = useReducedMotion();
 
   return (
     <div className="space-y-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Quarta-feira, 22 de outubro</p>
+          <p className="eyebrow">Quinta-feira, 22 de outubro</p>
           <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.035em] sm:text-[36px]">Boa noite, Lucas.</h1>
           <p className="mt-1.5 max-w-2xl text-[15px] text-muted-foreground">Você tem um desafio com prazo em 9 dias. Uma sessão curta de {moduloAtual.duracaoMin} minutos hoje já deixa a trilha em dia.</p>
         </div>
@@ -96,7 +99,7 @@ export default function InicioEstudante() {
                     )}
                     {atual && i === 4 && <Badge variant="secondary">Próximo</Badge>}
                     {feito && <span className="hidden text-xs text-muted-foreground sm:inline">Concluído</span>}
-                    {atual && <BorderBeam size={70} duration={8} colorFrom="var(--primary)" colorTo="oklch(0.7 0.18 300)" />}
+                    {atual && !semMovimento && <BorderBeam size={70} duration={8} colorFrom="var(--primary)" colorTo="oklch(0.7 0.18 300)" />}
                   </div>
                 </li>
               );
@@ -113,13 +116,13 @@ export default function InicioEstudante() {
                 <CardAction><Badge variant="outline" className="text-muted-foreground">Recorde 6</Badge></CardAction>
               </CardHeader>
               <CardContent>
-                <div className="flex justify-between gap-1.5" role="img" aria-label="Sessões de estudo nesta semana: segunda, terça e quarta">
+                <div className="flex justify-between gap-1.5" role="img" aria-label="Sessões de estudo nesta semana: terça, quarta e quinta">
                   {semana.map((d, i) => (
                     <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
                       <span className={cn('grid size-9 place-items-center rounded-full text-xs font-semibold',
-                        i <= HOJE ? 'bg-[linear-gradient(160deg,oklch(0.8_0.16_70),var(--streak))] text-white shadow-[0_3px_10px_-3px_var(--streak)]' : 'bg-muted text-muted-foreground',
+                        feito(i) ? 'bg-[linear-gradient(160deg,oklch(0.8_0.16_70),var(--streak))] text-white shadow-[0_3px_10px_-3px_var(--streak)]' : 'bg-muted text-muted-foreground',
                         i === HOJE && 'ring-2 ring-streak/40 ring-offset-2 ring-offset-card')}>
-                        {i <= HOJE && <Flame className="size-4 fill-white/90" aria-hidden />}
+                        {feito(i) && <Flame className="size-4 fill-white/90" aria-hidden />}
                       </span>
                       <span className={cn('text-[11px]', i === HOJE ? 'font-semibold text-foreground' : 'text-muted-foreground')}>{d}</span>
                     </div>

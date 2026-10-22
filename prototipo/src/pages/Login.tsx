@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, CircleAlert, Eye, GraduationCap, Play, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,6 +25,7 @@ const destino: Record<Perfil, string> = { estudante: '/estudante', professor: '/
 
 /** Vitrine do produto no painel lateral: mini editor + resposta do tutor. */
 function Vitrine() {
+  const semMovimento = useReducedMotion();
   return (
     <div className="relative mx-auto mt-10 w-full max-w-[460px]" aria-hidden>
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="relative overflow-hidden rounded-xl border border-white/10 bg-code-bg shadow-2xl shadow-black/40">
@@ -38,7 +39,7 @@ function Vitrine() {
 <span className="text-code-gutter">25 </span><span className="text-code-keyword">return</span> dados{'\n'}
 <span className="text-code-gutter">   </span><span className="text-code-muted"># #4823 → </span><span className="text-code-warn">"prioridade": "urgentíssima"</span>
         </pre>
-        <BorderBeam size={90} duration={7} colorFrom="#79c0ff" colorTo="#d2a8ff" />
+        {!semMovimento && <BorderBeam size={90} duration={7} colorFrom="#79c0ff" colorTo="#d2a8ff" />}
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }} className="relative -mt-4 ml-auto w-[84%] rounded-xl border border-white/10 bg-white/[0.07] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
         <div className="flex items-center gap-2 text-xs">

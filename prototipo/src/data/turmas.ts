@@ -49,7 +49,7 @@ export interface AlunoPainel {
 }
 
 export const alunosPainel: AlunoPainel[] = [
-  { id: 'a1', nome: 'Lucas Andrade', progresso: 0.75, status: 'andamento', etapa: 'Diário de decisões', ultimaAtividade: 'hoje, 21:58', dicas: 3, tokens: 31240 },
+  { id: 'a1', nome: 'Lucas Andrade', progresso: 0.75, status: 'andamento', etapa: 'Diário de decisões', ultimaAtividade: 'hoje, 21:46', dicas: 3, tokens: 31240 },
   { id: 'a2', nome: 'Ana Beatriz Rocha', progresso: 1, status: 'concluido', etapa: 'Entregue', ultimaAtividade: 'ontem, 19:20', dicas: 1, tokens: 18400 },
   { id: 'a3', nome: 'Caio Menezes', progresso: 0.25, status: 'atrasado', etapa: 'Especificação', ultimaAtividade: 'há 6 dias', dicas: 0, tokens: 2100 },
   { id: 'a4', nome: 'Daniela Souza', progresso: 0.5, status: 'andamento', etapa: 'Implementação', ultimaAtividade: 'hoje, 18:05', dicas: 7, tokens: 46020 },

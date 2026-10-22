@@ -42,7 +42,7 @@ const navs: Record<Perfil, Item[]> = {
 };
 
 const inicioPorPerfil: Record<Perfil, string> = { estudante: '/estudante', professor: '/professor/turmas', monitor: '/monitor/painel' };
-const subtitulo: Record<Perfil, string> = { estudante: 'Eng. de Software · Turma A', professor: 'UNIFACS · 2026.2', monitor: 'Monitoria · Turma A' };
+const subtitulo: Record<Perfil, string> = { estudante: 'Eng. de Software · Turma A', professor: 'Semestre 2026.2', monitor: 'Monitoria · Turma A' };
 
 const etapas: Record<string, string> = { especificacao: 'Especificação', ambiente: 'Implementação', resultado: 'Resultado', diario: 'Diário de decisões' };
 

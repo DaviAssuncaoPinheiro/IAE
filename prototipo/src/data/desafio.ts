@@ -197,5 +197,5 @@ export const sugestoesDiario: SugestaoIA[] = [
   { id: 's1', origem: 'Modelo', quando: 'Execução · 21:32', texto: 'Retornou prioridade “urgentíssima”, valor fora da lista definida na especificação.' },
   { id: 's2', origem: 'Tutor', quando: 'Dica nível 2 · 21:36', texto: 'Comparar a resposta do modelo com a lista de valores permitidos antes de usar o resultado.' },
   { id: 's3', origem: 'Tutor', quando: 'Dica nível 3 · 21:41', texto: 'Validar logo após json.loads e decidir entre nova tentativa, valor padrão ou revisão humana.' },
-  { id: 's4', origem: 'Avaliação', quando: 'Feedback · 21:58', texto: 'Adicionar dois exemplos ao prompt para separar “técnico” de “acesso”.' },
+  { id: 's4', origem: 'Avaliação', quando: 'Feedback · 21:46', texto: 'Adicionar dois exemplos ao prompt para separar “técnico” de “acesso”.' },
 ];

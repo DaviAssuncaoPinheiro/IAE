@@ -46,6 +46,9 @@ export interface EstadoDemo {
   salvoEm: string | null;
 }
 
+/** Relógio fixo da demonstração (quinta-feira, 22/10/2026, à noite), para as telas ficarem coerentes. */
+export const RELOGIO_DEMO = '21:48';
+
 export const LIMITE_ESTUDANTE_INICIAL = cotaInicial.limitePorEstudante;
 
 const estadoInicial: EstadoDemo = {
@@ -108,7 +111,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       return;
     }
     // Grava imediatamente (nada se perde ao recarregar); o indicador "Salvando…" é só feedback visual.
-    const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const agora = RELOGIO_DEMO;
     try {
       window.localStorage.setItem(CHAVE, JSON.stringify({ ...estado, salvoEm: agora }));
     } catch {

@@ -74,7 +74,7 @@ function Tutor() {
 
   return (
     <section aria-labelledby="tutor-h" className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card shadow-sm">
-      <div className="border-b px-4 pb-3.5 pt-3.5">
+      <div className="border-b px-4 pb-3 pt-3">
         <div className="flex items-center gap-2.5">
           <AvatarTutor className="size-8" />
           <div className="min-w-0 flex-1">
@@ -82,7 +82,7 @@ function Tutor() {
             <p className="truncate text-xs text-muted-foreground">Sem código pronto · ~{TOKENS_POR_DICA} tokens por dica</p>
           </div>
         </div>
-        <ol className="mt-3.5 grid grid-cols-3 gap-1.5" aria-label={`Dicas reveladas: ${reveladas} de 3`}>
+        <ol className="mt-3 grid grid-cols-3 gap-1.5" aria-label={`Dicas reveladas: ${reveladas} de 3`}>
           {dicas.map((d) => {
             const on = d.nivel <= reveladas;
             const c = nivelCor[d.nivel];
@@ -101,7 +101,7 @@ function Tutor() {
         </ol>
       </div>
 
-      <div ref={lista} className="scroll-thin min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
+      <div ref={lista} className="scroll-thin min-h-0 flex-1 space-y-3.5 overflow-y-auto px-4 py-3.5" aria-live="polite">
         {estado.mensagens.length === 0 && (
           <div className="flex flex-col items-center px-4 py-8 text-center">
             <AvatarTutor className="size-11 [&_svg]:size-5" />
@@ -155,13 +155,10 @@ function Tutor() {
           {proxima ? `Pedir dica nível ${proxima.nivel} · ${proxima.rotulo.toLowerCase()}` : 'Todas as dicas reveladas'}
           {proxima && <span className="ml-auto font-mono text-[11px] opacity-70">−{TOKENS_POR_DICA}</span>}
         </Button>
-        <form onSubmit={enviar} className="rounded-xl border bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30">
-          <label htmlFor="pergunta" className="sr-only">Pergunte ao tutor</label>
-          <textarea id="pergunta" rows={1} className="block w-full resize-none bg-transparent px-3 pt-2.5 text-[13.5px] outline-none placeholder:text-muted-foreground focus-visible:outline-none" placeholder="Pergunte ao tutor…" value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={tecla} />
-          <div className="flex items-center justify-between px-2 pb-2">
-            <span className="pl-1 text-[11px] text-muted-foreground">Enter envia · o tutor não escreve a solução</span>
-            <Button type="submit" size="icon-sm" className="size-7 rounded-lg" aria-label="Enviar pergunta" disabled={!texto.trim() || digitando}><ArrowUp /></Button>
-          </div>
+        <form onSubmit={enviar} className="flex items-end gap-2 rounded-xl border bg-background p-1.5 pl-3 shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30">
+          <label htmlFor="pergunta" className="sr-only">Pergunte ao tutor (Enter envia; o tutor não escreve a solução)</label>
+          <textarea id="pergunta" rows={1} className="block min-h-7 flex-1 resize-none self-center bg-transparent py-1 text-[13.5px] outline-none placeholder:text-muted-foreground focus-visible:outline-none" placeholder="Pergunte ao tutor… (Enter envia)" value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={tecla} />
+          <Button type="submit" size="icon-sm" className="size-7 shrink-0 rounded-lg" aria-label="Enviar pergunta" disabled={!texto.trim() || digitando}><ArrowUp /></Button>
         </form>
       </div>
     </section>

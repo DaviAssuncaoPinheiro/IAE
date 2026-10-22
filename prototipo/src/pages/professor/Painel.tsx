@@ -21,7 +21,7 @@ import { alunosAtencao, alunosPainel, conceitosErro, resumoTurma, type StatusAlu
 const statusInfo: Record<StatusAluno, { rotulo: string; badge: string; cor: string }> = {
   concluido: { rotulo: 'Concluído', badge: 'border-success/30 bg-success-soft text-success', cor: 'var(--success)' },
   andamento: { rotulo: 'Em andamento', badge: 'border-primary/25 bg-brand-soft text-brand-ink', cor: 'var(--primary)' },
-  atrasado: { rotulo: 'Atrasado', badge: 'border-destructive/30 bg-danger-soft text-danger', cor: 'var(--danger)' },
+  atrasado: { rotulo: 'Sem atividade', badge: 'border-warning/30 bg-warning-soft text-warning', cor: 'var(--warning)' },
   'nao-iniciado': { rotulo: 'Não iniciado', badge: 'bg-secondary text-secondary-foreground', cor: 'color-mix(in oklch, var(--muted-foreground) 45%, transparent)' },
 };
 

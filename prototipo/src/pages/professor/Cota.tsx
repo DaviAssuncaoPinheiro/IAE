@@ -25,7 +25,7 @@ function CampoNumero({ id, rotulo, ajuda, valor, setValor, min, max, passo, sufi
       <div className="flex items-center gap-4">
         <Slider min={min} max={max} step={passo} value={[Math.min(max, Math.max(min, valor))]} onValueChange={([v]) => setValor(v)} className="flex-1" aria-label={`${rotulo} (controle deslizante)`} />
         <div className="relative w-[148px]">
-          <Input id={id} type="number" min={min} max={max} step={passo} value={valor} onChange={(e) => setValor(Number(e.target.value) || 0)} className="num pr-14 text-right font-mono text-[13.5px]" aria-describedby={`${id}-a`} />
+          <Input id={id} type="text" inputMode="numeric" value={fmt(valor)} onChange={(e) => setValor(Number(e.target.value.replace(/\D/g, '')) || 0)} className="num pr-14 text-right font-mono text-[13.5px]" aria-describedby={`${id}-a`} />
           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">{sufixo}</span>
         </div>
       </div>
@@ -132,8 +132,8 @@ export default function Cota() {
             </div>
             <Alert role="status" className={cn(excede ? 'border-destructive/30 bg-danger-soft [&>svg]:text-danger' : 'border-success/30 bg-success-soft [&>svg]:text-success')}>
               {excede ? <CircleAlert aria-hidden /> : <CircleCheck aria-hidden />}
-              <AlertTitle className="num font-mono">{ESTUDANTES} × {fmt(porEstudante)} = {fmt(soma)}</AlertTitle>
-              <AlertDescription className="text-foreground/75">{excede ? `Passa o teto em ${fmt(soma - teto)} tokens. Reduza o limite individual para até ${fmt(maxIndividual)}.` : `Cabe no teto, com folga de ${fmt(teto - soma)} tokens.`}</AlertDescription>
+              <AlertTitle className="num line-clamp-none font-mono text-[13px]">{ESTUDANTES} × {fmt(porEstudante)} = {fmt(soma)} <span className="font-sans font-medium">· {excede ? 'passa do teto' : 'cabe no teto'}</span></AlertTitle>
+              <AlertDescription className="text-foreground/75">{excede ? `Passa o teto em ${fmt(soma - teto)} tokens. Reduza o limite individual para até ${fmt(maxIndividual)}.` : `Folga de ${fmt(teto - soma)} tokens no teto da turma.`}</AlertDescription>
             </Alert>
           </CardContent>
           <CardFooter className="justify-end gap-2 rounded-b-xl border-t bg-muted/40 py-4">
