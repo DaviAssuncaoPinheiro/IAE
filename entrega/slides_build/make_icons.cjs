@@ -16,6 +16,8 @@ const ICONS = {
   'wifi-off': 'WifiOff', 'accessibility': 'Accessibility', 'flask-conical': 'FlaskConical', 'sparkles': 'Sparkles',
   'plug': 'Plug', 'users': 'Users', 'message-circle-question': 'MessageCircleQuestion', 'mouse-pointer-click': 'MousePointerClick',
   'code-xml': 'CodeXml', 'arrow-right': 'ArrowRight', 'target': 'Target', 'puzzle': 'Puzzle', 'notebook-pen': 'NotebookPen',
+  'log-in': 'LogIn', 'laptop': 'Laptop', 'presentation': 'Presentation', 'circle-help': 'CircleHelp',
+  'compass': 'Compass', 'messages-square': 'MessagesSquare',
 };
 const COLORS = { teal: '#0E5E57', ink: '#16181D', white: '#FFFFFF', marker: '#F6C453', tutor: '#5B3FD1', mint: '#7FC2B6', muted: '#61656F' };
 const out = path.join(__dirname, 'assets', 'icons');
