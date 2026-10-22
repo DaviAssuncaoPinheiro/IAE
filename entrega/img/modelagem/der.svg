@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3050" height="2068" viewBox="0 0 3050 2068" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="3050" height="2068" fill="#FFFFFF"/>
+<rect x="1260" y="68" width="1750" height="394" rx="28" fill="#FFF6DC"/>
+<text x="1286" y="108" font-size="31" font-weight="800" text-anchor="start" fill="#8A6410" letter-spacing="0.3">USO E COTA</text>
+<rect x="1260" y="642" width="1750" height="402" rx="28" fill="#EAF1FB"/>
+<text x="2135.0" y="1026" font-size="31" font-weight="800" text-anchor="middle" fill="#2F5F98" letter-spacing="0.3">PESSOAS E TURMAS</text>
+<rect x="40" y="590" width="1140" height="1438" rx="28" fill="#EDF5EA"/>
+<text x="66" y="630" font-size="31" font-weight="800" text-anchor="start" fill="#3E6B34" letter-spacing="0.3">CONTEÚDO E DESAFIOS</text>
+<rect x="1260" y="1164" width="1750" height="864" rx="28" fill="#FFF0E6"/>
+<text x="2514" y="1238" font-size="31" font-weight="800" text-anchor="start" fill="#A3470C" letter-spacing="0.3">ENTREGAS E AVALIAÇÃO</text>
+<text x="40" y="114" font-size="50" font-weight="800" fill="#1F2328">AgentLab · Diagrama entidade-relacionamento</text>
+<text x="40" y="164" font-size="29" fill="#4B525C">Chaves e campos principais. O dicionário completo está no documento.</text>
+<line x1="40" y1="228" x2="160" y2="228" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="146.0" y1="245.0" x2="146.0" y2="211.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="134.0" y1="245.0" x2="134.0" y2="211.0" stroke="#2F353D" stroke-width="3.4"/>
+<text x="186" y="238" font-size="29" fill="#1F2328">exatamente um</text>
+<line x1="40" y1="292" x2="160" y2="292" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="126.0" y1="292.0" x2="160.0" y2="312.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="126.0" y1="292.0" x2="160.0" y2="292.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="126.0" y1="292.0" x2="160.0" y2="272.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="110.0" cy="292.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<text x="186" y="302" font-size="29" fill="#1F2328">zero ou muitos</text>
+<line x1="40" y1="356" x2="160" y2="356" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="126.0" y1="356.0" x2="160.0" y2="376.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="126.0" y1="356.0" x2="160.0" y2="356.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="126.0" y1="356.0" x2="160.0" y2="336.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="116.0" y1="373.0" x2="116.0" y2="339.0" stroke="#2F353D" stroke-width="3.4"/>
+<text x="186" y="366" font-size="29" fill="#1F2328">um ou muitos</text>
+<text x="510" y="238" font-size="29" fill="#1F2328"><tspan font-weight="800" fill="#A3470C">PK</tspan> chave primária</text>
+<text x="510" y="302" font-size="29" fill="#1F2328"><tspan font-weight="800" fill="#2F5F98">FK</tspan> chave estrangeira</text>
+<path d="M1760.0,790.4 L1900.0,790.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1774.0" y1="773.4" x2="1774.0" y2="807.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1786.0" y1="773.4" x2="1786.0" y2="807.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1866.0" y1="790.4" x2="1900.0" y2="810.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1866.0" y1="790.4" x2="1900.0" y2="790.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1866.0" y1="790.4" x2="1900.0" y2="770.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1850.0" cy="790.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M2510.0,790.4 L2370.0,790.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="2496.0" y1="807.4" x2="2496.0" y2="773.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2484.0" y1="807.4" x2="2484.0" y2="773.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2404.0" y1="790.4" x2="2370.0" y2="770.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2404.0" y1="790.4" x2="2370.0" y2="790.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2404.0" y1="790.4" x2="2370.0" y2="810.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2420.0" cy="790.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1637.8,672.0 L1637.8,574.0 L2632.2,574.0 L2632.2,672.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1620.8" y1="658.0" x2="1654.8" y2="658.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1620.8" y1="646.0" x2="1654.8" y2="646.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2632.2" y1="638.0" x2="2612.2" y2="672.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2632.2" y1="638.0" x2="2632.2" y2="672.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2632.2" y1="638.0" x2="2652.2" y2="672.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2632.2" cy="622.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1431.0,672.0 L1431.0,432.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1414.0" y1="658.0" x2="1448.0" y2="658.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1414.0" y1="646.0" x2="1448.0" y2="646.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1431.0" y1="466.0" x2="1451.0" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1431.0" y1="466.0" x2="1431.0" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1431.0" y1="466.0" x2="1411.0" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1431.0" cy="482.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M2726.2,672.0 L2726.2,526.0 L1675.4,526.0 L1675.4,432.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="2709.2" y1="658.0" x2="2743.2" y2="658.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2709.2" y1="646.0" x2="2743.2" y2="646.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1675.4" y1="466.0" x2="1695.4" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1675.4" y1="466.0" x2="1675.4" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1675.4" y1="466.0" x2="1655.4" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1675.4" cy="482.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M2857.8,672.0 L2857.8,432.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="2840.8" y1="658.0" x2="2874.8" y2="658.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2840.8" y1="646.0" x2="2874.8" y2="646.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2857.8" y1="466.0" x2="2877.8" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2857.8" y1="466.0" x2="2857.8" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2857.8" y1="466.0" x2="2837.8" y2="432.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2857.8" cy="482.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1290.0,790.4 L1150.0,790.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1276.0" y1="807.4" x2="1276.0" y2="773.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1264.0" y1="807.4" x2="1264.0" y2="773.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1184.0" y1="790.4" x2="1150.0" y2="770.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1184.0" y1="790.4" x2="1150.0" y2="790.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1184.0" y1="790.4" x2="1150.0" y2="810.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1200.0" cy="790.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M540.0,790.4 L680.0,790.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="554.0" y1="773.4" x2="554.0" y2="807.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="566.0" y1="773.4" x2="566.0" y2="807.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="646.0" y1="790.4" x2="680.0" y2="810.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="646.0" y1="790.4" x2="680.0" y2="790.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="646.0" y1="790.4" x2="680.0" y2="770.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="630.0" cy="790.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M305.0,1194.0 L305.0,954.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="288.0" y1="1180.0" x2="322.0" y2="1180.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="288.0" y1="1168.0" x2="322.0" y2="1168.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="305.0" y1="988.0" x2="325.0" y2="954.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="305.0" y1="988.0" x2="305.0" y2="954.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="305.0" y1="988.0" x2="285.0" y2="954.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="322.0" y1="998.0" x2="288.0" y2="998.0" stroke="#2F353D" stroke-width="3.4"/>
+<path d="M540.0,1312.4 L680.0,1312.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="554.0" y1="1295.4" x2="554.0" y2="1329.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="566.0" y1="1295.4" x2="566.0" y2="1329.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="646.0" y1="1312.4" x2="680.0" y2="1332.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="646.0" y1="1312.4" x2="680.0" y2="1312.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="646.0" y1="1312.4" x2="680.0" y2="1292.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="630.0" cy="1312.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M915.0,1476.0 L915.0,1716.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="932.0" y1="1490.0" x2="898.0" y2="1490.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="932.0" y1="1502.0" x2="898.0" y2="1502.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="915.0" y1="1682.0" x2="895.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="915.0" y1="1682.0" x2="915.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="915.0" y1="1682.0" x2="935.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="898.0" y1="1672.0" x2="932.0" y2="1672.0" stroke="#2F353D" stroke-width="3.4"/>
+<path d="M1525.0,954.0 L1525.0,1194.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1542.0" y1="968.0" x2="1508.0" y2="968.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1542.0" y1="980.0" x2="1508.0" y2="980.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1525.0" y1="1160.0" x2="1505.0" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1525.0" y1="1160.0" x2="1525.0" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1525.0" y1="1160.0" x2="1545.0" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1525.0" cy="1144.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M2651.0,954.0 L2651.0,1084.0 L2238.4,1084.0 L2238.4,1194.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="2668.0" y1="968.0" x2="2634.0" y2="968.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2668.0" y1="980.0" x2="2634.0" y2="980.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2238.4" y1="1160.0" x2="2218.4" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2238.4" y1="1160.0" x2="2238.4" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2238.4" y1="1160.0" x2="2258.4" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2238.4" cy="1144.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1018.4,1194.0 L1018.4,1050.0 L1511.0,1050.0 A14,14 0 0 1 1539.0,1050.0 L2031.6,1050.0 L2031.6,1194.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1001.4" y1="1180.0" x2="1035.4" y2="1180.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1001.4" y1="1168.0" x2="1035.4" y2="1168.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2031.6" y1="1160.0" x2="2011.6" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2031.6" y1="1160.0" x2="2031.6" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2031.6" y1="1160.0" x2="2051.6" y2="1194.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2031.6" cy="1144.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1900.0,1312.4 L1760.0,1312.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1886.0" y1="1329.4" x2="1886.0" y2="1295.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1874.0" y1="1329.4" x2="1874.0" y2="1295.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1794.0" y1="1312.4" x2="1760.0" y2="1292.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1794.0" y1="1312.4" x2="1760.0" y2="1312.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1794.0" y1="1312.4" x2="1760.0" y2="1332.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1810.0" cy="1312.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1478.0,1476.0 L1478.0,1716.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1495.0" y1="1490.0" x2="1461.0" y2="1490.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1495.0" y1="1502.0" x2="1461.0" y2="1502.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1478.0" y1="1682.0" x2="1458.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1478.0" y1="1682.0" x2="1478.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1478.0" y1="1682.0" x2="1498.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1478.0" cy="1666.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1150.0,1834.4 L1290.0,1834.4" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1164.0" y1="1817.4" x2="1164.0" y2="1851.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1176.0" y1="1817.4" x2="1176.0" y2="1851.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1256.0" y1="1834.4" x2="1290.0" y2="1854.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1256.0" y1="1834.4" x2="1290.0" y2="1834.4" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1256.0" y1="1834.4" x2="1290.0" y2="1814.4" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="1240.0" cy="1834.4" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1628.4,1476.0 L1628.4,1610.0 L2041.0,1610.0 L2041.0,1716.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1645.4" y1="1490.0" x2="1611.4" y2="1490.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1645.4" y1="1502.0" x2="1611.4" y2="1502.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2041.0" y1="1682.0" x2="2021.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2041.0" y1="1682.0" x2="2041.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2041.0" y1="1682.0" x2="2061.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2041.0" cy="1666.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<path d="M1722.4,1476.0 L1722.4,1574.0 L2651.0,1574.0 L2651.0,1716.0" fill="none" stroke="#2F353D" stroke-width="3.4" stroke-linejoin="round"/>
+<line x1="1739.4" y1="1490.0" x2="1705.4" y2="1490.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="1739.4" y1="1502.0" x2="1705.4" y2="1502.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2651.0" y1="1682.0" x2="2631.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2651.0" y1="1682.0" x2="2651.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<line x1="2651.0" y1="1682.0" x2="2671.0" y2="1716.0" stroke="#2F353D" stroke-width="3.4"/>
+<circle cx="2651.0" cy="1666.0" r="10" fill="#FFFFFF" stroke="#2F353D" stroke-width="3.2"/>
+<rect x="1917.8" y="552.0" width="134.5" height="40" rx="20" fill="#FFFFFF" stroke="#C4C9D0" stroke-width="1.6"/>
+<text x="1985.0" y="582.0" font-size="27" font-style="italic" text-anchor="middle" fill="#1F2328">leciona</text>
+<rect x="2744.1" y="536.0" width="227.5" height="40" rx="20" fill="#FFFFFF" stroke="#C4C9D0" stroke-width="1.6"/>
+<text x="2857.8" y="566.0" font-size="27" font-style="italic" text-anchor="middle" fill="#1F2328">1 por período</text>
+<rect x="1542.2" y="984.0" width="165.5" height="40" rx="20" fill="#FFFFFF" stroke="#C4C9D0" stroke-width="1.6"/>
+<text x="1625.0" y="1014.0" font-size="27" font-style="italic" text-anchor="middle" fill="#1F2328">estudante</text>
+<rect x="1290" y="150" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#8A6410" stroke-width="3"/>
+<path d="M1290,216 V166 Q1290,150 1306,150 H1744 Q1760,150 1760,166 V216 Z" fill="#8A6410"/>
+<text x="1525.0" y="194" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">USO_MODELO</text>
+<text x="1312" y="252" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="1410" y="252" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="1312" y="302" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1410" y="302" font-size="30" font-weight="500" fill="#1F2328">usuario_id</text>
+<text x="1312" y="352" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1410" y="352" font-size="30" font-weight="500" fill="#1F2328">turma_id</text>
+<text x="1410" y="402" font-size="30" font-weight="500" fill="#1F2328">tokens · data</text>
+<rect x="2510" y="150" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#8A6410" stroke-width="3"/>
+<path d="M2510,216 V166 Q2510,150 2526,150 H2964 Q2980,150 2980,166 V216 Z" fill="#8A6410"/>
+<text x="2745.0" y="194" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">COTA</text>
+<text x="2532" y="252" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="2630" y="252" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="2532" y="302" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2630" y="302" font-size="30" font-weight="500" fill="#1F2328">turma_id</text>
+<text x="2630" y="352" font-size="30" font-weight="500" fill="#1F2328">limite_tokens_turma</text>
+<text x="2630" y="402" font-size="30" font-weight="500" fill="#1F2328">limite_por_estudante</text>
+<rect x="1290" y="672" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#2F5F98" stroke-width="3"/>
+<path d="M1290,738 V688 Q1290,672 1306,672 H1744 Q1760,672 1760,688 V738 Z" fill="#2F5F98"/>
+<text x="1525.0" y="716" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">USUARIO</text>
+<text x="1312" y="774" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="1410" y="774" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="1410" y="824" font-size="30" font-weight="500" fill="#1F2328">nome</text>
+<text x="1410" y="874" font-size="30" font-weight="500" fill="#1F2328">email</text>
+<text x="1410" y="924" font-size="30" font-weight="500" fill="#1F2328">perfil</text>
+<rect x="1900" y="672" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#2F5F98" stroke-width="3"/>
+<path d="M1900,738 V688 Q1900,672 1916,672 H2354 Q2370,672 2370,688 V738 Z" fill="#2F5F98"/>
+<text x="2135.0" y="716" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">MATRICULA</text>
+<text x="1922" y="774" font-size="24" font-weight="800" fill="#A3470C">PK FK</text>
+<text x="2020" y="774" font-size="30" font-weight="700" fill="#1F2328">usuario_id</text>
+<text x="1922" y="824" font-size="24" font-weight="800" fill="#A3470C">PK FK</text>
+<text x="2020" y="824" font-size="30" font-weight="700" fill="#1F2328">turma_id</text>
+<text x="2020" y="874" font-size="30" font-weight="500" fill="#1F2328">papel</text>
+<rect x="2510" y="672" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#2F5F98" stroke-width="3"/>
+<path d="M2510,738 V688 Q2510,672 2526,672 H2964 Q2980,672 2980,688 V738 Z" fill="#2F5F98"/>
+<text x="2745.0" y="716" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">TURMA</text>
+<text x="2532" y="774" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="2630" y="774" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="2532" y="824" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2630" y="824" font-size="30" font-weight="500" fill="#1F2328">professor_id</text>
+<text x="2630" y="874" font-size="30" font-weight="500" fill="#1F2328">nome</text>
+<text x="2630" y="924" font-size="30" font-weight="500" fill="#1F2328">semestre</text>
+<rect x="70" y="672" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#3E6B34" stroke-width="3"/>
+<path d="M70,738 V688 Q70,672 86,672 H524 Q540,672 540,688 V738 Z" fill="#3E6B34"/>
+<text x="305.0" y="716" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">MODULO</text>
+<text x="92" y="774" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="190" y="774" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="92" y="824" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="190" y="824" font-size="30" font-weight="500" fill="#1F2328">trilha_id</text>
+<text x="190" y="874" font-size="30" font-weight="500" fill="#1F2328">titulo</text>
+<text x="190" y="924" font-size="30" font-weight="500" fill="#1F2328">duracao_min</text>
+<rect x="680" y="672" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#3E6B34" stroke-width="3"/>
+<path d="M680,738 V688 Q680,672 696,672 H1134 Q1150,672 1150,688 V738 Z" fill="#3E6B34"/>
+<text x="915.0" y="716" font-size="30" font-weight="800" text-anchor="middle" fill="#FFFFFF">PROGRESSO_MODULO</text>
+<text x="702" y="774" font-size="24" font-weight="800" fill="#A3470C">PK FK</text>
+<text x="800" y="774" font-size="30" font-weight="700" fill="#1F2328">usuario_id</text>
+<text x="702" y="824" font-size="24" font-weight="800" fill="#A3470C">PK FK</text>
+<text x="800" y="824" font-size="30" font-weight="700" fill="#1F2328">modulo_id</text>
+<text x="800" y="874" font-size="30" font-weight="500" fill="#1F2328">status</text>
+<rect x="70" y="1194" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#3E6B34" stroke-width="3"/>
+<path d="M70,1260 V1210 Q70,1194 86,1194 H524 Q540,1194 540,1210 V1260 Z" fill="#3E6B34"/>
+<text x="305.0" y="1238" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">TRILHA</text>
+<text x="92" y="1296" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="190" y="1296" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="190" y="1346" font-size="30" font-weight="500" fill="#1F2328">titulo</text>
+<text x="190" y="1396" font-size="30" font-weight="500" fill="#1F2328">ordem</text>
+<rect x="680" y="1194" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#3E6B34" stroke-width="3"/>
+<path d="M680,1260 V1210 Q680,1194 696,1194 H1134 Q1150,1194 1150,1210 V1260 Z" fill="#3E6B34"/>
+<text x="915.0" y="1238" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">DESAFIO</text>
+<text x="702" y="1296" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="800" y="1296" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="702" y="1346" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="800" y="1346" font-size="30" font-weight="500" fill="#1F2328">trilha_id</text>
+<text x="800" y="1396" font-size="30" font-weight="500" fill="#1F2328">titulo</text>
+<text x="800" y="1446" font-size="30" font-weight="500" fill="#1F2328">nivel_bloom</text>
+<rect x="680" y="1716" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#3E6B34" stroke-width="3"/>
+<path d="M680,1782 V1732 Q680,1716 696,1716 H1134 Q1150,1716 1150,1732 V1782 Z" fill="#3E6B34"/>
+<text x="915.0" y="1760" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">CRITERIO</text>
+<text x="702" y="1818" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="800" y="1818" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="702" y="1868" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="800" y="1868" font-size="30" font-weight="500" fill="#1F2328">desafio_id</text>
+<text x="800" y="1918" font-size="30" font-weight="500" fill="#1F2328">tipo</text>
+<text x="800" y="1968" font-size="30" font-weight="500" fill="#1F2328">peso</text>
+<rect x="1290" y="1194" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#A3470C" stroke-width="3"/>
+<path d="M1290,1260 V1210 Q1290,1194 1306,1194 H1744 Q1760,1194 1760,1210 V1260 Z" fill="#A3470C"/>
+<text x="1525.0" y="1238" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">ENTREGA</text>
+<text x="1312" y="1296" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="1410" y="1296" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="1312" y="1346" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1410" y="1346" font-size="30" font-weight="500" fill="#1F2328">atribuicao_id</text>
+<text x="1312" y="1396" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1410" y="1396" font-size="30" font-weight="500" fill="#1F2328">estudante_id</text>
+<text x="1410" y="1446" font-size="30" font-weight="500" fill="#1F2328">status</text>
+<rect x="1900" y="1194" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#A3470C" stroke-width="3"/>
+<path d="M1900,1260 V1210 Q1900,1194 1916,1194 H2354 Q2370,1194 2370,1210 V1260 Z" fill="#A3470C"/>
+<text x="2135.0" y="1238" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">ATRIBUICAO</text>
+<text x="1922" y="1296" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="2020" y="1296" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="1922" y="1346" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2020" y="1346" font-size="30" font-weight="500" fill="#1F2328">turma_id</text>
+<text x="1922" y="1396" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2020" y="1396" font-size="30" font-weight="500" fill="#1F2328">desafio_id</text>
+<text x="2020" y="1446" font-size="30" font-weight="500" fill="#1F2328">prazo</text>
+<rect x="1290" y="1716" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#A3470C" stroke-width="3"/>
+<path d="M1290,1782 V1732 Q1290,1716 1306,1716 H1744 Q1760,1716 1760,1732 V1782 Z" fill="#A3470C"/>
+<text x="1525.0" y="1760" font-size="30" font-weight="800" text-anchor="middle" fill="#FFFFFF">RESULTADO_CRITERIO</text>
+<text x="1312" y="1818" font-size="24" font-weight="800" fill="#A3470C">PK FK</text>
+<text x="1410" y="1818" font-size="30" font-weight="700" fill="#1F2328">entrega_id</text>
+<text x="1312" y="1868" font-size="24" font-weight="800" fill="#A3470C">PK FK</text>
+<text x="1410" y="1868" font-size="30" font-weight="700" fill="#1F2328">criterio_id</text>
+<text x="1410" y="1918" font-size="30" font-weight="500" fill="#1F2328">atendido</text>
+<rect x="1900" y="1716" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#A3470C" stroke-width="3"/>
+<path d="M1900,1782 V1732 Q1900,1716 1916,1716 H2354 Q2370,1716 2370,1732 V1782 Z" fill="#A3470C"/>
+<text x="2135.0" y="1760" font-size="30" font-weight="800" text-anchor="middle" fill="#FFFFFF">INTERACAO_TUTOR</text>
+<text x="1922" y="1818" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="2020" y="1818" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="1922" y="1868" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2020" y="1868" font-size="30" font-weight="500" fill="#1F2328">entrega_id</text>
+<text x="2020" y="1918" font-size="30" font-weight="500" fill="#1F2328">nivel_dica</text>
+<text x="2020" y="1968" font-size="30" font-weight="500" fill="#1F2328">tokens</text>
+<rect x="2510" y="1716" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#A3470C" stroke-width="3"/>
+<path d="M2510,1782 V1732 Q2510,1716 2526,1716 H2964 Q2980,1716 2980,1732 V1782 Z" fill="#A3470C"/>
+<text x="2745.0" y="1760" font-size="30" font-weight="800" text-anchor="middle" fill="#FFFFFF">REGISTRO_DIARIO</text>
+<text x="2532" y="1818" font-size="24" font-weight="800" fill="#A3470C">PK</text>
+<text x="2630" y="1818" font-size="30" font-weight="700" fill="#1F2328">id</text>
+<text x="2532" y="1868" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2630" y="1868" font-size="30" font-weight="500" fill="#1F2328">entrega_id</text>
+<text x="2630" y="1918" font-size="30" font-weight="500" fill="#1F2328">decisao</text>
+<text x="2630" y="1968" font-size="30" font-weight="500" fill="#1F2328">justificativa</text>
+</svg>

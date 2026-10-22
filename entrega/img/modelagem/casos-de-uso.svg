@@ -1,81 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1700" viewBox="0 0 2400 1700" font-family="DejaVu Sans, Arial, sans-serif">
-<defs><marker id="seta" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 3 L18 10 L2 17" fill="none" stroke="#2B3039" stroke-width="2.2" stroke-linejoin="round"/></marker></defs>
-<rect width="2400" height="1700" fill="#FFFFFF"/>
-<rect x="380" y="60" width="1690" height="1500" rx="10" fill="#FCFBF8" stroke="#16181D" stroke-width="3"/>
-<text x="404" y="108" font-size="34" font-weight="bold" fill="#16181D">AgentLab</text>
-<line x1="190.2" y1="742.8" x2="615.6" y2="242.3" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="200.9" y1="754.6" x2="668.8" y2="429.5" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="209.2" y1="808.3" x2="575.3" y2="921.5" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="196.3" y1="831.2" x2="642.6" y2="1228.9" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="207.1" y1="765.8" x2="1156.3" y2="363.9" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="211.0" y1="778.7" x2="1078.1" y2="618.1" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="212.0" y1="791.7" x2="1052.7" y2="815.1" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="202.9" y1="822.3" x2="1150.9" y2="1401.6" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2188.8" y1="430.2" x2="1386.0" y2="564.0" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2192.3" y1="442.6" x2="1338.9" y2="777.3" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2193.7" y1="1064.1" x2="1848.0" y2="905.1" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2188.6" y1="1081.4" x2="1911.6" y2="1042.6" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2189.0" y1="1101.0" x2="1903.1" y2="1152.4" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2196.4" y1="1121.1" x2="1832.5" y2="1332.2" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2191.5" y1="1110.6" x2="1346.0" y2="1409.0" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2192.0" y1="1548.0" x2="1861.1" y2="1422.2" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="2188.4" y1="1562.8" x2="1396.0" y2="1469.5" stroke="#2B3039" stroke-width="2.4"/>
-<line x1="906.4" y1="360.8" x2="1093.6" y2="339.2" stroke="#2B3039" stroke-width="2.4" stroke-dasharray="14 9" marker-end="url(#seta)"/>
-<rect x="935.8" y="331.0" width="128.5" height="34" rx="6" fill="#FFFFFF"/>
-<text x="1000.0" y="356.0" font-size="22" text-anchor="middle" fill="#16181D">«include»</text>
-<line x1="842.8" y1="424.1" x2="1127.2" y2="545.9" stroke="#2B3039" stroke-width="2.4" stroke-dasharray="14 9" marker-end="url(#seta)"/>
-<rect x="920.8" y="466.0" width="128.5" height="34" rx="6" fill="#FFFFFF"/>
-<text x="985.0" y="491.0" font-size="22" text-anchor="middle" fill="#16181D">«include»</text>
-<line x1="1173.0" y1="768.8" x2="797.0" y2="431.2" stroke="#2B3039" stroke-width="2.4" stroke-dasharray="14 9" marker-end="url(#seta)"/>
-<rect x="1009.7" y="655.3" width="116.0" height="34" rx="6" fill="#FFFFFF"/>
-<text x="1067.7" y="680.3" font-size="22" text-anchor="middle" fill="#16181D">«extend»</text>
-<ellipse cx="660" cy="190" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="660" y="179" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC02</text>
-<text x="660" y="206" font-size="22" text-anchor="middle" fill="#16181D">Estudar módulo</text>
-<ellipse cx="740" cy="380" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="740" y="369" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC03</text>
-<text x="740" y="396" font-size="22" text-anchor="middle" fill="#16181D">Resolver desafio</text>
-<ellipse cx="700" cy="960" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="700" y="936" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC07</text>
-<text x="700" y="963" font-size="22" text-anchor="middle" fill="#16181D">Enviar entrega e</text>
-<text x="700" y="989" font-size="22" text-anchor="middle" fill="#16181D">receber feedback</text>
-<ellipse cx="700" cy="1280" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="700" y="1256" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC08</text>
-<text x="700" y="1283" font-size="22" text-anchor="middle" fill="#16181D">Registrar diário</text>
-<text x="700" y="1309" font-size="22" text-anchor="middle" fill="#16181D">de decisões</text>
-<ellipse cx="1260" cy="320" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1260" y="309" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC04</text>
-<text x="1260" y="336" font-size="22" text-anchor="middle" fill="#16181D">Escrever especificação</text>
-<ellipse cx="1230" cy="590" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1230" y="579" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC05</text>
-<text x="1230" y="606" font-size="22" text-anchor="middle" fill="#16181D">Executar código com IA</text>
-<ellipse cx="1230" cy="820" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1230" y="809" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC06</text>
-<text x="1230" y="836" font-size="22" text-anchor="middle" fill="#16181D">Solicitar dica ao tutor</text>
-<ellipse cx="1230" cy="1450" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1230" y="1439" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC01</text>
-<text x="1230" y="1466" font-size="22" text-anchor="middle" fill="#16181D">Autenticar-se</text>
-<ellipse cx="1750" cy="860" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1750" y="849" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC09</text>
-<text x="1750" y="876" font-size="22" text-anchor="middle" fill="#16181D">Gerenciar turma</text>
-<ellipse cx="1750" cy="1020" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1750" y="1009" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC10</text>
-<text x="1750" y="1036" font-size="22" text-anchor="middle" fill="#16181D">Atribuir desafio</text>
-<ellipse cx="1750" cy="1180" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1750" y="1169" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC12</text>
-<text x="1750" y="1196" font-size="22" text-anchor="middle" fill="#16181D">Definir cota de uso</text>
-<ellipse cx="1750" cy="1380" rx="178" ry="54" fill="#EAF4F1" stroke="#0E5E57" stroke-width="3"/>
-<text x="1750" y="1356" font-size="19" font-weight="bold" text-anchor="middle" fill="#0E5E57">UC11</text>
-<text x="1750" y="1383" font-size="22" text-anchor="middle" fill="#16181D">Acompanhar painel</text>
-<text x="1750" y="1409" font-size="22" text-anchor="middle" fill="#16181D">da turma</text>
-<g stroke="#16181D" stroke-width="3.2" fill="none" stroke-linecap="round"><circle cx="150" cy="742" r="20" fill="#FFFFFF"/><line x1="150" y1="762" x2="150" y2="812"/><line x1="118" y1="780" x2="182" y2="780"/><line x1="150" y1="812" x2="124" y2="852"/><line x1="150" y1="812" x2="176" y2="852"/></g>
-<text x="150" y="886" font-size="24" font-weight="bold" text-anchor="middle" fill="#16181D">Estudante</text>
-<g stroke="#16181D" stroke-width="3.2" fill="none" stroke-linecap="round"><circle cx="2250" cy="372" r="20" fill="#FFFFFF"/><line x1="2250" y1="392" x2="2250" y2="442"/><line x1="2218" y1="410" x2="2282" y2="410"/><line x1="2250" y1="442" x2="2224" y2="482"/><line x1="2250" y1="442" x2="2276" y2="482"/></g>
-<text x="2250" y="338" font-size="19" text-anchor="middle" fill="#61656F">«ator secundário»</text>
-<text x="2250" y="516" font-size="24" font-weight="bold" text-anchor="middle" fill="#16181D">Serviço de IA</text>
-<text x="2250" y="544" font-size="21" font-weight="normal" text-anchor="middle" fill="#16181D">(tutor/modelo)</text>
-<g stroke="#16181D" stroke-width="3.2" fill="none" stroke-linecap="round"><circle cx="2250" cy="1042" r="20" fill="#FFFFFF"/><line x1="2250" y1="1062" x2="2250" y2="1112"/><line x1="2218" y1="1080" x2="2282" y2="1080"/><line x1="2250" y1="1112" x2="2224" y2="1152"/><line x1="2250" y1="1112" x2="2276" y2="1152"/></g>
-<text x="2250" y="1186" font-size="24" font-weight="bold" text-anchor="middle" fill="#16181D">Professor</text>
-<g stroke="#16181D" stroke-width="3.2" fill="none" stroke-linecap="round"><circle cx="2250" cy="1522" r="20" fill="#FFFFFF"/><line x1="2250" y1="1542" x2="2250" y2="1592"/><line x1="2218" y1="1560" x2="2282" y2="1560"/><line x1="2250" y1="1592" x2="2224" y2="1632"/><line x1="2250" y1="1592" x2="2276" y2="1632"/></g>
-<text x="2250" y="1666" font-size="24" font-weight="bold" text-anchor="middle" fill="#16181D">Monitor</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2735" height="1700" viewBox="0 0 2735 1700" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="seta" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18" fill="none" stroke="#3A4049" stroke-width="2.6" stroke-linejoin="round"/></marker></defs>
+<rect width="2735" height="1700" fill="#FFFFFF"/>
+<rect x="370" y="40" width="2045" height="1620" rx="18" fill="#FAFAF7" stroke="#1F2328" stroke-width="3.5"/>
+<text x="400" y="98" font-size="44" font-weight="800" fill="#1F2328">AgentLab</text>
+<line x1="203.4" y1="728.7" x2="577.3" y2="369.5" stroke="#3A4049" stroke-width="3"/>
+<line x1="222.3" y1="764.1" x2="650.5" y2="669.5" stroke="#3A4049" stroke-width="3"/>
+<line x1="218.9" y1="807.1" x2="669.5" y2="984.4" stroke="#3A4049" stroke-width="3"/>
+<line x1="196.6" y1="837.5" x2="547.5" y2="1270.9" stroke="#3A4049" stroke-width="3"/>
+<line x1="215.8" y1="746.2" x2="1164.3" y2="258.4" stroke="#3A4049" stroke-width="3"/>
+<line x1="224.0" y1="778.5" x2="1317.5" y2="755.9" stroke="#3A4049" stroke-width="3"/>
+<line x1="222.1" y1="796.5" x2="1225.3" y2="1025.5" stroke="#3A4049" stroke-width="3"/>
+<line x1="210.1" y1="823.2" x2="1110.6" y2="1470.6" stroke="#3A4049" stroke-width="3"/>
+<line x1="2495.8" y1="206.9" x2="1672.8" y2="680.1" stroke="#3A4049" stroke-width="3"/>
+<line x1="2502.0" y1="215.9" x2="1518.2" y2="993.9" stroke="#3A4049" stroke-width="3"/>
+<line x1="2503.6" y1="1032.1" x2="2249.6" y2="816.0" stroke="#3A4049" stroke-width="3"/>
+<line x1="2488.9" y1="1059.7" x2="2228.5" y2="985.2" stroke="#3A4049" stroke-width="3"/>
+<line x1="2486.4" y1="1087.9" x2="2243.8" y2="1113.9" stroke="#3A4049" stroke-width="3"/>
+<line x1="2505.5" y1="1130.1" x2="2237.5" y2="1376.1" stroke="#3A4049" stroke-width="3"/>
+<line x1="2490.1" y1="1104.2" x2="1382.6" y2="1487.6" stroke="#3A4049" stroke-width="3"/>
+<line x1="2488.4" y1="1541.4" x2="2341.0" y2="1503.2" stroke="#3A4049" stroke-width="3"/>
+<line x1="2486.0" y1="1559.2" x2="1446.8" y2="1548.1" stroke="#3A4049" stroke-width="3"/>
+<line x1="929.7" y1="547.1" x2="1213.2" y2="271.8" stroke="#3A4049" stroke-width="3" stroke-dasharray="16 10" marker-end="url(#seta)"/>
+<rect x="990.9" y="380.0" width="172.5" height="44" rx="8" fill="#FFFFFF" stroke="#C9CDD3" stroke-width="1.5"/>
+<text x="1077.1" y="413.0" font-size="29" font-weight="600" text-anchor="middle" fill="#1F2328">«include»</text>
+<line x1="1056.6" y1="663.0" x2="1336.4" y2="713.1" stroke="#3A4049" stroke-width="3" stroke-dasharray="16 10" marker-end="url(#seta)"/>
+<rect x="1096.3" y="661.5" width="172.5" height="44" rx="8" fill="#FFFFFF" stroke="#C9CDD3" stroke-width="1.5"/>
+<text x="1182.5" y="694.5" font-size="29" font-weight="600" text-anchor="middle" fill="#1F2328">«include»</text>
+<line x1="1323.5" y1="994.2" x2="950.9" y2="705.1" stroke="#3A4049" stroke-width="3" stroke-dasharray="16 10" marker-end="url(#seta)"/>
+<rect x="1059.2" y="825.6" width="156.0" height="44" rx="8" fill="#FFFFFF" stroke="#C9CDD3" stroke-width="1.5"/>
+<text x="1137.2" y="858.6" font-size="29" font-weight="600" text-anchor="middle" fill="#1F2328">«extend»</text>
+<ellipse cx="659.1" cy="290.9" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="659.1" y="270" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC02</text>
+<text x="659.1" y="306" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Estudar módulo</text>
+<ellipse cx="848.6" cy="625.8" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="848.6" y="586" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC03</text>
+<text x="848.6" y="622" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Resolver</text>
+<text x="848.6" y="660" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">desafio</text>
+<ellipse cx="826.6" cy="1046.3" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="826.6" y="1006" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC07</text>
+<text x="826.6" y="1042" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Enviar entrega e</text>
+<text x="826.6" y="1080" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">receber feedback</text>
+<ellipse cx="612.8" cy="1351.6" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="612.8" y="1312" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC08</text>
+<text x="612.8" y="1348" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Registrar diário</text>
+<text x="612.8" y="1386" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">de decisões</text>
+<ellipse cx="1297.8" cy="189.7" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="1297.8" y="150" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC04</text>
+<text x="1297.8" y="186" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Escrever</text>
+<text x="1297.8" y="224" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">especificação</text>
+<ellipse cx="1549.1" cy="751.1" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="1549.1" y="711" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC05</text>
+<text x="1549.1" y="747" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Executar código</text>
+<text x="1549.1" y="785" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">com IA</text>
+<ellipse cx="1421.6" cy="1070.3" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="1421.6" y="1030" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC06</text>
+<text x="1421.6" y="1066" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Solicitar dica</text>
+<text x="1421.6" y="1104" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">ao tutor</text>
+<ellipse cx="1214.9" cy="1545.6" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="1214.9" y="1525" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC01</text>
+<text x="1214.9" y="1561" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Autenticar-se</text>
+<ellipse cx="2158.7" cy="738.7" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="2158.7" y="718" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC09</text>
+<text x="2158.7" y="754" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Gerenciar turma</text>
+<ellipse cx="2046.4" cy="933.1" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="2046.4" y="912" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC10</text>
+<text x="2046.4" y="948" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Atribuir desafio</text>
+<ellipse cx="2021.3" cy="1137.7" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="2021.3" y="1098" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC12</text>
+<text x="2021.3" y="1134" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Definir cota</text>
+<text x="2021.3" y="1172" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">de uso</text>
+<ellipse cx="2152.5" cy="1454.3" rx="232" ry="84" fill="#FFF3E8" stroke="#B4500E" stroke-width="3.5"/>
+<text x="2152.5" y="1414" font-size="25" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#9A4309">UC11</text>
+<text x="2152.5" y="1450" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">Acompanhar painel</text>
+<text x="2152.5" y="1488" font-size="34" font-weight="500" text-anchor="middle" fill="#1F2328">da turma</text>
+<g stroke="#1F2328" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="150" cy="726" r="25" fill="#FFFFFF"/><line x1="150" y1="751" x2="150" y2="814"/><line x1="110" y1="774" x2="190" y2="774"/><line x1="150" y1="814" x2="118" y2="864"/><line x1="150" y1="814" x2="182" y2="864"/></g>
+<text x="150" y="908" font-size="38" font-weight="800" text-anchor="middle" fill="#1F2328">Estudante</text>
+<g stroke="#1F2328" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="2560" cy="116" r="25" fill="#FFFFFF"/><line x1="2560" y1="141" x2="2560" y2="204"/><line x1="2520" y1="164" x2="2600" y2="164"/><line x1="2560" y1="204" x2="2528" y2="254"/><line x1="2560" y1="204" x2="2592" y2="254"/></g>
+<text x="2560" y="72" font-size="26" text-anchor="middle" fill="#565C66">«ator secundário»</text>
+<text x="2560" y="298" font-size="38" font-weight="800" text-anchor="middle" fill="#1F2328">Serviço de IA</text>
+<text x="2560" y="334" font-size="28" font-weight="500" text-anchor="middle" fill="#1F2328">(tutor e modelo)</text>
+<g stroke="#1F2328" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="2560" cy="1026" r="25" fill="#FFFFFF"/><line x1="2560" y1="1051" x2="2560" y2="1114"/><line x1="2520" y1="1074" x2="2600" y2="1074"/><line x1="2560" y1="1114" x2="2528" y2="1164"/><line x1="2560" y1="1114" x2="2592" y2="1164"/></g>
+<text x="2560" y="1208" font-size="38" font-weight="800" text-anchor="middle" fill="#1F2328">Professor</text>
+<g stroke="#1F2328" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="2560" cy="1506" r="25" fill="#FFFFFF"/><line x1="2560" y1="1531" x2="2560" y2="1594"/><line x1="2520" y1="1554" x2="2600" y2="1554"/><line x1="2560" y1="1594" x2="2528" y2="1644"/><line x1="2560" y1="1594" x2="2592" y2="1644"/></g>
+<text x="2560" y="1688" font-size="38" font-weight="800" text-anchor="middle" fill="#1F2328">Monitor</text>
 </svg>

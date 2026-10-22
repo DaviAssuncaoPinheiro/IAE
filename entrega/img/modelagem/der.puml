@@ -1,185 +1,159 @@
 @startuml der
 ' DER do AgentLab (fonte: entrega/ESPEC_COMUM.md)
-' Notação: pé de galinha (IE). PK = chave primária, FK = chave estrangeira.
-' Gerar: java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -tpng der.puml   (requer Graphviz)
-skinparam dpi 200
+' Notação pé-de-galinha (IE). PK = chave primária, FK = chave estrangeira.
+' Versão resumida: chaves e campos principais, agrupados nos mesmos 4 blocos da figura.
+' A figura oficial (der.png / der.pdf / der.svg) é desenhada a partir de der.svg, com layout manual
+' para evitar cruzamentos; este arquivo descreve o mesmo modelo em texto e também pode ser gerado:
+'   java -DPLANTUML_LIMIT_SIZE=16384 -jar plantuml.jar -tsvg der.puml   (requer Graphviz)
+skinparam dpi 150
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
-skinparam defaultFontSize 13
-skinparam linetype polyline
-skinparam nodesep 70
-skinparam ranksep 90
-skinparam ArrowColor #2B3039
-skinparam ArrowThickness 1.3
+skinparam defaultFontSize 22
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 110
+skinparam ArrowThickness 2
+skinparam packageStyle rectangle
 skinparam class {
   BackgroundColor #FFFFFF
-  BorderColor #0E5E57
-  BorderThickness 1.5
-  HeaderBackgroundColor #0E5E57
-  FontColor #FFFFFF
-  HeaderFontColor #FFFFFF
-  FontStyle bold
-  AttributeFontColor #16181D
+  BorderColor #2F353D
+  BorderThickness 2
 }
-skinparam classFontColor #FFFFFF
-skinparam entityFontColor #FFFFFF
 hide circle
 hide methods
 hide stereotypes
 
-entity "USUARIO" as USUARIO {
-  <b>id</b> : INT <<PK>>
-  --
-  nome : VARCHAR(120)
-  email : VARCHAR(160) <<único>>
-  senha_hash : VARCHAR(255)
-  perfil : ENUM(estudante, professor, monitor)
-  consentimento_lgpd_em : TIMESTAMP
+package "Pessoas e turmas" #EAF1FB {
+  entity USUARIO {
+    <b>id</b> <<PK>>
+    --
+    nome
+    email
+    perfil
+  }
+  entity MATRICULA {
+    <b>usuario_id</b> <<PK, FK>>
+    <b>turma_id</b> <<PK, FK>>
+    --
+    papel
+  }
+  entity TURMA {
+    <b>id</b> <<PK>>
+    --
+    professor_id <<FK>>
+    nome
+    semestre
+  }
 }
 
-entity "TURMA" as TURMA {
-  <b>id</b> : INT <<PK>>
-  --
-  nome : VARCHAR(120)
-  disciplina : VARCHAR(120)
-  semestre : CHAR(6)
-  <i>professor_id</i> : INT <<FK USUARIO>>
+package "Uso e cota" #FFF6DC {
+  entity USO_MODELO {
+    <b>id</b> <<PK>>
+    --
+    usuario_id <<FK>>
+    turma_id <<FK>>
+    tokens
+    data
+  }
+  entity COTA {
+    <b>id</b> <<PK>>
+    --
+    turma_id <<FK>>
+    limite_tokens_turma
+    limite_por_estudante
+  }
 }
 
-entity "MATRICULA" as MATRICULA {
-  <b><i>usuario_id</i></b> : INT <<PK, FK USUARIO>>
-  <b><i>turma_id</i></b> : INT <<PK, FK TURMA>>
-  --
-  papel : ENUM(estudante, monitor)
+package "Conteúdo e desafios" #EDF5EA {
+  entity TRILHA {
+    <b>id</b> <<PK>>
+    --
+    titulo
+    ordem
+  }
+  entity MODULO {
+    <b>id</b> <<PK>>
+    --
+    trilha_id <<FK>>
+    titulo
+    duracao_min
+  }
+  entity PROGRESSO_MODULO {
+    <b>usuario_id</b> <<PK, FK>>
+    <b>modulo_id</b> <<PK, FK>>
+    --
+    status
+  }
+  entity DESAFIO {
+    <b>id</b> <<PK>>
+    --
+    trilha_id <<FK>>
+    titulo
+    nivel_bloom
+  }
+  entity CRITERIO {
+    <b>id</b> <<PK>>
+    --
+    desafio_id <<FK>>
+    tipo
+    peso
+  }
 }
 
-entity "TRILHA" as TRILHA {
-  <b>id</b> : INT <<PK>>
-  --
-  titulo : VARCHAR(120)
-  descricao : TEXT
-  ordem : SMALLINT
+package "Entregas e avaliação" #FFF0E6 {
+  entity ATRIBUICAO {
+    <b>id</b> <<PK>>
+    --
+    turma_id <<FK>>
+    desafio_id <<FK>>
+    prazo
+  }
+  entity ENTREGA {
+    <b>id</b> <<PK>>
+    --
+    atribuicao_id <<FK>>
+    estudante_id <<FK>>
+    status
+  }
+  entity RESULTADO_CRITERIO {
+    <b>entrega_id</b> <<PK, FK>>
+    <b>criterio_id</b> <<PK, FK>>
+    --
+    atendido
+  }
+  entity INTERACAO_TUTOR {
+    <b>id</b> <<PK>>
+    --
+    entrega_id <<FK>>
+    nivel_dica
+    tokens
+  }
+  entity REGISTRO_DIARIO {
+    <b>id</b> <<PK>>
+    --
+    entrega_id <<FK>>
+    decisao
+    justificativa
+  }
 }
 
-entity "MODULO" as MODULO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>trilha_id</i> : INT <<FK TRILHA>>
-  titulo : VARCHAR(160)
-  conteudo : TEXT
-  duracao_min : SMALLINT
-  ordem : SMALLINT
-}
-
-entity "PROGRESSO_MODULO" as PROGRESSO {
-  <b><i>usuario_id</i></b> : INT <<PK, FK USUARIO>>
-  <b><i>modulo_id</i></b> : INT <<PK, FK MODULO>>
-  --
-  status : ENUM(nao_iniciado, em_andamento, concluido)
-  atualizado_em : TIMESTAMP
-}
-
-entity "DESAFIO" as DESAFIO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>trilha_id</i> : INT <<FK TRILHA>>
-  titulo : VARCHAR(160)
-  cenario : TEXT
-  enunciado : TEXT
-  nivel_bloom : VARCHAR(40)
-}
-
-entity "CRITERIO" as CRITERIO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>desafio_id</i> : INT <<FK DESAFIO>>
-  descricao : TEXT
-  tipo : ENUM(teste, uso_critico)
-  peso : DECIMAL(4,2)
-}
-
-entity "ATRIBUICAO" as ATRIBUICAO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>turma_id</i> : INT <<FK TURMA>>
-  <i>desafio_id</i> : INT <<FK DESAFIO>>
-  prazo : TIMESTAMP
-}
-
-entity "ENTREGA" as ENTREGA {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>atribuicao_id</i> : INT <<FK ATRIBUICAO>>
-  <i>estudante_id</i> : INT <<FK USUARIO>>
-  especificacao : TEXT
-  codigo : TEXT
-  status : ENUM(rascunho, enviada, finalizada)
-  enviada_em : TIMESTAMP
-}
-
-entity "RESULTADO_CRITERIO" as RESULTADO {
-  <b><i>entrega_id</i></b> : INT <<PK, FK ENTREGA>>
-  <b><i>criterio_id</i></b> : INT <<PK, FK CRITERIO>>
-  --
-  atendido : BOOLEAN
-  comentario : TEXT
-}
-
-entity "INTERACAO_TUTOR" as INTERACAO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>entrega_id</i> : INT <<FK ENTREGA>>
-  nivel_dica : SMALLINT (1..3)
-  pergunta : TEXT
-  resposta : TEXT
-  tokens : INT
-  criada_em : TIMESTAMP
-}
-
-entity "REGISTRO_DIARIO" as DIARIO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>entrega_id</i> : INT <<FK ENTREGA>>
-  sugestao_ia : TEXT
-  decisao : ENUM(aceitou, adaptou, descartou)
-  justificativa : TEXT
-}
-
-entity "COTA" as COTA {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>turma_id</i> : INT <<FK TURMA>>
-  limite_tokens_turma : INT
-  limite_por_estudante : INT
-  periodo : CHAR(7)
-}
-
-entity "USO_MODELO" as USO {
-  <b>id</b> : INT <<PK>>
-  --
-  <i>usuario_id</i> : INT <<FK USUARIO>>
-  <i>turma_id</i> : INT <<FK TURMA>>
-  tokens : INT
-  data : DATE
-}
-
-USUARIO ||--o{ TURMA : "leciona"
-TURMA ||--o{ USO
-USUARIO ||--o{ USO
-TURMA ||--o{ COTA : "1 por período"
+USUARIO ||--o{ TURMA : leciona
 USUARIO ||--o{ MATRICULA
 TURMA ||--o{ MATRICULA
-TURMA ||--o{ ATRIBUICAO
+USUARIO ||--o{ USO_MODELO
+TURMA ||--o{ USO_MODELO
+TURMA ||--o{ COTA : "1 por período"
 TRILHA ||--|{ MODULO
 TRILHA ||--o{ DESAFIO
-USUARIO ||--o{ PROGRESSO
-MODULO ||--o{ PROGRESSO
+USUARIO ||--o{ PROGRESSO_MODULO
+MODULO ||--o{ PROGRESSO_MODULO
 DESAFIO ||--|{ CRITERIO
+TURMA ||--o{ ATRIBUICAO
 DESAFIO ||--o{ ATRIBUICAO
 ATRIBUICAO ||--o{ ENTREGA
-USUARIO ||--o{ ENTREGA : "estudante"
-ENTREGA ||--o{ RESULTADO
-CRITERIO ||--o{ RESULTADO
-ENTREGA ||--o{ INTERACAO
-ENTREGA ||--o{ DIARIO
+USUARIO ||--o{ ENTREGA : estudante
+ENTREGA ||--o{ RESULTADO_CRITERIO
+CRITERIO ||--o{ RESULTADO_CRITERIO
+ENTREGA ||--o{ INTERACAO_TUTOR
+ENTREGA ||--o{ REGISTRO_DIARIO
 @enduml
