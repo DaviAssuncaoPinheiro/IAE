@@ -236,7 +236,7 @@ export default function AppShell({ perfil }: { perfil: Perfil }) {
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:shadow-lg">Pular para o conteúdo</a>
       <AppSidebar perfil={perfil} />
       <SidebarInset className="min-w-0">
-        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur-md md:rounded-t-xl md:px-5">
+        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 md:rounded-t-xl md:px-5">
           <SidebarTrigger className="-ml-1" aria-label="Alternar barra lateral" />
           <Separator orientation="vertical" className="mx-1.5 data-[orientation=vertical]:h-4" />
           <Breadcrumb className="min-w-0">

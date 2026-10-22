@@ -81,7 +81,6 @@ function Tutor() {
             <h2 id="tutor-h" className="text-[14.5px] font-semibold leading-tight">Tutor</h2>
             <p className="truncate text-xs text-muted-foreground">Sem código pronto · ~{TOKENS_POR_DICA} tokens por dica</p>
           </div>
-          <Badge variant="outline" className="gap-1 text-[11px] text-muted-foreground"><ShieldCheck className="text-success" aria-hidden /> Socrático</Badge>
         </div>
         <ol className="mt-3.5 grid grid-cols-3 gap-1.5" aria-label={`Dicas reveladas: ${reveladas} de 3`}>
           {dicas.map((d) => {
@@ -158,7 +157,7 @@ function Tutor() {
         </Button>
         <form onSubmit={enviar} className="rounded-xl border bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30">
           <label htmlFor="pergunta" className="sr-only">Pergunte ao tutor</label>
-          <textarea id="pergunta" rows={2} className="block w-full resize-none bg-transparent px-3 pt-2.5 text-[13.5px] outline-none placeholder:text-muted-foreground focus-visible:outline-none" placeholder="Pergunte ao tutor…" value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={tecla} />
+          <textarea id="pergunta" rows={1} className="block w-full resize-none bg-transparent px-3 pt-2.5 text-[13.5px] outline-none placeholder:text-muted-foreground focus-visible:outline-none" placeholder="Pergunte ao tutor…" value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={tecla} />
           <div className="flex items-center justify-between px-2 pb-2">
             <span className="pl-1 text-[11px] text-muted-foreground">Enter envia · o tutor não escreve a solução</span>
             <Button type="submit" size="icon-sm" className="size-7 rounded-lg" aria-label="Enviar pergunta" disabled={!texto.trim() || digitando}><ArrowUp /></Button>
@@ -213,7 +212,7 @@ export default function Ambiente() {
   const abaCls = (on: boolean) => cn('relative flex h-full items-center gap-2 border-r border-code-border px-3.5 font-mono text-[12.5px] transition-colors', on ? 'bg-code-bg text-code-text' : 'text-code-muted hover:text-code-text');
 
   return (
-    <div className="grid gap-4 xl:h-[calc(100svh-9rem)] xl:min-h-[600px] xl:grid-cols-[minmax(0,1fr)_368px]">
+    <div className="grid gap-4 xl:h-[calc(100svh-10.75rem)] xl:min-h-[600px] xl:grid-cols-[minmax(0,1fr)_368px]">
       <section aria-label="Editor de código" className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-code-border bg-code-bg shadow-lg shadow-black/10">
         <div className="flex h-11 shrink-0 items-stretch border-b border-code-border bg-code-chrome">
           <div role="tablist" aria-label="Arquivos" className="flex">

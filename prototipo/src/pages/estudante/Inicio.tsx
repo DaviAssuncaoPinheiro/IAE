@@ -119,7 +119,7 @@ export default function InicioEstudante() {
                       <span className={cn('grid size-9 place-items-center rounded-full text-xs font-semibold',
                         i <= HOJE ? 'bg-[linear-gradient(160deg,oklch(0.8_0.16_70),var(--streak))] text-white shadow-[0_3px_10px_-3px_var(--streak)]' : 'bg-muted text-muted-foreground',
                         i === HOJE && 'ring-2 ring-streak/40 ring-offset-2 ring-offset-card')}>
-                        {i <= HOJE ? <Flame className="size-4 fill-white/90" aria-hidden /> : d}
+                        {i <= HOJE && <Flame className="size-4 fill-white/90" aria-hidden />}
                       </span>
                       <span className={cn('text-[11px]', i === HOJE ? 'font-semibold text-foreground' : 'text-muted-foreground')}>{d}</span>
                     </div>

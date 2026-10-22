@@ -73,21 +73,21 @@ export default function Login() {
     <div className="grid min-h-svh bg-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <section className="flex flex-col gap-4 p-6 md:p-10">
         <Logo />
-        <div className="flex flex-1 items-center justify-center py-8">
+        <div className="flex flex-1 items-center justify-center py-4">
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="w-full max-w-[400px]">
             <h1 className="text-[28px] font-semibold tracking-[-0.03em]">Entrar no AgentLab</h1>
             <p className="mt-1.5 text-[15px] text-muted-foreground">Escolha o perfil para ver a experiência correspondente.</p>
 
-            <form onSubmit={entrar} className="mt-8" noValidate>
-              <FieldGroup className="gap-6">
+            <form onSubmit={entrar} className="mt-7" noValidate>
+              <FieldGroup className="gap-5">
                 <FieldSet>
                   <FieldLegend variant="label">Perfil de acesso</FieldLegend>
                   <RadioGroup value={perfil} onValueChange={(v) => setPerfil(v as Perfil)} className="grid grid-cols-3 gap-2" aria-label="Perfil de acesso">
                     {opcoes.map((o) => (
                       <FieldLabel key={o.perfil} htmlFor={`perfil-${o.perfil}`} className="cursor-pointer rounded-lg! transition-colors hover:bg-accent/60">
                         <Field className="relative gap-2 p-3!">
-                          <RadioGroupItem value={o.perfil} id={`perfil-${o.perfil}`} className="absolute right-3 top-3" />
-                          <o.icone className={`size-5 ${perfil === o.perfil ? 'text-primary' : 'text-muted-foreground'}`} aria-hidden />
+                          <RadioGroupItem value={o.perfil} id={`perfil-${o.perfil}`} className="absolute right-3 top-3 w-4!" />
+                          <o.icone className={`size-5 w-5! ${perfil === o.perfil ? 'text-primary' : 'text-muted-foreground'}`} aria-hidden />
                           <FieldContent className="gap-0.5">
                             <FieldTitle>{o.rotulo}</FieldTitle>
                             <FieldDescription className="text-xs leading-snug">{o.texto}</FieldDescription>
@@ -136,7 +136,7 @@ export default function Login() {
         <p className="text-xs text-muted-foreground">Informática Aplicada à Educação I · Davi Guilherme, Rafael Santos e Pedro Yutaro</p>
       </section>
 
-      <section className="relative hidden p-3 lg:block">
+      <section className="relative hidden p-3 lg:sticky lg:top-0 lg:block lg:h-svh">
         <div className="relative flex h-full flex-col justify-center overflow-hidden rounded-2xl bg-[radial-gradient(120%_80%_at_80%_0%,oklch(0.42_0.2_275)_0%,oklch(0.22_0.06_272)_45%,oklch(0.15_0.02_272)_100%)] px-12 py-12 text-white xl:px-16">
           <DotPattern width={22} height={22} cr={1} className="text-white/[0.12] [mask-image:radial-gradient(70%_60%_at_60%_40%,black,transparent)]" />
           <div className="relative">

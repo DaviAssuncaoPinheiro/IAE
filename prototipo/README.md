@@ -8,7 +8,7 @@ Trabalho da disciplina Informática Aplicada à Educação I (Davi Guilherme, Ra
 
 ## Requisitos
 
-- Node.js 18 ou superior (com npm)
+- Node.js 20 ou superior (com npm)
 - Um navegador atual (Chrome, Edge, Firefox ou Safari)
 
 ## Como executar
@@ -35,7 +35,7 @@ O arquivo `entrega/AgentLab-prototipo.html` (cópia de `dist/index.html` gerado 
 
 ## Roteiro de demonstração
 
-Use o menu do perfil (canto superior direito) para **trocar de perfil** a qualquer momento ou **reiniciar a demonstração** (apaga o progresso salvo).
+Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qualquer momento ou **reiniciar a demonstração** (apaga o progresso salvo). O botão de lua/sol no cabeçalho alterna entre tema claro (padrão) e escuro.
 
 ### Fluxo 1 · Estudante (Lucas Andrade)
 
@@ -65,8 +65,8 @@ Entre como *Monitor* para ver o mesmo painel da turma em modo **somente leitura*
 src/
   data/        dados simulados (usuários, trilhas, desafio, turmas, cotas)
   lib/store    estado da demonstração + salvamento automático no navegador
-  components/  layout, editor de código, componentes de interface
+  components/  layout, editor de código; ui/ (shadcn/ui), magicui/ e app/ (marca, anéis, ícones de trilha)
   pages/       telas do estudante e do professor
 ```
 
-Tecnologias: React 18, TypeScript, Vite 5, Tailwind CSS 3, React Router 6 (HashRouter), lucide-react (ícones) e Recharts (gráfico de uso). Fontes: Bricolage Grotesque, Instrument Sans e JetBrains Mono, embutidas via Fontsource (funcionam offline).
+Tecnologias: React 19, TypeScript, Vite 5, Tailwind CSS 4, React Router 6 (HashRouter), componentes shadcn/ui (new-york v4, sobre Radix UI), Magic UI, Motion, lucide-react e Recharts. Fontes: Geist e Geist Mono, embutidas via Fontsource (funcionam offline). As referências de design de cada tela estão em [`REFERENCIAS_DESIGN.md`](REFERENCIAS_DESIGN.md).

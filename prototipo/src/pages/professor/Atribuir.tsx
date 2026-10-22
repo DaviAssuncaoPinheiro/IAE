@@ -90,7 +90,7 @@ export default function Atribuir() {
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Passo n={1} titulo="Turma" descricao="Quem recebe o desafio">
-            <RadioGroup value={turmaId} onValueChange={setTurmaId} className="grid gap-2.5 md:grid-cols-3" aria-label="Turma">
+            <RadioGroup value={turmaId} onValueChange={setTurmaId} className="grid gap-2.5 md:grid-cols-2" aria-label="Turma">
               {estado.turmas.map((t) => (
                 <FieldLabel key={t.id} htmlFor={`turma-${t.id}`} className={choice}>
                   <Field orientation="horizontal" className="p-3.5!">

@@ -1,23 +1,35 @@
 import { useState } from 'react';
-import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { BellRing, CircleAlert, CircleCheck, Save, Users } from 'lucide-react';
-import { useDemo, fmt, pct } from '../../lib/store';
-import { cotaInicial, maioresConsumos, usoDiario } from '../../data/turmas';
+import { Bar, BarChart, CartesianGrid, ReferenceLine, XAxis, YAxis } from 'recharts';
+import { BellRing, CircleAlert, CircleCheck, Save, TrendingUp, Users } from 'lucide-react';
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Slider } from '@/components/ui/slider';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { NumberTicker } from '@/components/magicui/number-ticker';
+import { PageHeader } from '@/components/app/page';
+import { useDemo, fmt, pct } from '@/lib/store';
+import { cn } from '@/lib/utils';
+import { cotaInicial, maioresConsumos, usoDiario } from '@/data/turmas';
 
 const ESTUDANTES = 28;
+const chartConfig = { tokens: { label: 'Tokens', color: 'var(--chart-1)' } } satisfies ChartConfig;
+const iniciais = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
 
 function CampoNumero({ id, rotulo, ajuda, valor, setValor, min, max, passo, sufixo }: { id: string; rotulo: string; ajuda: string; valor: number; setValor: (n: number) => void; min: number; max: number; passo: number; sufixo: string }) {
   return (
-    <div>
-      <label htmlFor={id} className="label">{rotulo}</label>
-      <div className="flex items-center gap-3">
-        <input type="range" min={min} max={max} step={passo} value={valor} onChange={(e) => setValor(Number(e.target.value))} className="h-2 flex-1 cursor-pointer accent-brand" aria-label={`${rotulo} (controle deslizante)`} />
-        <div className="relative w-[150px]">
-          <input id={id} type="number" min={min} max={max} step={passo} value={valor} onChange={(e) => setValor(Number(e.target.value) || 0)} className="field py-2 pr-14 text-right font-mono text-[14px]" aria-describedby={`${id}-a`} />
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-3">{sufixo}</span>
+    <div className="grid gap-2.5">
+      <label htmlFor={id} className="text-sm font-medium">{rotulo}</label>
+      <div className="flex items-center gap-4">
+        <Slider min={min} max={max} step={passo} value={[Math.min(max, Math.max(min, valor))]} onValueChange={([v]) => setValor(v)} className="flex-1" aria-label={`${rotulo} (controle deslizante)`} />
+        <div className="relative w-[148px]">
+          <Input id={id} type="number" min={min} max={max} step={passo} value={valor} onChange={(e) => setValor(Number(e.target.value) || 0)} className="num pr-14 text-right font-mono text-[13.5px]" aria-describedby={`${id}-a`} />
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">{sufixo}</span>
         </div>
       </div>
-      <p id={`${id}-a`} className="hint mt-1.5">{ajuda}</p>
+      <p id={`${id}-a`} className="text-[13px] text-muted-foreground">{ajuda}</p>
     </div>
   );
 }
@@ -36,6 +48,7 @@ export default function Cota() {
   const projecao = Math.round(ritmo * 31);
   const mediaPermitida = Math.round(teto / 31);
   const alterado = teto !== estado.cota.limiteTurma || porEstudante !== estado.cota.limitePorEstudante || alerta !== Math.round(estado.cota.alerta * 100);
+  const projAlta = projecao / teto >= alerta / 100;
 
   const salvar = () => {
     atualizar({ cota: { limiteTurma: teto, limitePorEstudante: porEstudante, alerta: alerta / 100 } });
@@ -44,107 +57,118 @@ export default function Cota() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <p className="eyebrow">Cota de uso · {cotaInicial.periodo}</p>
-        <h1 className="mt-2 text-[32px] font-bold leading-tight">Engenharia de Software · Turma A</h1>
-        <p className="mt-1 max-w-3xl text-ink-2">A turma tem um teto mensal de tokens e cada estudante recebe um limite individual dentro dele. Assim o custo fica previsível sem deixar ninguém sem acesso.</p>
-      </header>
+      <PageHeader
+        eyebrow={`Cota de uso · ${cotaInicial.periodo}`}
+        title="Engenharia de Software · Turma A"
+        description="A turma tem um teto mensal de tokens e cada estudante recebe um limite individual dentro dele. Assim o custo fica previsível sem deixar ninguém sem acesso."
+      />
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
-        <section aria-labelledby="uso-h" className="card p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h2 id="uso-h" className="font-sans text-[15px] font-semibold text-ink-2">Consumo no mês</h2>
-              <p className="mt-1 font-display text-[40px] font-bold leading-none">{fmt(usado)}</p>
-              <p className="mt-1 text-sm text-ink-2">de {fmt(teto)} tokens · {pct(uso)} do teto</p>
-            </div>
-            <div className={`rounded-xl px-4 py-3 text-[13.5px] ${projecao / teto >= alerta / 100 ? 'bg-warn-soft text-warn' : 'bg-ok-soft text-ok'}`}>
-              <p className="font-semibold">Projeção para 31/10</p>
-              <p className="mt-0.5"><span className="font-mono font-semibold">{fmt(projecao)}</span> tokens ({pct(projecao / teto)})</p>
-            </div>
-          </div>
-          <div className="relative mt-6">
-            <div className="h-4 overflow-hidden rounded-full bg-sunken" role="progressbar" aria-valuenow={Math.round(uso * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Consumo do teto da turma">
-              <div className="h-full rounded-full bg-brand transition-[width] duration-700" style={{ width: `${Math.min(1, uso) * 100}%` }} />
-            </div>
-            <div className="absolute -top-1.5 h-7 w-0.5 rounded bg-warn" style={{ left: `${alerta}%` }} aria-hidden />
-            <p className="mt-2 text-xs text-warn" style={{ paddingLeft: `max(0px, calc(${alerta}% - 70px))` }}>
-              <BellRing className="mr-1 inline h-3.5 w-3.5" aria-hidden />alerta em {alerta}%
-            </p>
-          </div>
-
-          <div className="mt-6">
-            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-sans text-[14px] font-semibold">Uso diário da turma</h3>
-              <span className="flex items-center gap-2 text-[12.5px] text-ink-3"><span className="h-0 w-5 border-t-2 border-dashed border-warn" aria-hidden /> ritmo sustentável: {fmt(mediaPermitida)} por dia</span>
-            </div>
-            <div className="h-[300px]" role="img" aria-label={`Gráfico de barras do uso diário em outubro. Pico de ${fmt(72300)} tokens no dia 21.`}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={usoDiario} margin={{ top: 8, right: 4, left: -8, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke="#EDE9DF" />
-                  <XAxis dataKey="dia" tickLine={false} axisLine={false} tick={{ fill: '#61656F', fontSize: 12 }} interval={2} />
-                  <YAxis tickLine={false} axisLine={false} tick={{ fill: '#61656F', fontSize: 12 }} tickFormatter={(v: number) => `${v / 1000}k`} width={44} />
-                  <Tooltip cursor={{ fill: '#F5F2EA' }} contentStyle={{ borderRadius: 10, border: '1px solid #DDD7C9', fontSize: 13 }} formatter={(v: number) => [`${fmt(v)} tokens`, 'Uso']} labelFormatter={(d: number) => `${d} de outubro`} />
-                  <ReferenceLine y={mediaPermitida} stroke="#8F5600" strokeDasharray="5 4" strokeWidth={1.5} />
-                  <Bar dataKey="tokens" fill="#0E5E57" radius={[4, 4, 0, 0]} maxBarSize={22} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="config-h" className="card flex flex-col">
-          <div className="border-b border-line px-6 py-4">
-            <h2 id="config-h" className="text-xl font-semibold">Limites</h2>
-            <p className="text-[13px] text-ink-3">Valem para o período de {cotaInicial.periodo.toLowerCase()}.</p>
-          </div>
-          <div className="space-y-6 px-6 py-5">
-            <CampoNumero id="teto" rotulo="Teto da turma" ajuda={`${fmt(teto)} tokens: o máximo que a turma inteira pode usar no mês.`} valor={teto} setValor={setTeto} min={200000} max={3000000} passo={50000} sufixo="tokens" />
-            <CampoNumero id="individual" rotulo="Limite por estudante" ajuda={`Até ${fmt(maxIndividual)} para caber no teto com ${ESTUDANTES} estudantes.`} valor={porEstudante} setValor={setPorEstudante} min={5000} max={120000} passo={1000} sufixo="tokens" />
-            <div>
-              <label htmlFor="alerta" className="label">Avisar quando o uso chegar a</label>
-              <div className="flex items-center gap-3">
-                <input id="alerta" type="range" min={50} max={95} step={5} value={alerta} onChange={(e) => setAlerta(Number(e.target.value))} className="h-2 flex-1 cursor-pointer accent-brand" aria-valuetext={`${alerta}%`} />
-                <span className="w-12 text-right font-mono text-[15px] font-semibold">{alerta}%</span>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_392px]">
+        <Card aria-labelledby="uso-h" className="gap-5">
+          <CardHeader>
+            <CardDescription id="uso-h">Consumo no mês</CardDescription>
+            <CardTitle className="num text-[40px] font-semibold leading-none tracking-[-0.04em]"><NumberTicker value={usado} /></CardTitle>
+            <p className="text-sm text-muted-foreground">de {fmt(teto)} tokens · {pct(uso)} do teto</p>
+            <CardAction>
+              <div className={cn('rounded-lg border px-3.5 py-2.5 text-[13px]', projAlta ? 'border-warning/30 bg-warning-soft text-warning' : 'border-success/30 bg-success-soft text-success')}>
+                <p className="flex items-center gap-1.5 font-medium"><TrendingUp className="size-3.5" aria-hidden /> Projeção para 31/10</p>
+                <p className="mt-0.5 text-foreground/80"><span className="num font-mono font-semibold text-foreground">{fmt(projecao)}</span> tokens ({pct(projecao / teto)})</p>
               </div>
-              <p className="hint mt-1.5">Você e o estudante recebem um aviso ao atingir esse ponto.</p>
-            </div>
-            <div className={`flex gap-3 rounded-xl p-4 text-[13.5px] leading-snug ${excede ? 'bg-bad-soft text-bad' : 'bg-ok-soft text-ok'}`} role="status">
-              {excede ? <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> : <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
-              <p>
-                <span className="font-mono font-semibold">{ESTUDANTES} × {fmt(porEstudante)} = {fmt(soma)}</span>
-                <span className="block text-ink-2">{excede ? `Passa o teto em ${fmt(soma - teto)} tokens. Reduza o limite individual para até ${fmt(maxIndividual)}.` : `Cabe no teto, com folga de ${fmt(teto - soma)} tokens.`}</span>
+            </CardAction>
+          </CardHeader>
+          <CardContent className="space-y-7">
+            <div className="relative pt-1">
+              <div className="h-3 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(uso * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Consumo do teto da turma">
+                <div className="h-full rounded-full bg-[linear-gradient(90deg,oklch(0.62_0.17_258),var(--primary))] transition-[width] duration-700" style={{ width: `${Math.min(1, uso) * 100}%` }} />
+              </div>
+              <div className="absolute top-0 h-5 w-0.5 rounded bg-warning" style={{ left: `${alerta}%` }} aria-hidden />
+              <p className="mt-2 flex justify-between text-xs text-muted-foreground">
+                <span>0</span>
+                <span className="inline-flex items-center gap-1 text-warning" style={{ marginLeft: `calc(${alerta}% - 120px)` }}><BellRing className="size-3.5" aria-hidden /> alerta em {alerta}%</span>
+                <span>{fmt(teto)}</span>
               </p>
             </div>
-          </div>
-          <div className="mt-auto flex items-center justify-end gap-2 border-t border-line bg-paper/60 px-6 py-4">
-            {alterado && <span className="mr-auto text-[13px] text-ink-3">Alterações não salvas</span>}
-            <button onClick={salvar} disabled={excede || !alterado} className="btn-primary"><Save className="h-4 w-4" aria-hidden /> Salvar limites</button>
-          </div>
-        </section>
+
+            <div>
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-sm font-medium">Uso diário da turma</h3>
+                <span className="flex items-center gap-2 text-[12.5px] text-muted-foreground"><span className="h-0 w-5 border-t-2 border-dashed border-warning" aria-hidden /> ritmo sustentável: {fmt(mediaPermitida)} por dia</span>
+              </div>
+              <ChartContainer config={chartConfig} className="aspect-auto h-[260px] w-full" role="img" aria-label={`Gráfico de barras do uso diário em outubro. Pico de ${fmt(72300)} tokens no dia 21.`}>
+                <BarChart accessibilityLayer data={usoDiario} margin={{ top: 8, right: 4, left: -8, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="barra-uso" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="var(--color-tokens)" stopOpacity={0.95} />
+                      <stop offset="100%" stopColor="var(--color-tokens)" stopOpacity={0.55} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid vertical={false} />
+                  <XAxis dataKey="dia" tickLine={false} axisLine={false} tickMargin={8} interval={2} />
+                  <YAxis tickLine={false} axisLine={false} tickFormatter={(v: number) => `${v / 1000}k`} width={44} />
+                  <ChartTooltip cursor={false} content={<ChartTooltipContent labelFormatter={(_, p) => `${p?.[0]?.payload?.dia} de outubro`} formatter={(v) => (<span className="flex w-full justify-between gap-4"><span className="text-muted-foreground">Uso</span><span className="num font-medium">{fmt(v as number)} tokens</span></span>)} />} />
+                  <ReferenceLine y={mediaPermitida} stroke="var(--warning)" strokeDasharray="5 4" strokeWidth={1.5} />
+                  <Bar dataKey="tokens" fill="url(#barra-uso)" radius={[4, 4, 0, 0]} maxBarSize={22} />
+                </BarChart>
+              </ChartContainer>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card aria-labelledby="config-h" className="gap-0 py-0 xl:sticky xl:top-20">
+          <CardHeader className="border-b py-5">
+            <CardTitle id="config-h" className="text-[17px]">Limites</CardTitle>
+            <CardDescription>Valem para o período de {cotaInicial.periodo.toLowerCase()}.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6 py-6">
+            <CampoNumero id="teto" rotulo="Teto da turma" ajuda={`${fmt(teto)} tokens: o máximo que a turma inteira pode usar no mês.`} valor={teto} setValor={setTeto} min={200000} max={3000000} passo={50000} sufixo="tokens" />
+            <CampoNumero id="individual" rotulo="Limite por estudante" ajuda={`Até ${fmt(maxIndividual)} para caber no teto com ${ESTUDANTES} estudantes.`} valor={porEstudante} setValor={setPorEstudante} min={5000} max={120000} passo={1000} sufixo="tokens" />
+            <div className="grid gap-2.5">
+              <div className="flex items-baseline justify-between">
+                <label htmlFor="alerta" className="text-sm font-medium">Avisar quando o uso chegar a</label>
+                <span className="num font-mono text-[15px] font-semibold">{alerta}%</span>
+              </div>
+              <Slider id="alerta" min={50} max={95} step={5} value={[alerta]} onValueChange={([v]) => setAlerta(v)} aria-label="Avisar quando o uso chegar a" aria-valuetext={`${alerta}%`} />
+              <p className="text-[13px] text-muted-foreground">Você e o estudante recebem um aviso ao atingir esse ponto.</p>
+            </div>
+            <Alert role="status" className={cn(excede ? 'border-destructive/30 bg-danger-soft [&>svg]:text-danger' : 'border-success/30 bg-success-soft [&>svg]:text-success')}>
+              {excede ? <CircleAlert aria-hidden /> : <CircleCheck aria-hidden />}
+              <AlertTitle className="num font-mono">{ESTUDANTES} × {fmt(porEstudante)} = {fmt(soma)}</AlertTitle>
+              <AlertDescription className="text-foreground/75">{excede ? `Passa o teto em ${fmt(soma - teto)} tokens. Reduza o limite individual para até ${fmt(maxIndividual)}.` : `Cabe no teto, com folga de ${fmt(teto - soma)} tokens.`}</AlertDescription>
+            </Alert>
+          </CardContent>
+          <CardFooter className="justify-end gap-2 rounded-b-xl border-t bg-muted/40 py-4">
+            {alterado && <span className="mr-auto flex items-center gap-1.5 text-[13px] text-muted-foreground"><span className="size-1.5 rounded-full bg-warning" aria-hidden /> Alterações não salvas</span>}
+            <Button onClick={salvar} disabled={excede || !alterado}><Save /> Salvar limites</Button>
+          </CardFooter>
+        </Card>
       </div>
 
-      <section aria-labelledby="top-h" className="card p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="top-h" className="flex items-center gap-2 font-sans text-[16px] font-semibold"><Users className="h-[18px] w-[18px] text-ink-3" aria-hidden /> Maiores consumos individuais</h2>
-          <span className="text-[13px] text-ink-3">em relação ao limite de {fmt(porEstudante)} por estudante</span>
-        </div>
-        <ul className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
-          {maioresConsumos.map((m) => {
-            const r = m.tokens / porEstudante;
-            const cor = r >= 1 ? '#B4321F' : r >= alerta / 100 ? '#C77A0A' : '#0E5E57';
-            return (
-              <li key={m.nome}>
-                <div className="mb-1.5 flex justify-between text-[14px]"><span className="font-medium">{m.nome}</span><span className="font-mono text-[13px] text-ink-2">{fmt(m.tokens)} · <strong style={{ color: r >= alerta / 100 ? '#8F5600' : undefined }}>{pct(r)}</strong></span></div>
-                <div className="relative h-2 rounded-full bg-sunken">
-                  <div className="h-full rounded-full" style={{ width: `${Math.min(1, r) * 100}%`, background: cor }} />
-                  <span className="absolute -top-1 h-4 w-px bg-warn" style={{ left: `${alerta}%` }} aria-hidden />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <Card aria-labelledby="top-h" className="gap-5">
+        <CardHeader>
+          <CardTitle id="top-h" className="flex items-center gap-2 text-[15px]"><Users className="size-4 text-muted-foreground" aria-hidden /> Maiores consumos individuais</CardTitle>
+          <CardDescription>em relação ao limite de {fmt(porEstudante)} por estudante</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
+            {maioresConsumos.map((m) => {
+              const r = m.tokens / porEstudante;
+              const cor = r >= 1 ? 'var(--danger)' : r >= alerta / 100 ? 'var(--warning)' : 'var(--primary)';
+              return (
+                <li key={m.nome} className="flex items-center gap-3">
+                  <Avatar className="size-8"><AvatarFallback className="text-[11px] font-medium">{iniciais(m.nome)}</AvatarFallback></Avatar>
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1.5 flex justify-between text-[13.5px]"><span className="font-medium">{m.nome}</span><span className="num font-mono text-[12.5px] text-muted-foreground">{fmt(m.tokens)} · <strong className={cn('font-semibold', r >= alerta / 100 ? 'text-warning' : 'text-foreground')}>{pct(r)}</strong></span></div>
+                    <div className="relative h-1.5 rounded-full bg-muted">
+                      <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.min(1, r) * 100}%`, background: cor }} />
+                      <span className="absolute -top-1 h-3.5 w-0.5 rounded bg-warning" style={{ left: `${alerta}%` }} aria-hidden />
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+      </Card>
     </div>
   );
 }

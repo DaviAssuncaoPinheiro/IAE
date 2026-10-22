@@ -42,7 +42,7 @@ function CartaoTurma({ t }: { t: Turma }) {
             {iniciais(t.nome)}
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-[15px] font-semibold leading-snug tracking-[-0.01em]">{t.nome}</h2>
+            <h2 className="line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em]">{t.nome}</h2>
             <p className="text-[13px] text-muted-foreground">{t.semestre} · {t.turno}</p>
           </div>
           <Badge variant="secondary" className="shrink-0"><Users aria-hidden /> {t.estudantes}</Badge>

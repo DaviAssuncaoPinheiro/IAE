@@ -83,7 +83,7 @@ export default function Resultado() {
           {[
             { k: 'Testes automatizados', v: `${testesOk}/${resultadoTestes.length}`, d: 'aprovados', i: FlaskConical },
             { k: 'Uso crítico da IA', v: `${usoOk}/${resultadoUsoCritico.length}`, d: 'atendidos', i: ShieldCheck },
-            { k: 'Tokens no conjunto de teste', v: '4.812', d: 'de 6.000 do orçamento', i: Coins },
+            { k: 'Tokens no teste', v: '4.812', d: 'de 6.000', i: Coins },
           ].map((x) => (
             <div key={x.k} className="flex items-center gap-3 px-6 py-3.5">
               <x.i className="size-4 text-muted-foreground" aria-hidden />

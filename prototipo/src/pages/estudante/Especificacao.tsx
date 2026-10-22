@@ -132,11 +132,11 @@ export default function Especificacao() {
             </Secao>
             <Secao n={2} titulo="Entradas e saídas" ajuda="Formato do que chega e do que sai. Liste os valores permitidos." feito={ok.io}>
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="grid gap-1.5">
+                <div className="grid content-start gap-1.5">
                   <Label htmlFor="entradas" className="text-[13px] text-muted-foreground">Entradas</Label>
                   <Textarea id="entradas" rows={4} className="resize-y bg-background text-[14px]" placeholder="Texto do chamado, tamanho máximo…" value={s.entradas} onChange={(e) => set({ entradas: e.target.value })} />
                 </div>
-                <div className="grid gap-1.5">
+                <div className="grid content-start gap-1.5">
                   <Label htmlFor="saidas" className="text-[13px] text-muted-foreground">Saídas</Label>
                   <Textarea id="saidas" rows={4} className="resize-y bg-background font-mono text-[12.5px] leading-snug" placeholder='{ "categoria": …, "prioridade": … }' value={s.saidas} onChange={(e) => set({ saidas: e.target.value })} />
                 </div>
