@@ -261,7 +261,7 @@
 <text x="1410" y="1346" font-size="30" font-weight="500" fill="#1F2328">atribuicao_id</text>
 <text x="1312" y="1396" font-size="24" font-weight="800" fill="#2F5F98">FK</text>
 <text x="1410" y="1396" font-size="30" font-weight="500" fill="#1F2328">estudante_id</text>
-<text x="1410" y="1446" font-size="30" font-weight="500" fill="#1F2328">status</text>
+<text x="1410" y="1446" font-size="30" font-weight="500" fill="#1F2328">especificacao · codigo</text>
 <rect x="1900" y="1194" width="470" height="282" rx="16" fill="#FFFFFF" stroke="#A3470C" stroke-width="3"/>
 <path d="M1900,1260 V1210 Q1900,1194 1916,1194 H2354 Q2370,1194 2370,1210 V1260 Z" fill="#A3470C"/>
 <text x="2135.0" y="1238" font-size="33" font-weight="800" text-anchor="middle" fill="#FFFFFF">ATRIBUICAO</text>
