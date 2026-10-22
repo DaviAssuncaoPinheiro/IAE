@@ -87,17 +87,46 @@ def _parse(block):
     return vals
 
 
+def _scales(css):
+    """--color-<escala>-<n>: #hex  (formato do Untitled UI / Tailwind v4)."""
+    out = {}
+    for name, n, hexv in re.findall(r"--color-([a-z]+)-(\d+):\s*#([0-9a-fA-F]{6})", css):
+        out.setdefault(name, {})[int(n)] = hexv.upper()
+    return out
+
+
+def _from_scales(sc):
+    n, b, g, y, bl, r = (sc.get(k, {}) for k in ("neutral", "brand", "green", "yellow", "blue", "red"))
+    light = {"background": n[50], "muted": n[50], "card": "FFFFFF", "foreground": n[900], "muted-foreground": n[600],
+             "border": n[200], "primary": b[600], "brand-soft": b[50], "brand-ink": b[700], "brand-mid": b[100],
+             "streak": b[500], "streak-soft": b[100], "tutor": bl[600], "tutor-soft": bl[50],
+             "success": g[600], "success-soft": g[50], "hint-1": bl[600], "hint-1-soft": bl[50],
+             "hint-2": y[600], "hint-2-soft": y[50], "hint-3": r[600], "hint-3-soft": r[50], "danger": r[600],
+             "secondary": n[100], "butter": y[100], "butter-strong": y[400], "sage-mid": g[200], "blue-mid": bl[200],
+             "peach-mid": b[200], "sand-mid": n[100]}
+    dark = {"background": "221C18", "card": "2C2420", "foreground": n[100], "muted-foreground": n[400],
+            "primary": b[300], "line": "3A2F28", "brand-soft": "3B2416"}
+    return light, dark
+
+
 def load():
     pal = {k: dict(v) for k, v in DEFAULTS.items()}
     source = "padrão embutido"
     try:
         css = CSS.read_text(encoding="utf-8")
-        light, dark = _parse(_block(css, ":root")), _parse(_block(css, ".dark"))
-        if "primary" in light:
+        sc = _scales(css)
+        if all(k in sc for k in ("neutral", "brand", "green", "yellow", "blue")):
+            light, dark = _from_scales(sc)
             pal["light"].update(light)
             pal["dark"].update(dark)
             source = str(CSS)
-    except OSError:
+        else:
+            light, dark = _parse(_block(css, ":root")), _parse(_block(css, ".dark"))
+            if "primary" in light:
+                pal["light"].update(light)
+                pal["dark"].update(dark)
+                source = str(CSS)
+    except (OSError, KeyError):
         pass
     return pal, source
 
@@ -106,4 +135,4 @@ if __name__ == "__main__":
     p, src = load()
     print(src)
     for mode in p:
-        print(mode, {k: p[mode][k] for k in sorted(p[mode]) if not k.startswith(("chart", "sidebar", "code"))})
+        print(mode, p[mode])

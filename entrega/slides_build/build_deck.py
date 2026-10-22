@@ -61,10 +61,11 @@ DINK = D["foreground"]
 DINK2 = D["muted-foreground"]
 DPRI = D["primary"]
 DCARD = D.get("card", "18191F")
-DLINE = "2A2D36"
+DLINE = D.get("line", "3A2F28")
 
 SANS = "Arial"
-MONO = "Consolas"
+HEAD = "Arial Rounded MT Bold"   # vem com o Office (Windows) e com o macOS
+MONO = HEAD
 
 W, H = 13.333, 7.5
 M = 0.76            # margem lateral (px-14)
@@ -84,7 +85,7 @@ def I(v):
     return Inches(v)
 
 
-def shadow(shape, blur=18, dist=6, alpha=14, color="0B0E1C"):
+def shadow(shape, blur=18, dist=6, alpha=14, color="4A2E1A"):
     spPr = shape._element.spPr
     for old in spPr.findall(qn("a:effectLst")):
         spPr.remove(old)
@@ -146,15 +147,20 @@ def text(slide, x, y, w, h, content, size=16, color=INK, bold=False, font=SANS, 
             run = p.add_run()
             run.text = t
             f = run.font
-            f.name = o.get("font", font)
-            f.size = Pt(o.get("size", size))
-            f.bold = o.get("bold", bold)
+            fname, fsize, fbold = o.get("font", font), o.get("size", size), o.get("bold", bold)
+            if fname == SANS and fbold and fsize >= 20:
+                fname = HEAD          # títulos e destaques na fonte arredondada
+            if fname == HEAD:
+                fbold = False         # a face já é negrito
+            f.name = fname
+            f.size = Pt(fsize)
+            f.bold = fbold
             f.italic = o.get("italic", italic)
             f.color.rgb = rgb(o.get("color", color))
             s = o.get("spc", spc)
             if s is not None:
                 run._r.get_or_add_rPr().set("spc", str(int(s * 100)))
-            if f.name == MONO:
+            if f.name == "Consolas":
                 rPr = run._r.get_or_add_rPr()
                 for tag in ("a:latin", "a:cs"):
                     el = rPr.find(qn(tag))
@@ -221,13 +227,13 @@ def browser(slide, path, x, y, w, dark=False, url="agentlab.app"):
     iw = w - 2 * pad
     ih = iw / img_ratio(path)
     h = bar + ih + pad
-    frame = box(slide, x, y, w, h, fill=DCARD if dark else CARD, line="2E313B" if dark else "D9DCE3", lw=0.75,
+    frame = box(slide, x, y, w, h, fill=DCARD if dark else CARD, line="3A2F28" if dark else "E6DCCF", lw=0.75,
                 radius=0.14, shade=dict(blur=30, dist=10, alpha=30 if dark else 16), name="Moldura do navegador")
-    dot = "4A4E5A" if dark else "D3D6DD"
+    dot = "54483E" if dark else "DCCFC0"
     for i in range(3):
         box(slide, x + 0.18 + i * 0.17, y + bar / 2 - 0.05, 0.1, 0.1, fill=dot, kind=MSO_SHAPE.OVAL)
     pw = min(3.2, w * 0.42)
-    pill = box(slide, x + (w - pw) / 2, y + 0.075, pw, bar - 0.15, fill="23252D" if dark else "F1F3F7",
+    pill = box(slide, x + (w - pw) / 2, y + 0.075, pw, bar - 0.15, fill="1A1512" if dark else "F4EDE4",
                radius=0.09)
     text(slide, 0, 0, 0, 0, url, size=8.5, font=MONO, color=DINK2 if dark else INK2, align="c", anchor="m",
          shape=pill)
@@ -235,14 +241,14 @@ def browser(slide, path, x, y, w, dark=False, url="agentlab.app"):
     return x + pad, y + bar, iw, ih
 
 
-def card(slide, x, y, w, h, fill=CARD, radius=0.16, line=LINE, shade=True):
+def card(slide, x, y, w, h, fill=CARD, radius=0.24, line=LINE, shade=True):
     return box(slide, x, y, w, h, fill=fill, line=line, lw=0.75, radius=radius,
                shade=dict(blur=14, dist=3, alpha=7) if shade else None, name="Cartão")
 
 
 # ------------------------------------------------------------- generated backgrounds
 def dark_bg_png(variant="cover"):
-    path = CACHE / f"bg-{variant}-{DBG}-{PRI}.png"
+    path = CACHE / f"bg2-{variant}-{DBG}-{PRI}.png"
     if path.exists():
         return path
     w, h = 1920, 1080
@@ -257,11 +263,11 @@ def dark_bg_png(variant="cover"):
 
     img = base.convert("RGBA")
     if variant == "cover":
-        img = Image.alpha_composite(img, glow(1500, 120, 620, PRI, 120))
-        img = Image.alpha_composite(img, glow(260, 1100, 520, TUTOR, 70))
+        img = Image.alpha_composite(img, glow(1500, 120, 620, PRI, 95))
+        img = Image.alpha_composite(img, glow(260, 1100, 520, L.get("butter-strong", "EFBF43"), 45))
     else:
-        img = Image.alpha_composite(img, glow(1750, 980, 640, PRI, 95))
-        img = Image.alpha_composite(img, glow(80, -60, 420, TUTOR, 45))
+        img = Image.alpha_composite(img, glow(1750, 980, 640, PRI, 80))
+        img = Image.alpha_composite(img, glow(80, -60, 420, OK, 45))
     # grade de pontos (DotPattern do protótipo), mais forte no canto superior esquerdo
     dots = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     dd = ImageDraw.Draw(dots)
@@ -271,7 +277,7 @@ def dark_bg_png(variant="cover"):
             fade = max(0.0, 1 - ((xx / w) ** 2 + (yy / h) ** 2) ** 0.5 / 1.05)
             a = int(46 * fade)
             if a > 2:
-                dd.ellipse([xx - 1.4, yy - 1.4, xx + 1.4, yy + 1.4], fill=(255, 255, 255, a))
+                dd.ellipse([xx - 1.4, yy - 1.4, xx + 1.4, yy + 1.4], fill=(255, 236, 214, a))
     img = Image.alpha_composite(img, dots)
     img.convert("RGB").save(path, quality=92)
     return path
@@ -394,7 +400,8 @@ def text_w(t, size, bold=False):
     f = _font_file(bold)
     if not f:
         return len(t) * size * (0.58 if bold else 0.53) / 72
-    return ImageFont.truetype(f, 200).getlength(t) / 200 * size / 72
+    k = 1.08 if bold else 1.0   # Arial Rounded MT Bold é um pouco mais larga que Arial Bold
+    return ImageFont.truetype(f, 200).getlength(t) / 200 * size / 72 * k
 
 
 def fit_size(lines, width, start, floor, bold=False):
@@ -421,7 +428,7 @@ def gradient_png(name, c1, c2, dots=True):
         dr = ImageDraw.Draw(layer)
         for y in range(15, h, 30):
             for x in range(15, w, 30):
-                dr.ellipse([x - 1.3, y - 1.3, x + 1.3, y + 1.3], fill=(255, 255, 255, 26))
+                dr.ellipse([x - 1.3, y - 1.3, x + 1.3, y + 1.3], fill=(255, 255, 255, 60))
         img = Image.alpha_composite(img, layer)
     img.convert("RGB").save(path, quality=92)
     return path
@@ -430,7 +437,7 @@ def gradient_png(name, c1, c2, dots=True):
 def framed_png(src, dark=False, width=2000):
     """Tela dentro de uma moldura de navegador, como PNG (para perspectiva e sobreposição)."""
     sc = Image.open(src).convert("RGB")
-    pad, bar, r = 14, 72, 30
+    pad, bar, r = 14, 72, 44
     iw = width - 2 * pad
     ih = round(iw * sc.height / sc.width)
     h = bar + ih + pad
@@ -439,14 +446,14 @@ def framed_png(src, dark=False, width=2000):
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, width - 1, h - 1], r, fill=255)
     base = Image.new("RGBA", (width, h), "#" + (DCARD if dark else "FFFFFF"))
     dr = ImageDraw.Draw(base)
-    dot = "#4A4E5A" if dark else "#D3D6DD"
+    dot = "#54483E" if dark else "#DCCFC0"
     for i in range(3):
         dr.ellipse([36 + i * 36, bar / 2 - 10, 56 + i * 36, bar / 2 + 10], fill=dot)
     pw = int(width * 0.36)
     dr.rounded_rectangle([(width - pw) / 2, 16, (width + pw) / 2, bar - 16], 18,
-                         fill="#23252D" if dark else "#F1F3F7")
+                         fill="#1A1512" if dark else "#F4EDE4")
     base.paste(sc.resize((iw, ih), Image.LANCZOS), (pad, bar))
-    dr.rounded_rectangle([0, 0, width - 1, h - 1], r, outline="#2E313B" if dark else "#D9DCE3", width=3)
+    dr.rounded_rectangle([0, 0, width - 1, h - 1], r, outline="#3A2F28" if dark else "#E6DCCF", width=3)
     frame.paste(base, (0, 0), mask)
     return frame
 
@@ -476,7 +483,7 @@ def perspective_png(src, side="left", dark=False):
     warped = im.transform((w, h), Image.PERSPECTIVE, tuple(coeffs), Image.BICUBIC)
     canvas = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
     sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).polygon([(x + m, y + m + 45) for x, y in dst], fill=(5, 8, 25, 120))
+    ImageDraw.Draw(sh).polygon([(x + m, y + m + 45) for x, y in dst], fill=(60, 35, 15, 80))
     sh = sh.filter(ImageFilter.GaussianBlur(40))
     canvas = Image.alpha_composite(canvas, sh)
     canvas.alpha_composite(warped, (m, m))
@@ -495,25 +502,26 @@ def crop_png(src, box, name):
 
 
 # ================================================================= peças comuns
-PROFILE = {"Aluno": PRI, "Professor": TUTOR}
+PROFILE = {"Aluno": PRI, "Professor": OK}
 ICONS = {
     4: ["lightbulb", "laptop", "puzzle"],
     5: ["graduation-cap", "presentation", "users"],
-    7: ["hammer", "anchor", "layers", "message-square-quote", "pyramid", "globe"],
-    8: ["graduation-cap", "presentation", "shield-check"],
-    22: ["users", "plug", "messages-square"],
+    7: ["hammer", "anchor", "layers"],
+    8: ["message-square-quote", "pyramid", "globe"],
+    9: ["graduation-cap", "presentation", "shield-check"],
+    23: ["users", "plug", "messages-square"],
 }
 # detalhe ampliado (x, y, largura, altura relativos à imagem)
 DETAIL = {
-    "03-modulo": (0.35, 0.30, 0.43, 0.43),      # dica do glossário sobre "tokens"
-    "10-painel": (0.19, 0.60, 0.46, 0.36),      # conceitos com mais erro
+    "03-modulo": (0.215, 0.468, 0.30, 0.115),   # palavra sublinhada "tokens" (glossário)
+    "10-painel": (0.65, 0.375, 0.325, 0.6),     # onde a turma mais erra
     "der": (0.295, 0.625, 0.25, 0.205),         # ENTREGA e ligações
 }
 
 
 def page_no(slide, n, dark=False, x=None):
     text(slide, W - M - 1.0 if x is None else x, 7.0, 1.0, 0.25, f"{n}", size=10, font=MONO,
-         color="9DA3B4" if dark else "A3A7B3", align="l" if x is not None else "r", name="Número")
+         color="8C7B6C" if dark else "B6A796", align="l" if x is not None else "r", name="Número")
 
 
 def eyebrow(slide, label, x, y, color=PRI, w=8):
@@ -526,7 +534,7 @@ def chip(slide, label, x, y, fill=None, color="FFFFFF", h=0.4):
     fill = fill or PROFILE.get(label, PRI)
     w = text_w(label.upper(), 11, True) * 1.25 + 0.5
     c = box(slide, x, y, w, h, fill=fill, radius=h / 2, name="Perfil")
-    text(slide, 0, 0, 0, 0, label.upper(), size=11, font=MONO, bold=True, color=color, align="c", anchor="m",
+    text(slide, 0, 0, 0, 0, label.upper(), size=11, font=HEAD, color=color, align="c", anchor="m",
          shape=c, spc=1.2)
     return w
 
@@ -540,7 +548,7 @@ def subtitle(slide, d, dark=False):
         text(slide, M, 1.66, CW, 0.42, d["Subtítulo"], size=20, color=DINK2 if dark else INK2, name="Subtítulo")
 
 
-DARK_LAYOUTS = {"capa", "numero-grande", "3-passos", "tela-cheia", "tela-inclinada", "encerramento"}
+DARK_LAYOUTS = {"capa", "3-passos", "tela-cheia", "encerramento"}
 
 
 def source_line(slide, d):
@@ -549,7 +557,7 @@ def source_line(slide, d):
     if not src:
         return
     dark = d["layout"] in DARK_LAYOUTS
-    color = {"numero-grande": "D5DCFF"}.get(d["layout"], DINK2 if dark else INK2)
+    color = DINK2 if dark else INK2
     label = "Fontes: " if " · " in src else "Fonte: "
     text(slide, M, 6.93, CW - 1.3, 0.3, [[(label, {"bold": True}), src]], size=11, color=color, name="Fonte")
 
@@ -574,13 +582,13 @@ def frame_shapes(slide, path, x, y, w, dark=False, h_max=None):
     ih = iw / img_ratio(path)
     vis = ih if h_max is None else min(ih, h_max - bar)
     fh = bar + vis + (pad if h_max is None or vis == ih else 0.5)
-    box(slide, x, y, w, fh, fill=DCARD if dark else CARD, line="2E313B" if dark else "D9DCE3", radius=0.14,
-        shade=dict(blur=30, dist=10, alpha=30 if dark else 16), name="Moldura do navegador")
+    box(slide, x, y, w, fh, fill=DCARD if dark else CARD, line="3A2F28" if dark else "E6DCCF", radius=0.2,
+        shade=dict(blur=30, dist=10, alpha=30 if dark else 14), name="Moldura do navegador")
     for i in range(3):
-        box(slide, x + 0.18 + i * 0.17, y + bar / 2 - 0.05, 0.1, 0.1, fill="4A4E5A" if dark else "D3D6DD",
+        box(slide, x + 0.18 + i * 0.17, y + bar / 2 - 0.05, 0.1, 0.1, fill="54483E" if dark else "DCCFC0",
             kind=MSO_SHAPE.OVAL)
     pw = min(3.0, w * 0.36)
-    pill = box(slide, x + (w - pw) / 2, y + 0.075, pw, bar - 0.15, fill="23252D" if dark else "F1F3F7",
+    pill = box(slide, x + (w - pw) / 2, y + 0.075, pw, bar - 0.15, fill="1A1512" if dark else "F4EDE4",
                radius=0.09)
     text(slide, 0, 0, 0, 0, "agentlab.app", size=8.5, font=MONO, color=DINK2 if dark else INK2, align="c",
          anchor="m", shape=pill)
@@ -647,10 +655,10 @@ def l_citacao(prs, d):
 
 
 def l_numero(prs, d):
-    s = image_slide(prs, gradient_png("num", PRI, L.get("brand-ink", "2238B8"), dots=True))
-    eyebrow(s, d.get("Etiqueta"), M, EY_Y, color="C9D3FF")
-    title(s, d["Título"], color="FFFFFF")
-    subtitle(s, d, dark=True)
+    s = image_slide(prs, gradient_png("num", L.get("brand-mid", "FFE5D2"), L.get("butter", "FFF1C2"), dots=True))
+    eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+    title(s, d["Título"])
+    subtitle(s, d, dark=False)
     items = [split_label(t) for t in d["topics"][:3]]
     n = len(items)
     gap = 0.5
@@ -663,19 +671,19 @@ def l_numero(prs, d):
     for k, ((pre, big), (_, cap)) in enumerate(zip(bigs, items)):
         x = M + k * (colw + gap)
         if pre:
-            text(s, x, 2.95, colw, 0.5, pre, size=24, bold=True, color="C9D3FF", name="Prefixo")
-        text(s, x, 3.35, colw, size / 72 * 1.25, big, size=size, bold=True, color="FFFFFF", spc=-3,
+            text(s, x, 2.95, colw, 0.5, pre, size=24, bold=True, color=PRI, name="Prefixo")
+        text(s, x, 3.35, colw, size / 72 * 1.25, big, size=size, bold=True, color=PRI_INK, spc=-3,
              name="Número grande")
-        text(s, x, 3.45 + size / 72 * 1.2, colw - 0.2, 1.4, cap, size=22, color="E3E8FF", spacing=1.1,
+        text(s, x, 3.45 + size / 72 * 1.2, colw - 0.2, 1.4, cap, size=22, color=INK, spacing=1.1,
              name="Legenda")
         if k:
-            box(s, x - gap / 2, 3.0, 0.012, 3.5, fill="7E92F0")
-    page_no(s, d["num"], dark=True)
+            box(s, x - gap / 2, 3.0, 0.015, 3.5, fill=L.get("peach-mid", "FFCAA5"))
+    page_no(s, d["num"])
     return s
 
 
 def l_comparacao(prs, d):
-    s = solid_slide(prs, "FFFFFF")
+    s = solid_slide(prs, BG)
     eyebrow(s, d.get("Etiqueta"), M, EY_Y)
     title(s, d["Título"])
     subtitle(s, d, dark=False)
@@ -687,20 +695,20 @@ def l_comparacao(prs, d):
     icons = ICONS.get(d["num"], [])
     for k, (lab, rest) in enumerate(left):
         y = y0 + k * (ch + gap)
-        box(s, M, y, lw, ch, fill=BG, radius=0.16, name="Cartão")
+        box(s, M, y, lw, ch, fill=CARD, line=LINE, radius=0.26, name="Cartão")
         if k < len(icons):
-            icon_badge(s, icons[k], M + 0.35, y + (ch - 0.66) / 2, 0.66, fill="FFFFFF", color=INK2)
+            icon_badge(s, icons[k], M + 0.35, y + (ch - 0.66) / 2, 0.66, fill=L.get("sand-mid", "F4EDE4"), color=INK2)
         text(s, M + 1.3, y, lw - 1.55, ch, [[(lab + ":", {"bold": True, "size": 22})] if lab else [],
                                            [(rest, {"size": 18, "color": INK2})]], anchor="m", after=4,
              spacing=1.05)
     rx = M + lw + 0.4
     rw = W - M - rx
-    box(s, rx, y0, rw, 4.5, fill=PRI, radius=0.2, shade=dict(blur=30, dist=10, alpha=25), name="Destaque")
+    box(s, rx, y0, rw, 4.5, fill=PRI, radius=0.32, shade=dict(blur=30, dist=10, alpha=18), name="Destaque")
     if len(icons) >= 3:
         icon(s, icons[2], "FFFFFF", rx + 0.5, y0 + 0.5, 0.7)
     lab, rest = right
     text(s, rx + 0.5, y0 + 1.5, rw - 1.0, 0.9, lab or "", size=48, bold=True, color="FFFFFF", spc=-1.5)
-    text(s, rx + 0.5, y0 + 2.5, rw - 1.0, 1.7, rest, size=24, color="E3E8FF", spacing=1.1)
+    text(s, rx + 0.5, y0 + 2.5, rw - 1.0, 1.7, rest, size=24, color="FFE5D2", spacing=1.1)
     page_no(s, d["num"])
     return s
 
@@ -718,13 +726,13 @@ def l_grade(prs, d):
     cw = (CW - gap * (cols - 1)) / cols
     top = 2.2
     ch = (6.75 - top - gap * (rows - 1)) / rows
-    tints = [(PRI_SOFT, PRI), (TUTOR_SOFT, TUTOR), (OK_SOFT, OK)]
+    tints = [(L.get("brand-mid", "FFE5D2"), PRI), ("E2EDDC", OK), ("DDE9F6", TUTOR)]
     icons = ICONS.get(d["num"], [])
     for k, t in enumerate(items):
         x = M + (k % cols) * (cw + gap)
         y = top + (k // cols) * (ch + gap)
         soft, strong = tints[k % 3]
-        box(s, x, y, cw, ch, fill=soft, radius=0.22, name="Cartão")
+        box(s, x, y, cw, ch, fill=soft, radius=0.34, name="Cartão")
         if k < len(icons):
             d0 = 1.2
             box(s, x + 0.45, y + 0.5, d0, d0, fill=strong, kind=MSO_SHAPE.OVAL)
@@ -748,7 +756,7 @@ def l_passos(prs, d):
     colw = CW / n
     cy = 3.55
     dd = 1.05
-    line(s, M + colw / 2, cy, M + colw * (n - 0.5), cy, "3A4B9C", 3)
+    line(s, M + colw / 2, cy, M + colw * (n - 0.5), cy, "6B4A33", 3)
     for k, (num, t) in enumerate(steps):
         cx = M + colw * k + colw / 2
         c = box(s, cx - dd / 2, cy - dd / 2, dd, dd, fill=DPRI if k == n - 1 else DBG, line=DPRI, lw=3,
@@ -795,7 +803,7 @@ def l_icones(prs, d):
     n = len(items)
     colw = CW / n
     icons = ICONS.get(d["num"], [])
-    cols = [PRI, TUTOR, OK]
+    cols = [PRI, OK, TUTOR]
     for k, (lab, rest) in enumerate(items):
         cx = M + colw * k + colw / 2
         dd = 1.5
@@ -863,7 +871,7 @@ def l_tela_cheia(prs, d):
         iw = W - 0.4
         ih = iw / img_ratio(p)
     ix = (W - iw) / 2
-    box(s, ix - 0.05, H - ih - 0.05, iw + 0.1, ih + 0.5, fill="2A2D36", radius=0.1,
+    box(s, ix - 0.05, H - ih - 0.05, iw + 0.1, ih + 0.5, fill=DLINE, radius=0.12,
         shade=dict(blur=40, dist=0, alpha=60), name="Borda da tela")
     picture(s, p, ix, H - ih, iw, ih, name="Tela do protótipo")
     return s
@@ -871,7 +879,8 @@ def l_tela_cheia(prs, d):
 
 def l_tela_inclinada(prs, d, variant=0):
     lab = d.get("Etiqueta", "")
-    c1, c2 = (PRI, TUTOR) if variant % 2 == 0 else ("1B1E3D", PRI)
+    c1, c2 = (L.get("peach-mid", "FFCAA5"), L.get("butter", "FFF1C2")) if variant % 2 == 0 else \
+        (L.get("sage-mid", "C8DCBE"), L.get("blue-mid", "BED5EE"))
     s = image_slide(prs, gradient_png(f"tilt{variant % 2}", c1, c2))
     side = "left" if variant % 2 == 0 else "right"
     png = perspective_png(d["img"], side=side)
@@ -882,10 +891,10 @@ def l_tela_inclinada(prs, d, variant=0):
     tx = M if side == "left" else W - M - 3.6
     px = W - pw + 0.5 if side == "left" else -0.5
     picture(s, png, px, (H - ph) / 2 + 0.25, pw, ph, name="Tela em perspectiva")
-    chip(s, lab, tx, 2.6, fill="FFFFFF", color=PROFILE.get(lab, PRI))
+    chip(s, lab, tx, 2.6)
     text(s, tx, 3.2, 3.6, 2.0, d["Título"], size=fit_size(d["Título"].split(), 3.5, 44, 30, True), bold=True,
-         color="FFFFFF", spc=-1, spacing=0.95, name="Título")
-    page_no(s, d["num"], dark=True, x=None if side == "left" else M)
+         color=INK, spc=-1, spacing=0.95, name="Título")
+    page_no(s, d["num"], x=None if side == "left" else M)
     return s
 
 
@@ -894,14 +903,20 @@ def l_tela_destaque(prs, d, variant=0):
     lab = d.get("Etiqueta", "")
     w0 = chip(s, lab, M, 0.55)
     text(s, M + w0 + 0.25, 0.43, 8, 0.64, d["Título"], size=30, bold=True, anchor="m", spc=-0.6, name="Título")
-    bw = 8.2
-    rect = frame_shapes(s, d["img"], M, 1.5, bw)
+    bw = 7.4
+    rect = frame_shapes(s, d["img"], M, 1.55, bw)
     key = pathlib.Path(d["img"]).stem
     cb = DETAIL.get(key, (0.35, 0.35, 0.3, 0.3))
-    dx = M + bw + 0.45
+    with Image.open(d["img"]) as im:
+        ratio = (cb[2] * im.width) / (cb[3] * im.height)
+    dx = M + bw + 0.5
     dw = W - 0.45 - dx - 0.2
-    dh_est = dw / (cb[2] * 1440 / (cb[3] * 900)) + 0.2
-    detail_zoom(s, d["img"], rect, cb, key, dx, 1.5 + (rect[3] + 0.4 - dh_est) / 2, dw)
+    max_h = rect[3] + 0.1
+    if dw / ratio > max_h:
+        dw = max_h * ratio
+    dh = dw / ratio + 0.2
+    dx = dx + (W - 0.45 - 0.2 - dx - dw) / 2
+    detail_zoom(s, d["img"], rect, cb, key, dx, 1.55 + 0.34 + (rect[3] - dh) / 2, dw)
     page_no(s, d["num"])
     return s
 
@@ -921,7 +936,7 @@ def l_tela_moldura(prs, d, variant=0):
     size = fit_size(d["Título"].split(), lw, 30, 22, True)
     text(s, sx, by + 0.7, lw, 2.4, d["Título"], size=size, bold=True, spc=-0.6, spacing=0.95, name="Título")
     frame_shapes(s, d["img"], bx, by, bw)
-    text(s, sx, 7.0, 1.0, 0.25, str(d["num"]), size=10, font=MONO, color="A3A7B3", name="Número")
+    text(s, sx, 7.0, 1.0, 0.25, str(d["num"]), size=10, font=MONO, color="B6A796", name="Número")
     return s
 
 
@@ -987,16 +1002,79 @@ def l_conteudo(prs, d):  # reserva: título + até 3 tópicos
     return s
 
 
+def _idea(t):
+    """'Nome (Autor): frase' -> (nome, autor, frase)."""
+    m = re.match(r"^(.*?)\s*\(([^)]*)\):\s*(.*)$", t)
+    if m:
+        return m.group(1), m.group(2), m.group(3)
+    lab, rest = split_label(t)
+    return lab or "", "", rest
+
+
+def l_ideias(prs, d, variant=0):
+    items = [_idea(t) for t in d["topics"][:3]]
+    icons = ICONS.get(d["num"], [None] * 3)
+    tints = [(L.get("brand-mid", "FFE5D2"), PRI), ("E2EDDC", OK), ("DDE9F6", TUTOR)]
+    if variant % 2 == 0:
+        # três cartões em pastel
+        s = solid_slide(prs, BG)
+        eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+        title(s, d["Título"])
+        gap = 0.35
+        cw = (CW - 2 * gap) / 3
+        y, ch = 2.1, 4.75
+        for k, (name, author, use) in enumerate(items):
+            x = M + k * (cw + gap)
+            soft, strong = tints[k % 3]
+            box(s, x, y, cw, ch, fill=soft, radius=0.34, name="Cartão")
+            box(s, x + 0.4, y + 0.4, 0.95, 0.95, fill="FFFFFF", kind=MSO_SHAPE.OVAL)
+            if icons[k]:
+                icon(s, icons[k], strong, x + 0.4 + 0.2, y + 0.4 + 0.2, 0.55)
+            text(s, x + 0.4, y + 1.6, cw - 0.8, 1.0, name, size=fit_size([name], 2 * (cw - 0.8), 24, 20, True),
+                 bold=True, color=INK, spacing=1.0, name="Ideia")
+            text(s, x + 0.4, y + 2.55, cw - 0.8, 0.5, author, size=14, color=INK2, name="Autor")
+            box(s, x + 0.4, y + 3.05, cw - 0.8, 0.015, fill="FFFFFF")
+            text(s, x + 0.4, y + 3.2, cw - 0.8, 1.4, [[("NO AGENTLAB", {"font": HEAD, "size": 11, "color": strong,
+                                                                          "spc": 1.2})], use],
+                 size=17, color=INK, after=5, spacing=1.05, name="No AgentLab")
+    else:
+        # três linhas com ícone, fundo branco e coluna "No AgentLab" à direita
+        s = solid_slide(prs, "FFFFFF")
+        eyebrow(s, d.get("Etiqueta"), M, EY_Y)
+        title(s, d["Título"])
+        top, rh = 2.15, 1.5
+        ax, aw = M + 1.35, 4.7
+        bx = ax + aw + 0.4
+        bw = W - M - bx
+        for k, (name, author, use) in enumerate(items):
+            y = top + k * rh
+            soft, strong = tints[k % 3]
+            if k:
+                box(s, M, y - 0.12, CW, 0.015, fill=LINE)
+            box(s, M, y + 0.1, 1.0, 1.0, fill=soft, radius=0.3)
+            if icons[k]:
+                icon(s, icons[k], strong, M + 0.22, y + 0.32, 0.56)
+            text(s, ax, y + 0.05, aw, 1.2, [[(name, {"bold": True, "size": 24})],
+                                           [(author, {"size": 14, "color": INK2})]], after=3, spacing=1.0,
+                 anchor="m", name="Ideia")
+            pill = box(s, bx, y + 0.12, 1.85, 0.38, fill=soft, radius=0.19)
+            text(s, 0, 0, 0, 0, "NO AGENTLAB", size=11, font=HEAD, color=strong, align="c", anchor="m", shape=pill,
+                 spc=1.2)
+            text(s, bx, y + 0.6, bw, 0.75, use, size=22, color=INK, spacing=1.05, name="No AgentLab")
+    page_no(s, d["num"])
+    return s
+
+
 LAYOUTS = {
     "capa": l_capa, "citacao": l_citacao, "numero-grande": l_numero, "comparacao": l_comparacao,
-    "grade": l_grade, "3-passos": l_passos, "duas-colunas": l_duas_colunas, "icones": l_icones,
+    "grade": l_grade, "3-passos": l_passos, "duas-colunas": l_duas_colunas, "icones": l_icones, "ideias-com-uso": l_ideias,
     "diagrama-cheio": l_diagrama, "diagrama": l_diagrama,
     "diagrama-com-destaque": lambda p, d: l_diagrama(p, d, with_detail=True),
     "tela-cheia": l_tela_cheia, "tela-inclinada": l_tela_inclinada, "tela-com-destaque": l_tela_destaque,
     "tela-moldura": l_tela_moldura, "tela": l_tela_moldura, "duas-telas": l_duas_telas, "tela-lado": l_tela_lado,
     "tela-sangrando": l_tela_lado, "encerramento": l_encerramento, "conteudo": l_conteudo,
 }
-VARIANTS = {"tela-inclinada", "tela-com-destaque", "tela-moldura"}
+VARIANTS = {"tela-inclinada", "tela-com-destaque", "tela-moldura", "ideias-com-uso"}
 
 
 def build():
