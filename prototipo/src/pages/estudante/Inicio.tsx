@@ -1,125 +1,190 @@
-import { ArrowRight, Calendar, CheckCircle, Lock01 } from '@untitledui/icons';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Calendar, CheckCircle } from '@untitledui/icons';
+import type { InicioEstudante as DadosInicio } from '@shared/contrato';
 import { Button } from '@/components/base/buttons/button';
 import { Badge, BadgeWithIcon } from '@/components/base/badges/badges';
-import { ProgressBar } from '@/components/base/progress-indicators/progress-indicators';
+import { ProgressBar, ProgressBarBase } from '@/components/base/progress-indicators/progress-indicators';
 import { Accordion, Card, PageHeader } from '@/components/app/ui';
-import { CenaBoasVindas } from '@/components/app/illustrations';
-import { useDemo } from '@/lib/store';
+import { CenaBoasVindas, CenaVazia } from '@/components/app/illustrations';
+import { ROTULO_STATUS, dataCurta, prazoRelativo, progressoPorStatus } from '@/components/desafio/textos';
+import { api, ApiErro } from '@/lib/api';
+import { ETAPAS } from '@/lib/entrega';
+import { fmt, useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
-import { moduloAtual, trilhas } from '@/data/trilhas';
-import { desafio } from '@/data/desafio';
 
-const ETAPAS = ['Plano', 'Código', 'Resultado', 'Diário'];
+type Atribuicao = DadosInicio['atribuicoes'][number];
 
-function etapaDesafio(e: ReturnType<typeof useDemo>['estado']) {
-  if (e.entregaFinalizada) return { texto: 'Entregue. Aguardando a revisão da professora.', to: '#/estudante/desafio/resultado', passo: 4, cta: 'Ver resultado' };
-  if (e.entregaEnviada) return { texto: 'Falta só registrar o diário de decisões.', to: '#/estudante/desafio/diario', passo: 3, cta: 'Abrir diário' };
-  if (e.especificacaoEnviada) return { texto: 'Plano enviado. O código já está liberado.', to: '#/estudante/desafio/ambiente', passo: 1, cta: 'Continuar código' };
-  return { texto: 'Comece escrevendo o seu plano.', to: '#/estudante/desafio/especificacao', passo: 0, cta: 'Escrever plano' };
+function saudacao() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
 }
 
-const semana = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
-const nomesDia = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
-const HOJE = 3; // quinta-feira, 22/10/2026
-const estudou = (i: number) => i <= HOJE && i > HOJE - 3;
+function hojeExtenso() {
+  const s = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function textoDesafio(a: Atribuicao) {
+  const { proxima } = progressoPorStatus(a.status);
+  const titulo = ETAPAS.find((e) => e.slug === proxima)!.rotulo;
+  switch (a.status) {
+    case 'nao_iniciada': return { texto: 'Comece lendo o problema da empresa.', cta: 'Começar desafio', etapa: proxima };
+    case 'finalizada': return { texto: 'Entregue. A professora já pode ver seu agente, suas notas e seu diário.', cta: 'Ver entrega', etapa: proxima };
+    case 'avaliada': return { texto: 'A banca terminou. Falta registrar o diário de decisões.', cta: 'Abrir diário', etapa: proxima };
+    default: return { texto: `Próximo passo: ${titulo}.`, cta: 'Continuar desafio', etapa: proxima };
+  }
+}
+
+function CartaoDesafio({ a, principal }: { a: Atribuicao; principal: boolean }) {
+  const prazo = prazoRelativo(a.prazo);
+  const { feitas } = progressoPorStatus(a.status);
+  const t = textoDesafio(a);
+  return (
+    <Card as="section" aria-labelledby={`desafio-${a.id}`} className="flex flex-col p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-tertiary">Seu desafio · {a.turmaNome}</p>
+          <h2 id={`desafio-${a.id}`} className="mt-1 text-lg font-bold text-primary">{a.desafioTitulo}</h2>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Badge type="pill-color" color={a.status === 'finalizada' ? 'success' : a.status === 'nao_iniciada' ? 'gray' : 'brand'} size="md">{ROTULO_STATUS[a.status]}</Badge>
+          {a.status !== 'finalizada' && <BadgeWithIcon type="pill-color" color={prazo.cor} size="md" iconLeading={Calendar}>{prazo.texto}</BadgeWithIcon>}
+        </div>
+      </div>
+      <p className="mt-2 text-md text-tertiary">{t.texto} Prazo: {dataCurta(a.prazo)}.</p>
+      <ol className="mt-6 grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6" aria-label={`Etapas concluídas: ${feitas} de 6`}>
+        {ETAPAS.map((e, i) => (
+          <li key={e.slug} className="min-w-0">
+            <span className={cx('block h-2 rounded-full', i < feitas ? 'bg-brand-solid' : 'bg-quaternary')} />
+            <span className={cx('mt-2 block truncate text-sm', i < feitas ? 'font-semibold text-primary' : i === feitas ? 'font-semibold text-brand-secondary' : 'text-tertiary')}>{e.rotulo}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6">
+        <Button href={`#/estudante/desafio/${a.id}/${t.etapa}`} color={principal ? 'primary' : 'secondary'} size="lg" iconTrailing={ArrowRight}>{t.cta}</Button>
+      </div>
+    </Card>
+  );
+}
+
+function CartaoUso({ uso }: { uso: DadosInicio['uso'] }) {
+  const fracao = uso.limiteEstudante > 0 ? Math.min(1, uso.usadoEstudante / uso.limiteEstudante) : 0;
+  const alto = fracao >= uso.alerta;
+  return (
+    <Card as="section" aria-labelledby="uso-h" className="flex flex-col p-6">
+      <p className="text-sm font-semibold text-tertiary">Uso da IA este mês</p>
+      <h2 id="uso-h" className="mt-1 text-lg font-bold text-primary">{Math.round(fracao * 100)}% do seu limite</h2>
+      <ProgressBarBase value={fracao * 100} className="mt-5" />
+      <p className={cx('mt-4 text-md', alto ? 'font-medium text-warning-primary' : 'text-tertiary')}>
+        {fracao >= 1
+          ? 'Seu limite acabou. Fale com a monitora ou o professor.'
+          : alto
+            ? 'Você está perto do limite. Antes de rodar a banca, confira o agente com uma execução só.'
+            : `Foram ${fmt(uso.usadoEstudante)} de ${fmt(uso.limiteEstudante)} tokens. O tutor, a execução e a banca usam esse limite.`}
+      </p>
+    </Card>
+  );
+}
 
 export default function InicioEstudante() {
-  const { estado } = useDemo();
-  const trilha = trilhas[1];
-  const concluidos = trilha.concluidos + (estado.moduloConcluido ? 1 : 0);
-  const etapa = etapaDesafio(estado);
-  const proximo = estado.moduloConcluido ? 'Prompts com exemplos (few-shot)' : moduloAtual.titulo;
+  const { usuario, setUso } = useSessao();
+  const [dados, setDados] = useState<DadosInicio | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+
+  useEffect(() => {
+    let vivo = true;
+    api.estudante.inicio()
+      .then((d) => { if (!vivo) return; setDados(d); setUso(d.uso); })
+      .catch((e) => { if (vivo) setErro(e instanceof ApiErro ? e.message : 'Não foi possível carregar o início.'); });
+    return () => { vivo = false; };
+  }, [setUso]);
+
+  const primeiroNome = (dados?.usuario.nome ?? usuario?.nome ?? '').split(' ')[0];
+
+  if (erro) {
+    return (
+      <Card className="flex flex-col items-center p-10 text-center">
+        <CenaVazia className="w-40" />
+        <p className="mt-4 text-lg font-bold text-primary">Não deu para abrir o início</p>
+        <p className="mt-1 text-md text-tertiary">{erro}</p>
+        <Button className="mt-5" color="secondary" size="lg" onPress={() => window.location.reload()}>Tentar de novo</Button>
+      </Card>
+    );
+  }
+  if (!dados) {
+    return (
+      <div className="flex flex-col gap-8" role="status" aria-label="Carregando">
+        <div className="h-20 w-2/3 animate-pulse rounded-2xl bg-primary" />
+        <div className="h-64 animate-pulse rounded-[20px] bg-primary" />
+        <div className="h-48 animate-pulse rounded-[20px] bg-primary" />
+      </div>
+    );
+  }
+
+  const m = dados.moduloAtual;
+  const trilhaDoModulo = m ? dados.trilhas.find((t) => t.titulo === m.trilha) : undefined;
+  const [primeira, ...outras] = dados.atribuicoes;
+  // Uma ação laranja por tela: o módulo, se ainda não foi concluído; senão, o desafio.
+  const moduloEhPrincipal = !!m && !m.concluido;
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader eyebrow="Quinta-feira, 22 de outubro" title="Boa noite, Lucas" description="Uma sessão curta hoje já deixa sua trilha em dia." />
+      <PageHeader eyebrow={hojeExtenso()} title={`${saudacao()}, ${primeiroNome}`} description="Uma sessão curta hoje já deixa sua trilha em dia." />
 
-      <Card as="section" aria-labelledby="continuar-h" className="grid overflow-hidden md:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="flex flex-col p-8">
-          <p className="text-sm font-semibold text-brand-secondary">Continue de onde parou</p>
-          <h2 id="continuar-h" className="mt-2 text-display-xs font-bold text-primary">{proximo}</h2>
-          <p className="mt-2 text-md text-tertiary">Trilha 2 · {trilha.titulo} · cerca de {moduloAtual.duracaoMin} minutos</p>
-          <div className="mt-6 max-w-sm">
-            <ProgressBar value={concluidos} max={trilha.modulos} labelPosition="right" valueFormatter={(v) => `${v} de ${trilha.modulos} módulos`} />
-          </div>
-          <div className="mt-8">
-            <Button href="#/estudante/modulo" size="xl" iconTrailing={ArrowRight}>Continuar módulo</Button>
-          </div>
-        </div>
-        <div className="hidden items-end bg-brand-primary px-6 pt-8 md:flex">
-          <CenaBoasVindas />
-        </div>
-      </Card>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <Card as="section" aria-labelledby="desafio-h" className="flex flex-col p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold text-tertiary">Seu desafio</p>
-              <h2 id="desafio-h" className="mt-1 text-lg font-bold text-primary">{desafio.titulo}</h2>
+      {m && (
+        <Card as="section" aria-labelledby="continuar-h" className="grid overflow-hidden md:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="flex flex-col p-6 md:p-8">
+            <p className="text-sm font-semibold text-brand-secondary">{m.concluido ? 'Módulo concluído' : 'Continue de onde parou'}</p>
+            <h2 id="continuar-h" className="mt-2 text-display-xs font-bold text-primary">{m.titulo}</h2>
+            <p className="mt-2 text-md text-tertiary">{m.trilha} · cerca de {m.duracaoMin} minutos</p>
+            {trilhaDoModulo && (
+              <div className="mt-6 max-w-sm">
+                <ProgressBar value={trilhaDoModulo.modulosConcluidos} max={trilhaDoModulo.modulosTotal} labelPosition="right" valueFormatter={(v) => `${v} de ${trilhaDoModulo.modulosTotal} módulos`} />
+              </div>
+            )}
+            <div className="mt-8">
+              <Button href={`#/estudante/modulo/${m.id}`} color={moduloEhPrincipal ? 'primary' : 'secondary'} size={moduloEhPrincipal ? 'xl' : 'lg'} iconTrailing={m.concluido ? undefined : ArrowRight} iconLeading={m.concluido ? CheckCircle : undefined}>
+                {m.concluido ? 'Rever módulo' : 'Continuar módulo'}
+              </Button>
             </div>
-            <BadgeWithIcon type="pill-color" color="warning" size="md" iconLeading={Calendar}>Entrega em 9 dias</BadgeWithIcon>
           </div>
-          <p className="mt-2 text-md text-tertiary">{etapa.texto}</p>
-          <ol className="mt-6 grid grid-cols-4 gap-2" aria-label={`Etapas concluídas: ${etapa.passo} de 4`}>
-            {ETAPAS.map((e, i) => (
-              <li key={e}>
-                <span className={cx('block h-2 rounded-full', i < etapa.passo ? 'bg-brand-solid' : 'bg-quaternary')} />
-                <span className={cx('mt-2 block text-sm', i < etapa.passo ? 'font-semibold text-primary' : i === etapa.passo ? 'font-semibold text-brand-secondary' : 'text-tertiary')}>{e}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6">
-            <Button href={etapa.to} color="secondary" size="lg" iconTrailing={ArrowRight}>{etapa.cta}</Button>
+          <div className="hidden items-end bg-brand-primary px-6 pt-8 md:flex">
+            <CenaBoasVindas />
           </div>
         </Card>
+      )}
 
-        <Card as="section" aria-labelledby="semana-h" className="p-6">
-          <p className="text-sm font-semibold text-tertiary">Sua semana</p>
-          <h2 id="semana-h" className="mt-1 text-lg font-bold text-primary">3 dias seguidos estudando</h2>
-          <ul className="mt-5 flex justify-between gap-1" aria-label={`Dias com estudo: ${nomesDia.filter((_, i) => estudou(i)).join(', ')}`}>
-            {semana.map((d, i) => (
-              <li key={i} className="flex flex-col items-center gap-2">
-                <span className={cx('grid size-9 place-items-center rounded-full text-sm font-semibold', estudou(i) ? 'bg-brand-solid text-white' : 'bg-secondary text-quaternary', i === HOJE && 'ring-4 ring-brand-100')}>
-                  {estudou(i) && <CheckCircle className="size-5" aria-hidden />}
-                </span>
-                <span className={cx('text-xs font-medium', i === HOJE ? 'text-primary' : 'text-tertiary')}>{d}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-md text-tertiary">Foram 52 minutos esta semana, em sessões curtas. Bom ritmo para quem estuda à noite.</p>
-        </Card>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        {primeira ? (
+          <CartaoDesafio a={primeira} principal={!moduloEhPrincipal} />
+        ) : (
+          <Card as="section" className="flex flex-col items-center justify-center p-6 text-center">
+            <CenaVazia className="w-32" />
+            <p className="mt-3 text-md font-semibold text-primary">Nenhum desafio atribuído ainda</p>
+            <p className="mt-1 text-sm text-tertiary">Quando o professor atribuir um desafio, ele aparece aqui.</p>
+          </Card>
+        )}
+        <CartaoUso uso={dados.uso} />
       </div>
 
       <div className="flex flex-col gap-3">
-        <Accordion title="Todas as trilhas" meta="6 trilhas">
+        <Accordion title="Todas as trilhas" meta={`${dados.trilhas.length} trilhas`}>
           <ul className="divide-y divide-border-secondary">
-            {trilhas.map((t) => {
-              const feitos = t.id === 2 ? concluidos : t.concluidos;
-              return (
-                <li key={t.id} className="grid items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[minmax(0,1fr)_240px]">
-                  <div>
-                    <p className="text-md font-semibold text-primary">{t.transversal ? 'Ética e uso responsável' : `Trilha ${t.id}`} · {t.titulo}</p>
-                    <p className="text-sm text-tertiary">{t.descricao}</p>
-                  </div>
-                  <ProgressBar value={feitos} max={t.modulos} labelPosition="right" valueFormatter={(v) => `${v}/${t.modulos}`} />
-                </li>
-              );
-            })}
+            {dados.trilhas.map((t) => (
+              <li key={t.id} className="grid items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[minmax(0,1fr)_240px]">
+                <p className="text-md font-semibold text-primary">{t.titulo}</p>
+                <ProgressBar value={t.modulosConcluidos} max={Math.max(1, t.modulosTotal)} labelPosition="right" valueFormatter={(v) => `${v}/${t.modulosTotal}`} />
+              </li>
+            ))}
           </ul>
         </Accordion>
-        <Accordion title="Outros desafios" meta="1 concluído · 1 em breve">
-          <ul className="divide-y divide-border-secondary">
-            <li className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-              <div><p className="text-md font-semibold text-primary">Viés em triagem de currículos</p><p className="text-sm text-tertiary">Entregue em 08/10 · nota 8,6</p></div>
-              <Badge type="pill-color" color="success" size="md">Concluído</Badge>
-            </li>
-            <li className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-              <div><p className="text-md font-semibold text-primary">Busca semântica no FAQ da biblioteca</p><p className="text-sm text-tertiary">Libera em 05/11, depois do módulo de embeddings</p></div>
-              <BadgeWithIcon type="pill-color" color="gray" size="md" iconLeading={Lock01}>Em breve</BadgeWithIcon>
-            </li>
-          </ul>
-        </Accordion>
+        {outras.length > 0 && (
+          <Accordion title="Outros desafios" meta={`${outras.length}`}>
+            <div className="flex flex-col gap-4">
+              {outras.map((a) => <CartaoDesafio key={a.id} a={a} principal={false} />)}
+            </div>
+          </Accordion>
+        )}
       </div>
     </div>
   );
