@@ -171,4 +171,5 @@ export const DOCUMENTOS: DocumentoCatalogo[] = [
   },
 ];
 
-export const ORCAMENTO_BANCA = 6000;
+/** Orçamento de tokens por rodada da banca (ver nota em REGRAS_MOTOR.md, seção 5). */
+export const ORCAMENTO_BANCA = 10000;

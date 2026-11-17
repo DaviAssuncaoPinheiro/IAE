@@ -14,7 +14,7 @@ export function PaletaBlocos({ presentes, aoAdicionar, destaque, className }: { 
     <section aria-labelledby="paleta-h" className={cx('@container rounded-[20px] bg-primary p-4 shadow-xs ring-1 ring-secondary', className)}>
       <h2 id="paleta-h" className="px-1 text-md font-bold text-primary">Blocos</h2>
       <p className="px-1 text-sm text-tertiary">Cada bloco ensina um conceito. Adicione os que o seu agente precisa.</p>
-      <ul className="mt-3 grid gap-2 @lg:grid-cols-2 @3xl:grid-cols-4">
+      <ul className="mt-3 grid gap-2 @lg:grid-cols-2 @4xl:grid-cols-4">
         {BLOCOS.map((b) => {
           const noQuadro = presentes.has(b.tipo);
           return (
@@ -36,8 +36,9 @@ export function PaletaBlocos({ presentes, aoAdicionar, destaque, className }: { 
                 <p className="text-xs leading-snug text-tertiary">{b.conceito}</p>
               </div>
               {noQuadro ? (
-                <span className="mt-1 flex shrink-0 items-center gap-1 text-xs font-semibold text-success-primary">
-                  <Check className="size-4" aria-hidden /> No quadro
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-success-primary text-fg-success-primary" title="Já está no quadro">
+                  <Check className="size-4" aria-hidden />
+                  <span className="sr-only">{b.nome}: já está no quadro</span>
                 </span>
               ) : (
                 <button

@@ -118,7 +118,7 @@ export function QuadroBlocos({
                         <span className={cx('size-2 shrink-0 rounded-full', COR_ESTADO[estado])} aria-hidden />
                         <span className="sr-only">{ROTULO_ESTADO[estado]}.</span>
                       </span>
-                      <span className="block truncate text-sm text-tertiary">{resumoBloco(b, desafio)}</span>
+                      <span className="line-clamp-2 block text-sm text-tertiary sm:line-clamp-1">{resumoBloco(b, desafio)}</span>
                     </span>
                   </button>
                   <div className="flex shrink-0 items-center gap-0.5 pr-2">

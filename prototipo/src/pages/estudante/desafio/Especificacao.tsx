@@ -134,13 +134,14 @@ function CriteriosEditor({ criterios, onChange, desativado }: { criterios: Crite
       {criterios.length > 0 && (
         <ol className="flex flex-col gap-3">
           {criterios.map((c, i) => (
-            <li key={c.id} className="rounded-2xl bg-secondary p-4">
+            <li key={c.id} className="rounded-2xl bg-secondary p-3 sm:p-4">
               <div className="flex items-start gap-2">
-                <span className="mt-2.5 w-6 shrink-0 text-sm font-semibold text-tertiary" aria-hidden>{i + 1}.</span>
-                <div className="grid min-w-0 flex-1 gap-3 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-                  <Input
+                <span className="mt-7 hidden w-6 shrink-0 text-sm font-semibold text-tertiary sm:block" aria-hidden>{i + 1}.</span>
+                <div className="flex min-w-0 flex-1 flex-col gap-3">
+                  <TextArea
                     id={`crit-texto-${c.id}`}
                     label="Critério"
+                    rows={2}
                     placeholder="Ex.: Toda resposta é um JSON válido"
                     value={c.texto}
                     onChange={(t) => mudar(c.id, { texto: t })}
@@ -149,6 +150,8 @@ function CriteriosEditor({ criterios, onChange, desativado }: { criterios: Crite
                   <NativeSelect
                     label="Como verificar"
                     options={opcoes}
+                    className="min-w-0"
+                    selectClassName="w-full min-w-0 truncate pr-9"
                     value={c.verificacao}
                     onChange={(e) => mudar(c.id, { verificacao: e.target.value as TipoVerificacao })}
                     disabled={desativado}

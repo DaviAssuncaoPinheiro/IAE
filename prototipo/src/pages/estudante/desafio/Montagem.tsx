@@ -167,12 +167,12 @@ export default function Montagem() {
         </div>
       </Card>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[240px_minmax(0,1fr)_360px]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] min-[1400px]:grid-cols-[230px_minmax(0,1fr)_340px]">
         <PaletaBlocos
           presentes={presentes}
           aoAdicionar={(t) => adicionar(t)}
           destaque={destaque}
-          className="order-1 lg:order-none lg:col-span-2 2xl:sticky 2xl:top-6 2xl:col-span-1"
+          className="order-1 lg:order-none lg:col-span-2 min-[1400px]:sticky min-[1400px]:top-6 min-[1400px]:col-span-1"
         />
 
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">

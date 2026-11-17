@@ -59,7 +59,8 @@ export default function Execucao() {
   const { atribuicaoId } = useParams();
   const ultima = entrega.ultimaExecucao;
 
-  const visiveis = useMemo(() => entrega.casos.filter((c) => c.visivel), [entrega.casos]);
+  // A verificação de orçamento vale para a rodada inteira da banca: não roda como caso único.
+  const visiveis = useMemo(() => entrega.casos.filter((c) => c.visivel && c.verificacao !== 'dentro_do_orcamento'), [entrega.casos]);
   const [escolha, setEscolha] = useState<string>(() => (ultima ? ultima.casoTesteId ?? LIVRE : visiveis[0]?.id ?? LIVRE));
   const [textoLivre, setTextoLivre] = useState(() => (ultima && !ultima.casoTesteId ? ultima.entrada : ''));
   const [execucao, setExecucao] = useState<TExecucao | null>(ultima);
@@ -126,6 +127,7 @@ export default function Execucao() {
                   <h3 id={`grupo-${g.tipo}`} className="text-sm font-semibold text-secondary">{g.titulo}</h3>
                   <span className="text-xs text-tertiary">{itens.length}</span>
                 </div>
+                <p className="-mt-1.5 mb-2 px-1 text-xs text-tertiary">{g.apoio}</p>
                 <div className="flex flex-col gap-2">
                   {itens.map((c) => (
                     <Opcao key={c.id} ativo={escolha === c.id} nome="caso" valor={c.id} aoEscolher={setEscolha}>

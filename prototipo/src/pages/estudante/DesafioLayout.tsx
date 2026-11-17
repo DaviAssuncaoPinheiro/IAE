@@ -62,8 +62,8 @@ function IndicadorEtapas({ base, atual }: { base: string; atual: number }) {
   const { entrega } = useEntrega();
   const { feitas } = progressoPorStatus(entrega.status);
   return (
-    <nav aria-label="Etapas do desafio" className="-mx-1 overflow-x-auto px-1 py-1">
-      <ol className="flex min-w-max items-center gap-1 rounded-full bg-primary p-1.5 shadow-xs ring-1 ring-secondary sm:min-w-0">
+    <nav aria-label="Etapas do desafio">
+      <ol className="flex items-center gap-1 rounded-full bg-primary p-1.5 shadow-xs ring-1 ring-secondary">
         {ETAPAS.map((p, i) => {
           const ativo = i === atual;
           const liberada = entrega.liberadas[p.slug];
@@ -74,14 +74,14 @@ function IndicadorEtapas({ base, atual }: { base: string; atual: number }) {
                 ativo ? 'bg-white text-brand-700' : feita ? 'bg-brand-solid text-white' : liberada ? 'bg-secondary text-secondary' : 'bg-secondary text-quaternary')}>
                 {feita && !ativo ? <Check className="size-4" aria-hidden /> : !liberada ? <Lock01 className="size-3.5" aria-hidden /> : i + 1}
               </span>
-              <span className={cx('truncate', !ativo && 'sr-only md:not-sr-only')}>{p.rotulo}</span>
+              <span className="sr-only truncate md:not-sr-only">{p.rotulo}</span>
               {feita && !ativo && <span className="sr-only">(concluída)</span>}
             </>
           );
           const cls = cx('flex w-full items-center justify-center gap-2 rounded-full px-2 py-2 text-sm font-semibold transition outline-focus-ring focus-visible:outline-2 xl:px-3',
             ativo ? 'bg-brand-solid text-white' : liberada ? 'text-secondary hover:bg-primary_hover' : 'cursor-not-allowed text-quaternary');
           return (
-            <li key={p.slug} className={cx('min-w-0', ativo ? 'flex-[2] md:flex-1' : 'flex-1')}>
+            <li key={p.slug} className="min-w-0 flex-1">
               {liberada ? (
                 <Link to={`${base}/${p.slug}`} aria-current={ativo ? 'step' : undefined} className={cls}>{conteudo}</Link>
               ) : (

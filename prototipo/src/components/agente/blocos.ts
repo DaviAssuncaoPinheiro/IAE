@@ -101,7 +101,7 @@ export const MEMORIAS: { id: ConfigPorBloco['memoria']['tipo']; nome: string; aj
 export function configInicial(tipo: IdBloco, entrega: Entrega): ConfigPorBloco[IdBloco] {
   switch (tipo) {
     case 'instrucoes':
-      return { papel: '', formatoSaida: 'json', exemplos: 0, textoExtra: '' };
+      return { papel: '', formatoSaida: 'livre', exemplos: 0, textoExtra: '' };
     case 'modelo':
       return { modelo: 'medio', temperatura: 0.7, maxTokens: 600 };
     case 'ferramentas':

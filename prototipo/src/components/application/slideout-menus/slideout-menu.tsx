@@ -51,7 +51,7 @@ interface DialogProps extends AriaDialogProps, RefAttributes<HTMLElement> {}
 export const Dialog = (props: DialogProps) => (
     <AriaDialog
         role="dialog"
-        aria-label="Slideout menu"
+        aria-label="Painel lateral"
         {...props}
         className={cx(
             "relative flex size-full flex-col items-start gap-6 overflow-y-auto bg-primary ring-1 ring-secondary_alt outline-hidden",
@@ -66,14 +66,16 @@ interface SlideoutMenuProps extends Omit<AriaModalOverlayProps, "children">, Ref
     children: ReactNode | ((children: AriaModalRenderProps & { close: () => void }) => ReactNode);
     /** The class name applied to the inner dialog, while `className` styles the sliding panel. */
     dialogClassName?: string;
+    /** Nome acessível do painel (anunciado pelo leitor de tela). */
+    "aria-label"?: string;
 }
 
-const Menu = ({ children, dialogClassName, ...props }: SlideoutMenuProps) => {
+const Menu = ({ children, dialogClassName, "aria-label": rotulo, ...props }: SlideoutMenuProps) => {
     return (
         <ModalOverlay {...props}>
             <Modal className={(state) => cx(typeof props.className === "function" ? props.className(state) : props.className)}>
                 {(state) => (
-                    <Dialog className={dialogClassName}>
+                    <Dialog className={dialogClassName} aria-label={rotulo ?? "Painel lateral"}>
                         {({ close }) => {
                             return typeof children === "function" ? children({ ...state, close }) : children;
                         }}

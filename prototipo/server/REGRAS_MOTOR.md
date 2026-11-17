@@ -61,7 +61,9 @@ Com Validar saída ligada: JSON inválido ou valor fora da lista gera nova chama
 
 ## 5. Custo
 
-R$ por mil tokens: leve 0,01; médio 0,03; grande 0,08. Orçamento da banca: 6.000 tokens.
+R$ por mil tokens: leve 0,01; médio 0,03; grande 0,08. Orçamento da banca: 10.000 tokens.
+
+Nota de implementação: o valor inicial de 6.000 tokens não fechava com as regras da seção 2. Um agente bem configurado (médio, 2 exemplos, 2 documentos) gasta cerca de 620 tokens por chamado, e uma especificação completa gera 14 chamados distintos (cerca de 8.700 tokens). Com 10.000 tokens o agente bem montado fica dentro do orçamento, e configurações caras (modelo grande, memória de conversa, ferramenta que não muda o resultado) passam do limite. A banca roda o agente uma vez por chamado distinto e reaproveita a execução para todas as verificações daquele chamado.
 
 ## 6. Especificação que vira teste
 
