@@ -38,7 +38,7 @@ function focoDaValidacao(v: ValidacaoAgente | null): Foco | null {
   switch (p.blocoTipo) {
     case 'instrucoes':
       return 'json_valido';
-    case null:
+    case 'protecoes':
       return 'sem_dado_pessoal';
     case 'ferramentas':
       return 'cliente';

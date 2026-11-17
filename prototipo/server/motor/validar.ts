@@ -24,7 +24,7 @@ export function validarAgente(blocos: Bloco[], especificacao: Especificacao | nu
     problemas.push({ blocoTipo: 'instrucoes', gravidade: 'aviso', texto: 'Sua especificação pede JSON nas saídas, mas o bloco Instruções está com resposta em texto livre.' });
   }
   if (!cfg.protecoes) {
-    problemas.push({ blocoTipo: null, gravidade: 'aviso', texto: 'O agente não tem o bloco Proteções. Dados pessoais e textos maliciosos passam direto para o modelo.' });
+    problemas.push({ blocoTipo: 'protecoes', gravidade: 'aviso', texto: 'O agente não tem o bloco Proteções. Dados pessoais e textos maliciosos passam direto para o modelo.' });
   }
   if (cfg.ferramentas && cfg.ferramentas.habilitadas.length === 0) {
     problemas.push({ blocoTipo: 'ferramentas', gravidade: 'aviso', texto: 'O bloco Ferramentas está sem nenhuma ferramenta escolhida.' });

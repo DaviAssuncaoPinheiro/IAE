@@ -466,7 +466,17 @@ export function salvarAgente(db: Banco, l: LinhaEntrega, corpo: unknown): Entreg
   const nome = typeof o.nome === 'string' && o.nome.trim() ? o.nome.trim().slice(0, 80) : (atual?.nome ?? 'Agente de triagem');
   const quando = agoraIso();
   transacao(db, () => {
-    if (!atual || JSON.stringify(atual.blocos) !== JSON.stringify(blocos)) {
+    const mudouBlocos = !atual || JSON.stringify(atual.blocos) !== JSON.stringify(blocos);
+    // Salvamento automático: versão recente (menos de 60 s) e ainda não usada em execução ou banca
+    // é atualizada no lugar, para não criar uma versão a cada tecla.
+    const recente =
+      !!atual &&
+      agora().getTime() - new Date(atual.salvoEm).getTime() < 60_000 &&
+      !um(db, 'SELECT 1 FROM execucao WHERE entrega_id = ? AND agente_versao = ? LIMIT 1', l.id, atual.versao) &&
+      !um(db, 'SELECT 1 FROM banca WHERE entrega_id = ? AND agente_versao = ? LIMIT 1', l.id, atual.versao);
+    if (mudouBlocos && atual && recente && atual.versao > 1) {
+      exec(db, 'UPDATE agente SET configuracao_json = ?, nome = ?, salvo_em = ? WHERE id = ?', JSON.stringify(blocos), nome, quando, atual.id);
+    } else if (mudouBlocos) {
       exec(
         db,
         'INSERT INTO agente (id, entrega_id, versao, nome, configuracao_json, salvo_em) VALUES (?, ?, ?, ?, ?, ?)',
@@ -477,7 +487,7 @@ export function salvarAgente(db: Banco, l: LinhaEntrega, corpo: unknown): Entreg
         JSON.stringify(blocos),
         quando,
       );
-    } else if (atual.nome !== nome) {
+    } else if (atual && atual.nome !== nome) {
       exec(db, 'UPDATE agente SET nome = ? WHERE id = ?', nome, atual.id);
     }
     const podeRodar = validarAgente(blocos, especificacaoDe(l)).podeRodar;
