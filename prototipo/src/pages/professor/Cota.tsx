@@ -101,7 +101,7 @@ function Uso({ c, alerta }: { c: CotaTurma; alerta: number }) {
                 <XAxis dataKey="rotulo" fill="currentColor" axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={12} tickMargin={8} />
                 <YAxis fill="currentColor" axisLine={false} tickLine={false} width={48} tickFormatter={(v: number) => milhar(v)} />
                 <Tooltip content={<ChartTooltipContent />} formatter={(v) => `${fmt(Number(v))} tokens`} labelFormatter={(d) => `Dia ${d}`} cursor={{ className: 'fill-utility-neutral-200/30' }} />
-                <ReferenceLine y={ritmoMes} stroke="var(--color-fg-warning-secondary)" strokeDasharray="5 4" strokeWidth={1.5} />
+                <ReferenceLine y={ritmoMes} ifOverflow="extendDomain" stroke="var(--color-fg-warning-secondary)" strokeDasharray="5 4" strokeWidth={1.5} />
                 <Bar isAnimationActive={false} dataKey="tokens" name="Uso" fill="currentColor" className="text-utility-brand-400" radius={[6, 6, 0, 0]} maxBarSize={20} />
               </BarChart>
             </ResponsiveContainer>
@@ -167,6 +167,10 @@ function Limites({ c, onSalvo }: { c: CotaTurma; onSalvo: (c: CotaTurma) => void
   const alterado = teto !== c.tetoTurma || porEstudante !== c.limitePorEstudante || alerta !== Math.round(c.alerta * 100);
   const maxTeto = Math.max(3_000_000, Math.ceil((Math.max(teto, c.tetoTurma) * 1.5) / 100_000) * 100_000);
   const maxIndiv = Math.max(200_000, Math.ceil((Math.max(porEstudante, c.limitePorEstudante) * 1.5) / 10_000) * 10_000);
+  // Quem já usou o novo limite fica sem IA até o mês virar. Sem a lista completa, usa a dos maiores consumos.
+  const usos = c.usoPorEstudante ?? c.maioresConsumos;
+  const jaPassaram = porEstudante > 0 ? usos.filter((u) => u.tokens >= porEstudante).length : 0;
+  const turmaBloqueada = teto > 0 && teto <= c.usadoTurma;
 
   const salvar = async () => {
     if (excede || invalido || !alterado) return;
@@ -217,7 +221,7 @@ function Limites({ c, onSalvo }: { c: CotaTurma; onSalvo: (c: CotaTurma) => void
             value={Math.min(95, Math.max(50, alerta))}
             onChange={(v) => setAlerta(Array.isArray(v) ? v[0] : v)}
           />
-          <p className="text-sm text-tertiary">O estudante e você recebem um aviso ao passar desse ponto.</p>
+          <p className="text-sm text-tertiary">Ao passar desse ponto, o estudante vê um aviso na tela de início e você vê o destaque nesta página.</p>
         </div>
 
         <div role="status" aria-live="polite" className={cx('flex gap-3 rounded-2xl p-4', excede ? 'bg-error-primary' : 'bg-success-primary')}>
@@ -239,6 +243,24 @@ function Limites({ c, onSalvo }: { c: CotaTurma; onSalvo: (c: CotaTurma) => void
         )}
       </div>
       <div className="flex flex-wrap items-center justify-end gap-3 rounded-b-[20px] border-t border-secondary bg-secondary px-5 py-4 sm:px-6">
+        {(turmaBloqueada || jaPassaram > 0) && !invalido && (
+          <div role="status" aria-live="polite" className="flex w-full flex-col gap-2">
+            {turmaBloqueada && (
+              <p className="flex items-start gap-2 rounded-xl bg-warning-primary p-3 text-sm font-medium text-warning-primary">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+                A turma já usou {fmt(c.usadoTurma)} tokens este mês, mais que esse limite. Com ele, a turma inteira fica sem uso da IA até o próximo mês.
+              </p>
+            )}
+            {jaPassaram > 0 && (
+              <p className="flex items-start gap-2 rounded-xl bg-warning-primary p-3 text-sm font-medium text-warning-primary">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {jaPassaram === 1
+                  ? '1 estudante já passou desse limite e fica sem uso da IA até o próximo mês.'
+                  : `${jaPassaram} estudantes já passaram desse limite e ficam sem uso da IA até o próximo mês.`}
+              </p>
+            )}
+          </div>
+        )}
         {alterado && <span className="mr-auto text-sm text-tertiary">Alterações não salvas</span>}
         {alterado && <Button color="tertiary" size="lg" onPress={() => { setTeto(c.tetoTurma); setPorEstudante(c.limitePorEstudante); setAlerta(Math.round(c.alerta * 100)); }} isDisabled={salvando}>Desfazer</Button>}
         <Button size="lg" iconLeading={Save01} isDisabled={excede || invalido || !alterado} isLoading={salvando} showTextWhileLoading onPress={salvar}>Salvar limites</Button>
@@ -258,7 +280,7 @@ export default function Cota() {
       <PageHeader
         eyebrow={c ? `Uso da IA · ${infoPeriodo(c.periodo).nome}` : 'Uso da IA'}
         title={turma ? `Uso da IA na turma ${turma.nome}` : 'Uso da IA'}
-        description="A turma tem um limite no mês e cada estudante tem o seu, dentro dele. Assim o custo fica previsível e ninguém fica sem acesso."
+        description="A turma tem um limite no mês e cada estudante tem o seu, dentro dele. Assim o custo fica previsível e o uso de um estudante não consome o limite dos outros."
       />
 
       {turmas.carregando && <CarregandoBloco linhas={1} texto="Carregando turmas…" />}

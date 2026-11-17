@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download01, Eye, InfoCircle, SearchLg, Send01 } from '@untitledui/icons';
+import { ArrowRight, Download01, Eye, InfoCircle, SearchLg, Send01 } from '@untitledui/icons';
 import type { AlunoPainel, PainelTurma, SituacaoAluno } from '@shared/contrato';
 import { Button } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
@@ -21,10 +21,17 @@ type Filtro = SituacaoAluno | 'todos';
 const ordemSituacao: SituacaoAluno[] = ['precisa_ajuda', 'em_andamento', 'nao_iniciada', 'finalizada'];
 const semAcento = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-function diasAte(iso: string) {
-  const ms = new Date(iso).getTime() - Date.now();
-  if (Number.isNaN(ms)) return null;
-  return Math.ceil(ms / 86_400_000);
+/** Mesma regra de prazoRelativo (tela do estudante): dias de calendário entre hoje e a data do prazo, na hora local. */
+function textoPrazo(iso: string) {
+  const fim = new Date(iso);
+  const hoje = new Date();
+  if (Number.isNaN(fim.getTime())) return null;
+  const dia = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const dias = Math.round((dia(fim) - dia(hoje)) / 86_400_000);
+  if (fim.getTime() < hoje.getTime()) return 'o prazo já terminou';
+  if (dias <= 0) return 'o prazo termina hoje';
+  if (dias === 1) return 'o prazo termina amanhã';
+  return `faltam ${dias} dias para o prazo`;
 }
 
 function Numero({ rotulo, valor, apoio }: { rotulo: string; valor: string; apoio: string }) {
@@ -89,7 +96,9 @@ function Dimensoes({ p }: { p: PainelTurma }) {
   );
 }
 
-function PrecisamAjuda({ alunos }: { alunos: AlunoPainel[] }) {
+const linkEntrega = (base: string, a: AlunoPainel) => (a.entregaId ? `#${base}/entrega/${encodeURIComponent(a.entregaId)}` : null);
+
+function PrecisamAjuda({ alunos, base }: { alunos: AlunoPainel[]; base: string }) {
   return (
     <Card as="section" aria-labelledby="ajuda-h">
       <div className="px-5 pt-5 sm:px-6 sm:pt-6">
@@ -111,6 +120,9 @@ function PrecisamAjuda({ alunos }: { alunos: AlunoPainel[] }) {
                   {a.atualizadoEm ? ` · última atividade em ${dataHora(a.atualizadoEm)}` : ''}
                 </p>
               </div>
+              {linkEntrega(base, a) && (
+                <Button href={linkEntrega(base, a)!} color="link-color" size="sm" iconTrailing={ArrowRight} aria-label={`Ver entrega de ${a.nome}`} className="mt-1 shrink-0">Ver entrega</Button>
+              )}
             </li>
           ))}
         </ul>
@@ -141,7 +153,7 @@ function OndeErra({ erros }: { erros: PainelTurma['erros'] }) {
   );
 }
 
-function TabelaAlunos({ alunos }: { alunos: AlunoPainel[] }) {
+function TabelaAlunos({ alunos, base }: { alunos: AlunoPainel[]; base: string }) {
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const contagem = useMemo(() => {
@@ -198,6 +210,7 @@ function TabelaAlunos({ alunos }: { alunos: AlunoPainel[] }) {
             <Table.Head id="nota" label="Nota final" />
             <Table.Head id="dicas" label="Dicas usadas" />
             <Table.Head id="tokens" label="Tokens" />
+            <Table.Head id="entrega" label="Entrega" />
           </Table.Header>
           <Table.Body items={visiveis}>
             {(a) => (
@@ -213,6 +226,11 @@ function TabelaAlunos({ alunos }: { alunos: AlunoPainel[] }) {
                 <Table.Cell className="whitespace-nowrap tabular-nums">{a.notaFinal == null ? <span className="text-quaternary">Sem nota</span> : <span className="font-semibold text-primary">{nota(a.notaFinal)}</span>}</Table.Cell>
                 <Table.Cell className="tabular-nums">{a.dicasUsadas}</Table.Cell>
                 <Table.Cell className="whitespace-nowrap tabular-nums">{fmt(a.tokens)}</Table.Cell>
+                <Table.Cell className="whitespace-nowrap">
+                  {linkEntrega(base, a)
+                    ? <Button href={linkEntrega(base, a)!} color="link-color" size="sm" aria-label={`Ver entrega de ${a.nome}`}>Ver entrega</Button>
+                    : <span className="text-quaternary">Sem entrega</span>}
+                </Table.Cell>
               </Table.Row>
             )}
           </Table.Body>
@@ -222,14 +240,9 @@ function TabelaAlunos({ alunos }: { alunos: AlunoPainel[] }) {
   );
 }
 
-function Conteudo({ p }: { p: PainelTurma }) {
+function Conteudo({ p, base }: { p: PainelTurma; base: string }) {
   const ajuda = p.alunos.filter((a) => a.situacao === 'precisa_ajuda');
-  const dias = p.atribuicao ? diasAte(p.atribuicao.prazo) : null;
-  const apoioPrazo = !p.atribuicao ? 'nenhum desafio atribuído'
-    : dias == null ? `prazo em ${dataHora(p.atribuicao.prazo)}`
-    : dias < 0 ? 'o prazo já terminou'
-    : dias === 0 ? 'o prazo termina hoje'
-    : `faltam ${dias} ${dias === 1 ? 'dia' : 'dias'} para o prazo`;
+  const apoioPrazo = !p.atribuicao ? 'nenhum desafio atribuído' : (textoPrazo(p.atribuicao.prazo) ?? `prazo em ${dataHora(p.atribuicao.prazo)}`);
 
   return (
     <>
@@ -242,11 +255,11 @@ function Conteudo({ p }: { p: PainelTurma }) {
       <Dimensoes p={p} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <PrecisamAjuda alunos={ajuda} />
+        <PrecisamAjuda alunos={ajuda} base={base} />
         <OndeErra erros={p.erros} />
       </div>
 
-      <TabelaAlunos alunos={p.alunos} />
+      <TabelaAlunos alunos={p.alunos} base={base} />
     </>
   );
 }
@@ -322,7 +335,7 @@ export default function Painel({ somenteLeitura = false }: { somenteLeitura?: bo
 
       {painel.carregando && <CarregandoPainel />}
       {painel.erro && <ErroBloco mensagem={painel.erro} onTentar={painel.recarregar} titulo="Não foi possível carregar o painel" />}
-      {p && <Conteudo p={p} />}
+      {p && <Conteudo p={p} base={somenteLeitura ? '/monitor' : '/professor'} />}
     </div>
   );
 }

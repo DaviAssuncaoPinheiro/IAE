@@ -140,6 +140,13 @@ export default function Atribuir() {
   const desafio = disponiveis.find((d) => d.id === desafioId) ?? null;
   const prazo = prazoData(data, hora);
   const prazoInvalido = !prazo || prazo.getTime() <= Date.now();
+  const hoje = emDias(0);
+  const erroData = !/^\d{4}-\d{2}-\d{2}$/.test(data) ? 'Escolha uma data de entrega.'
+    : data < hoje ? 'Essa data já passou. Escolha uma data a partir de hoje.'
+    : null;
+  const erroHora = !erroData && prazoInvalido
+    ? (/^\d{2}:\d{2}$/.test(hora) ? 'Esse horário de hoje já passou. Escolha um horário mais tarde ou outro dia.' : 'Escolha um horário.')
+    : null;
   const jaAtribuidos = new Set((atribuicoes.dados ?? []).map((a) => a.desafioId));
   const jaAtribuido = !!desafioId && jaAtribuidos.has(desafioId);
   const pronto = !!turma && !!desafio && !prazoInvalido && !jaAtribuido && !atribuicoes.carregando;
@@ -162,7 +169,7 @@ export default function Atribuir() {
   };
 
   const cabecalho = (
-    <PageHeader eyebrow="Atribuição" title="Atribuir desafio" description="Escolha a turma, o desafio e o prazo. Os estudantes são avisados na hora." />
+    <PageHeader eyebrow="Atribuição" title="Atribuir desafio" description="Escolha a turma, o desafio e o prazo. O desafio aparece na hora na tela de início dos estudantes da turma." />
   );
 
   if (turmas.carregando || desafios.carregando) {
@@ -195,7 +202,9 @@ export default function Atribuir() {
           <h2 id="sucesso-h" className="mt-4 text-display-xs font-bold text-primary">Desafio atribuído</h2>
           <p className="mt-2 max-w-lg text-md text-tertiary">
             {a.desafioTitulo} foi para a turma {a.turmaNome}.{' '}
-            {estudantes > 0 ? `${estudantes} ${estudantes === 1 ? 'estudante foi avisado' : 'estudantes foram avisados'}.` : 'Quem entrar na turma depois também recebe.'}
+            {estudantes > 0
+              ? `Ele já aparece na tela de início ${estudantes === 1 ? 'do estudante da turma' : `dos ${estudantes} estudantes da turma`}. Quem entrar depois também vê.`
+              : 'Ele aparece na tela de início de quem entrar na turma.'}
           </p>
           <p className="mt-1 text-md text-secondary">Prazo: {dataHora(a.prazo)} · dicas até o nível {a.nivelMaximoDica}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -243,30 +252,31 @@ export default function Atribuir() {
                 <input
                   type="date"
                   min={min}
-                  className={cx('w-full rounded-lg bg-primary px-3.5 py-2.5 text-md text-primary shadow-xs ring-1 ring-primary outline-none ring-inset focus:ring-2 focus:ring-brand', prazoInvalido && 'ring-2 ring-error')}
+                  className={cx('w-full rounded-lg bg-primary px-3.5 py-2.5 text-md text-primary shadow-xs ring-1 ring-primary outline-none ring-inset focus:ring-2 focus:ring-brand', erroData && 'ring-2 ring-error')}
                   value={data}
                   onChange={(e) => setData(e.target.value)}
-                  aria-invalid={prazoInvalido}
-                  aria-describedby="prazo-ajuda"
+                  aria-invalid={!!erroData}
+                  aria-describedby={erroData ? 'data-erro prazo-ajuda' : 'prazo-ajuda'}
                   required
                 />
+                {erroData && <span id="data-erro" role="alert" className="text-sm font-medium text-error-primary">{erroData}</span>}
               </label>
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-secondary">Horário</span>
                 <input
                   type="time"
-                  className="w-full rounded-lg bg-primary px-3.5 py-2.5 text-md text-primary shadow-xs ring-1 ring-primary outline-none ring-inset focus:ring-2 focus:ring-brand"
+                  className={cx('w-full rounded-lg bg-primary px-3.5 py-2.5 text-md text-primary shadow-xs ring-1 ring-primary outline-none ring-inset focus:ring-2 focus:ring-brand', erroHora && 'ring-2 ring-error')}
                   value={hora}
                   onChange={(e) => setHora(e.target.value)}
-                  aria-describedby="prazo-ajuda"
+                  aria-invalid={!!erroHora}
+                  aria-describedby={erroHora ? 'hora-erro prazo-ajuda' : 'prazo-ajuda'}
                   required
                 />
               </label>
+              {erroHora && <p id="hora-erro" role="alert" className="text-sm font-medium text-error-primary sm:col-span-2">{erroHora}</p>}
             </div>
             <div id="prazo-ajuda" className="mt-3 flex flex-wrap items-center gap-2">
-              {prazoInvalido
-                ? <p className="mr-1 w-full text-sm font-medium text-error-primary sm:w-auto" role="alert">Escolha uma data e um horário no futuro.</p>
-                : <span className="mr-1 text-sm text-tertiary">Atalhos:</span>}
+              <span className="mr-1 text-sm text-tertiary">Atalhos:</span>
               {[7, 14, 21].map((d) => {
                 const alvo = emDias(d);
                 return (
@@ -316,7 +326,7 @@ export default function Atribuir() {
                     {turma?.nome ?? 'Escolha a turma'}
                     {turma && (
                       <span className="block font-normal text-tertiary">
-                        {turma.estudantes === 0 ? 'Nenhum estudante ainda' : `${turma.estudantes} ${turma.estudantes === 1 ? 'estudante será avisado' : 'estudantes serão avisados'}`}
+                        {turma.estudantes === 0 ? 'Nenhum estudante ainda' : `Aparece no início de ${turma.estudantes} ${turma.estudantes === 1 ? 'estudante' : 'estudantes'}`}
                       </span>
                     )}
                   </dd>

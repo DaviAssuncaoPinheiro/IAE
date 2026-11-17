@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Calendar, CheckCircle } from '@untitledui/icons';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowRight, Calendar, CheckCircle, UsersPlus } from '@untitledui/icons';
 import type { InicioEstudante as DadosInicio } from '@shared/contrato';
 import { Button } from '@/components/base/buttons/button';
+import { Input } from '@/components/base/input/input';
 import { Badge, BadgeWithIcon } from '@/components/base/badges/badges';
 import { ProgressBar, ProgressBarBase } from '@/components/base/progress-indicators/progress-indicators';
 import { Accordion, Card, PageHeader } from '@/components/app/ui';
@@ -86,10 +87,55 @@ function CartaoUso({ uso }: { uso: DadosInicio['uso'] }) {
   );
 }
 
+function CartaoEntrarTurma({ onEntrou }: { onEntrou: () => void }) {
+  const { aviso } = useSessao();
+  const [codigo, setCodigo] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState('');
+
+  const entrar = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!codigo.trim()) { setErro('Digite o código que o professor passou.'); return; }
+    setEnviando(true);
+    setErro('');
+    try {
+      const r = await api.turmas.entrar(codigo.trim());
+      setCodigo('');
+      aviso(`Você entrou na turma ${r.turmaNome}.`);
+      onEntrou();
+    } catch (err) {
+      setErro(err instanceof ApiErro ? err.message : 'Não foi possível entrar na turma.');
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  return (
+    <Card as="section" aria-labelledby="entrar-turma-h" className="p-6">
+      <h2 id="entrar-turma-h" className="text-md font-bold text-primary">Entrar em outra turma</h2>
+      <p className="mt-1 text-sm text-tertiary">Use o código de convite que o professor passou. Os desafios da turma aparecem aqui.</p>
+      <form onSubmit={entrar} noValidate className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start">
+        <Input
+          label="Código de convite"
+          placeholder="Ex.: ABC-1234"
+          value={codigo}
+          onChange={(v) => { setCodigo(v.toUpperCase()); setErro(''); }}
+          isInvalid={!!erro}
+          hint={erro || undefined}
+          className="sm:max-w-60"
+          autoComplete="off"
+        />
+        <Button type="submit" color="secondary" size="md" iconLeading={UsersPlus} isLoading={enviando} showTextWhileLoading className="sm:mt-6">Entrar na turma</Button>
+      </form>
+    </Card>
+  );
+}
+
 export default function InicioEstudante() {
   const { usuario, setUso } = useSessao();
   const [dados, setDados] = useState<DadosInicio | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [recarga, setRecarga] = useState(0);
 
   useEffect(() => {
     let vivo = true;
@@ -97,7 +143,7 @@ export default function InicioEstudante() {
       .then((d) => { if (!vivo) return; setDados(d); setUso(d.uso); })
       .catch((e) => { if (vivo) setErro(e instanceof ApiErro ? e.message : 'Não foi possível carregar o início.'); });
     return () => { vivo = false; };
-  }, [setUso]);
+  }, [setUso, recarga]);
 
   const primeiroNome = (dados?.usuario.nome ?? usuario?.nome ?? '').split(' ')[0];
 
@@ -166,6 +212,8 @@ export default function InicioEstudante() {
         )}
         <CartaoUso uso={dados.uso} />
       </div>
+
+      <CartaoEntrarTurma onEntrou={() => setRecarga((n) => n + 1)} />
 
       <div className="flex flex-col gap-3">
         <Accordion title="Todas as trilhas" meta={`${dados.trilhas.length} trilhas`}>

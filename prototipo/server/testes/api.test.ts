@@ -209,3 +209,33 @@ test('reiniciar a demonstração exige login e endereço malformado não derruba
   assert.equal((await chamar('', 'POST', '/demo/reiniciar')).status, 401);
   assert.equal((await chamar('', 'GET', '/entregas/%E0%A4%A')).status, 404);
 });
+
+test('cota: teto da turma esgotado tem mensagem própria', async () => {
+  const c = await entrar('fernanda.carvalho@aluno.agentlab.edu.br', 'estudante');
+  const e = um<{ id: string }>(db, "SELECT id FROM entrega WHERE estudante_id = 'u-fernanda-carvalho'")!;
+  const usado = (await chamar(c, 'GET', '/estudante/uso')).corpo.usadoTurma;
+  const original = um<{ t: number }>(db, "SELECT teto_turma AS t FROM cota WHERE turma_id = 'es-a' ORDER BY periodo DESC LIMIT 1")!.t;
+  exec(db, "UPDATE cota SET teto_turma = ? WHERE turma_id = 'es-a'", usado + 10);
+  const bloqueado = await chamar(c, 'POST', `/entregas/${e.id}/executar`, { casoTesteId: 'aceite-c1-json_valido' });
+  assert.equal(bloqueado.status, 429);
+  assert.equal(bloqueado.corpo.erro, 'O limite de uso da IA da turma acabou. Fale com o professor.');
+  exec(db, "UPDATE cota SET teto_turma = ? WHERE turma_id = 'es-a'", original);
+});
+
+test('estudante entra em outra turma pelo código de convite', async () => {
+  const c = await entrar(LUCAS, 'estudante');
+  assert.equal((await chamar(c, 'POST', '/turmas/entrar', { codigo: 'XXX-0000' })).status, 400);
+  const ok = await chamar(c, 'POST', '/turmas/entrar', { codigo: ' pi2-m4xa ' });
+  assert.equal(ok.status, 200);
+  assert.deepEqual(ok.corpo, { turmaId: 'pi-2', turmaNome: 'Projeto Integrador II' });
+  assert.equal((await chamar(c, 'POST', '/turmas/entrar', { codigo: 'PI2-M4XA' })).status, 409);
+  const inicio = await chamar(c, 'GET', '/estudante/inicio');
+  assert.ok(inicio.corpo.atribuicoes.some((a: any) => a.turmaId === 'pi-2'));
+  assert.equal(inicio.corpo.usuario.turmaId, 'es-a');
+  const prof = await entrar('marcia.lopes@agentlab.edu.br', 'professor');
+  assert.equal((await chamar(prof, 'POST', '/turmas/entrar', { codigo: 'PI2-M4XA' })).status, 403);
+  const painel = await chamar(prof, 'GET', '/turmas/es-a/painel');
+  const comEntrega = painel.corpo.alunos.find((a: any) => a.entregaId);
+  assert.ok(comEntrega);
+  assert.equal((await chamar(prof, 'GET', `/entregas/${comEntrega.entregaId}`)).status, 200);
+});

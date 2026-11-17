@@ -203,8 +203,8 @@ export default function Turmas() {
   };
 
   const descricao = turmas.dados
-    ? `${lista.length} ${lista.length === 1 ? 'turma' : 'turmas'} e ${total} ${total === 1 ? 'estudante' : 'estudantes'}. Compartilhe o código de convite para os estudantes entrarem.`
-    : 'Compartilhe o código de convite para os estudantes entrarem.';
+    ? `${lista.length} ${lista.length === 1 ? 'turma' : 'turmas'} e ${total} ${total === 1 ? 'estudante' : 'estudantes'}. Compartilhe o código de convite: o estudante digita o código na tela de início e entra na turma.`
+    : 'Compartilhe o código de convite: o estudante digita o código na tela de início e entra na turma.';
 
   return (
     <div className="flex flex-col gap-8">

@@ -19,6 +19,7 @@ import Turmas from './pages/professor/Turmas';
 import Atribuir from './pages/professor/Atribuir';
 import Painel from './pages/professor/Painel';
 import Cota from './pages/professor/Cota';
+import EntregaAluno from './pages/professor/EntregaAluno';
 
 function Carregando() {
   return <div className="grid min-h-dvh place-items-center bg-secondary text-tertiary" role="status">Carregando…</div>;
@@ -66,10 +67,12 @@ export default function App() {
                 <Route path="atribuir" element={<Atribuir />} />
                 <Route path="painel" element={<Painel />} />
                 <Route path="cota" element={<Cota />} />
+                <Route path="entrega/:entregaId" element={<EntregaAluno />} />
               </Route>
               <Route path="/monitor" element={<Area perfil="monitor" />}>
                 <Route index element={<Navigate to="painel" replace />} />
                 <Route path="painel" element={<Painel somenteLeitura />} />
+                <Route path="entrega/:entregaId" element={<EntregaAluno />} />
               </Route>
               <Route path="*" element={<Raiz />} />
             </Routes>
