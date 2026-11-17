@@ -99,7 +99,7 @@ export function responderTutor(foco: Foco, entrada: { pedirDica: boolean; mensag
     const nivel = nivelUsado + 1;
     if (nivel > nivelMaximo) {
       return {
-        texto: 'Você já usou todas as dicas liberadas para este ponto. Converse com o monitor ou com o professor da turma e leve o rastro e o que você já tentou.',
+        texto: 'Você já usou as dicas liberadas. Leve a dúvida para a aula ou para a monitoria, com o rastro e o que você já tentou.',
         nivel: null,
         recusa: false,
         cobrar: false,
@@ -117,9 +117,17 @@ export function responderTutor(foco: Foco, entrada: { pedirDica: boolean; mensag
     };
   }
   const conceito = CONCEITOS.find(([re]) => re.test(msg));
-  const abertura = conceito ? `${conceito[1]} ` : 'Boa pergunta. ';
+  // Perguntas livres não repetem sempre a mesma frase: a pergunta orientadora varia conforme a mensagem.
+  const perguntas = [
+    def.dicas[0],
+    'Qual critério da sua especificação esse caso está testando? O resultado bate com o que você escreveu?',
+    'No rastro, qual é o primeiro passo marcado em amarelo ou vermelho? O que entrou e o que saiu dele?',
+    'Se você pudesse mudar só um bloco agora, qual seria? O que você espera ver de diferente na próxima rodada?',
+  ];
+  const indice = [...msg].reduce((soma, c) => soma + c.charCodeAt(0), 0) % perguntas.length;
+  const abertura = conceito ? `${conceito[1]} ` : '';
   return {
-    texto: `${abertura}Antes de seguir, pense comigo: ${def.dicas[0]}`,
+    texto: `${abertura}Pense comigo: ${perguntas[indice]}`,
     nivel: null,
     recusa: false,
     cobrar: true,

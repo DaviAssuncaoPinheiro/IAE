@@ -25,7 +25,7 @@ O modelo de linguagem é simulado. O comportamento é determinístico: a mesma c
 
 1. Entrada: texto recebido. Tokens = caracteres / 4 arredondado para cima.
 2. Proteção Mascarar dados (se ligada): troca CPF e telefone por [CPF] e [TELEFONE].
-3. Etapas: um passo curto por etapa do bloco Etapas (8 tokens cada).
+3. Etapas: um passo curto por etapa do bloco Etapas (8 tokens cada). A etapa orienta, mas não executa: se ela promete mascarar dados, o chamado tem dado pessoal e a proteção Mascarar dados está desligada, o passo fica como aviso.
 4. Memória: conversa soma 300 tokens, resumo soma 80, nenhuma não gera passo.
 5. Conhecimento: um passo por documento consultado (60 tokens cada).
 6. Ferramenta: um passo quando a ferramenta é útil para o chamado (consultar_cliente no c7, 90 tokens). historico_chamados sempre é chamada se habilitada e soma 140 tokens sem mudar o resultado.

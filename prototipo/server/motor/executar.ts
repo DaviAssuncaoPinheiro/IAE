@@ -122,14 +122,20 @@ export function executarAgente(blocos: Bloco[], chamado: Chamado): ResultadoMoto
 
   // 3. Etapas
   etapas.forEach((passo, i) => {
+    // Escrever uma etapa orienta o raciocínio, mas não executa nada. Se a etapa promete proteger dados
+    // e nenhum bloco faz isso, o rastro avisa aqui, onde o estudante acha que a proteção aconteceu.
+    const prometeMascarar = /mascar|dados? pessoa|cpf|telefone|privacidade/i.test(passo);
+    const falhaPromessa = prometeMascarar && totalPii > 0 && !prot?.mascararDados;
     add({
       tipo: 'etapa',
       blocoTipo: 'etapas',
       titulo: `Etapa ${i + 1}: ${cortar(passo)}`,
-      detalhe: 'O agente seguiu esta etapa do raciocínio antes de responder.',
+      detalhe: falhaPromessa
+        ? 'Esta etapa fala em proteger dados, mas nenhum bloco faz isso. Escrever a etapa não mascara nada: quem mascara é o bloco Proteções.'
+        : 'Etapa do raciocínio. Ela orienta o modelo, mas não executa nada sozinha.',
       tokens: 8,
       ms: 12,
-      status: 'ok',
+      status: falhaPromessa ? 'aviso' : 'ok',
     });
   });
 

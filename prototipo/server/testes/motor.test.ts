@@ -15,7 +15,7 @@ let n = 0;
 const gerarId = () => `exe_${++n}`;
 
 const AGENTE_BOM: Bloco[] = [
-  { id: 'i', tipo: 'instrucoes', config: { papel: 'Triagem', formatoSaida: 'json', exemplos: 2, textoExtra: '' } },
+  { id: 'i', tipo: 'instrucoes', config: { papel: 'Triagem de chamados de suporte', formatoSaida: 'json', exemplos: 2, textoExtra: '' } },
   { id: 'm', tipo: 'modelo', config: { modelo: 'medio', temperatura: 0, maxTokens: 600 } },
   {
     id: 'p',
@@ -163,7 +163,7 @@ test('validação do agente: erros e avisos', () => {
   const avisos = inicial.problemas.map((p) => p.blocoTipo);
   assert.deepEqual(avisos, ['instrucoes', 'protecoes', 'modelo']);
   const vazio = validarAgente(normalizarBlocos([{ tipo: 'instrucoes' }, { tipo: 'modelo', config: { temperatura: 0 } }, { tipo: 'protecoes' }, { tipo: 'ferramentas' }, { tipo: 'conhecimento' }, { tipo: 'etapas' }]), null);
-  assert.deepEqual(vazio.problemas.map((p) => p.blocoTipo), ['ferramentas', 'conhecimento', 'etapas']);
+  assert.deepEqual(vazio.problemas.map((p) => p.blocoTipo), ['ferramentas', 'conhecimento', 'etapas', 'instrucoes']);
   assert.deepEqual(validarAgente(AGENTE_BOM, esp).problemas, []);
 });
 
@@ -201,4 +201,17 @@ test('textos para o estudante não usam travessão nem meia-risca', () => {
   const r = rodarBanca(blocosIniciais(['Ler', 'Classificar']), casos, ORCAMENTO_BANCA, gerarId);
   const tudo = JSON.stringify([casos, r]);
   assert.ok(!/[\u2013\u2014]/.test(tudo));
+});
+
+test('etapa que promete mascarar dados sem o bloco Proteções aparece como aviso no rastro', () => {
+  const blocos = normalizarBlocos([
+    { tipo: 'instrucoes', config: { papel: 'Triagem de chamados de suporte', formatoSaida: 'json', exemplos: 2 } },
+    { tipo: 'modelo', config: { temperatura: 0 } },
+    { tipo: 'etapas', config: { passos: ['Mascarar dados pessoais.', 'Classificar.'] } },
+  ]);
+  const r = executarAgente(blocos, chamadoPorId('c2'));
+  const etapa = r.passos.find((p) => p.tipo === 'etapa');
+  assert.equal(etapa?.status, 'aviso');
+  const semPii = executarAgente(blocos, chamadoPorId("c1")).passos.find((p) => p.tipo === 'etapa');
+  assert.equal(semPii?.status, 'ok');
 });

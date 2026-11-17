@@ -37,6 +37,11 @@ export function validarAgente(blocos: Bloco[], especificacao: Especificacao | nu
   }
   if (cfg.etapas && cfg.etapas.passos.filter((p) => p.trim()).length === 0) {
     problemas.push({ blocoTipo: 'etapas', gravidade: 'aviso', texto: 'O bloco Etapas está vazio. Escreva os passos do raciocínio do agente.' });
+  } else if (cfg.etapas && cfg.etapas.passos.some((p) => !p.trim())) {
+    problemas.push({ blocoTipo: 'etapas', gravidade: 'aviso', texto: 'Há etapas em branco. Escreva cada passo ou apague os vazios.' });
+  }
+  if (cfg.instrucoes && cfg.instrucoes.papel.trim().length < 10) {
+    problemas.push({ blocoTipo: 'instrucoes', gravidade: 'aviso', texto: 'O papel do agente está vazio ou curto demais. Diga quem ele é e o que deve entregar.' });
   }
 
   return { podeRodar: !problemas.some((p) => p.gravidade === 'erro'), problemas };

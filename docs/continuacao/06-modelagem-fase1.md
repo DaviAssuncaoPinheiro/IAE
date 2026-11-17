@@ -52,7 +52,7 @@ Os requisitos não funcionais RNF01 a RNF10 permanecem como na documentação AP
 | Ator | Estudante |
 | Objetivo | Construir e customizar o próprio agente a partir de blocos |
 | Pré-condições | Especificação enviada |
-| Fluxo principal | (1) O sistema exibe o quadro com o agente inicial e a paleta de blocos. (2) O estudante adiciona, ordena e remove blocos. (3) O estudante configura cada bloco no painel lateral. (4) O sistema salva uma nova versão a cada mudança. (5) O sistema revisa o agente e lista erros e avisos. (6) O estudante segue para a execução. |
+| Fluxo principal | (1) O sistema exibe o quadro com o agente inicial e a paleta de blocos. (2) O estudante adiciona, ordena e remove blocos. (3) O estudante configura cada bloco no painel lateral. (4) O sistema salva cada mudança automaticamente. Mudanças feitas em sequência ficam na mesma versão; uma versão nova é criada quando a anterior já foi rodada. (5) O sistema revisa o agente e lista erros e avisos. (6) O estudante segue para a execução. |
 | Fluxos alternativos | 5a. Com erro na revisão, a execução fica bloqueada. 3a. O estudante pode ver o agente equivalente em código. |
 | Pós-condições | Versão do agente registrada |
 | Requisitos | RF18, RNF08 |
