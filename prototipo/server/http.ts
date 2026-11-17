@@ -131,9 +131,13 @@ export class Roteador {
       existe = true;
       if (r.metodo !== metodo) continue;
       const params: Record<string, string> = {};
-      r.nomes.forEach((n, i) => {
-        params[n] = decodeURIComponent(m[i + 1]);
-      });
+      try {
+        r.nomes.forEach((n, i) => {
+          params[n] = decodeURIComponent(m[i + 1]);
+        });
+      } catch {
+        return null; // endereço com codificação inválida: trata como não encontrado
+      }
       return { fn: r.fn, params };
     }
     return existe ? 'metodo' : null;

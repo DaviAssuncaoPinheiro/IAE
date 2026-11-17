@@ -92,7 +92,7 @@ test('estudante não lê a entrega de outro; monitor não altera cota nem cria t
   assert.equal(put.corpo.codigo, 'proibido');
   assert.equal((await chamar(monitor, 'GET', '/turmas/es-a/cota')).status, 403);
   assert.equal((await chamar(monitor, 'POST', '/turmas', { nome: 'Nova', disciplina: 'Algo', semestre: '2027.1', turno: 'tarde' })).status, 403);
-  assert.equal((await chamar(monitor, 'POST', '/atribuicoes', { turmaId: 'es-a', desafioId: 'triagem-chamados', prazo: '2026-12-20T23:59:00', nivelMaximoDica: 2 })).status, 403);
+  assert.equal((await chamar(monitor, 'POST', '/atribuicoes', { turmaId: 'es-a', desafioId: 'triagem-chamados', prazo: '2026-12-21T02:59:00.000Z', nivelMaximoDica: 2 })).status, 403);
   const painel = await chamar(monitor, 'GET', '/turmas/es-a/painel');
   assert.equal(painel.status, 200);
   assert.equal((await chamar(monitor, 'GET', '/turmas/pi-2/painel')).status, 403);
@@ -189,9 +189,9 @@ test('professor: turma nova, atribuição e painel atualizado na hora', async ()
   assert.equal(t.status, 200);
   assert.equal((await chamar(p, 'POST', '/turmas', { nome: 'Tópicos em IA', disciplina: 'Tópicos Especiais', semestre: '2027.1', turno: 'tarde' })).status, 400);
   assert.equal((await chamar(p, 'POST', '/turmas', { nome: 'Outra', disciplina: 'Tópicos', semestre: '2027', turno: 'tarde' })).status, 400);
-  const a = await chamar(p, 'POST', '/atribuicoes', { turmaId: t.corpo.id, desafioId: 'triagem-chamados', prazo: '2026-12-20T23:59:00', nivelMaximoDica: 2 });
+  const a = await chamar(p, 'POST', '/atribuicoes', { turmaId: t.corpo.id, desafioId: 'triagem-chamados', prazo: '2026-12-21T02:59:00.000Z', nivelMaximoDica: 2 });
   assert.equal(a.status, 200);
-  const dup = await chamar(p, 'POST', '/atribuicoes', { turmaId: t.corpo.id, desafioId: 'triagem-chamados', prazo: '2026-12-20T23:59:00', nivelMaximoDica: 2 });
+  const dup = await chamar(p, 'POST', '/atribuicoes', { turmaId: t.corpo.id, desafioId: 'triagem-chamados', prazo: '2026-12-21T02:59:00.000Z', nivelMaximoDica: 2 });
   assert.equal(dup.status, 409);
   assert.equal(dup.corpo.erro, 'Este desafio já foi atribuído a esta turma.');
   const painel = await chamar(p, 'GET', `/turmas/${t.corpo.id}/painel`);
@@ -203,4 +203,9 @@ test('professor: turma nova, atribuição e painel atualizado na hora', async ()
   const cota = await chamar(p, 'GET', '/turmas/es-a/cota');
   assert.match(cota.corpo.periodo, /^\d{4}-\d{2}$/);
   assert.match(cota.corpo.usoPorDia[0].dia, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('reiniciar a demonstração exige login e endereço malformado não derruba o servidor', async () => {
+  assert.equal((await chamar('', 'POST', '/demo/reiniciar')).status, 401);
+  assert.equal((await chamar('', 'GET', '/entregas/%E0%A4%A')).status, 404);
 });

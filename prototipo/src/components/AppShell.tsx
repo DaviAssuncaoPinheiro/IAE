@@ -118,7 +118,14 @@ function CartaoUsoIA() {
 }
 
 function Salvamento() {
-  const { salvando, salvoEm } = useSessao();
+  const { salvando, salvoEm, erroSalvar } = useSessao();
+  if (erroSalvar && !salvando) {
+    return (
+      <span className="text-xs font-semibold text-error-primary" role="alert" title={erroSalvar}>
+        Não salvo. {erroSalvar}
+      </span>
+    );
+  }
   return (
     <span className="text-xs text-tertiary" aria-live="polite">
       {salvando ? 'Salvando…' : salvoEm ? `Salvo às ${salvoEm}` : ''}

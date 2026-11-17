@@ -21,7 +21,7 @@ const reduzido = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').m
 const estreito = () => window.matchMedia?.('(max-width: 1023px)').matches;
 
 export default function Montagem() {
-  const { entrega, salvarDepois } = useEntrega();
+  const { entrega, salvarDepois, salvarAgora } = useEntrega();
   const { aviso } = useSessao();
   const navegar = useNavigate();
   const { atribuicaoId } = useParams();
@@ -34,7 +34,6 @@ export default function Montagem() {
   const [validando, setValidando] = useState(false);
   const [verCodigo, setVerCodigo] = useState(false);
   const [destaque, setDestaque] = useState<IdBloco | null>(null);
-  const sujo = useRef(false);
   const painel = useRef<HTMLDivElement>(null);
 
   const revalidar = useCallback(async () => {
@@ -58,10 +57,8 @@ export default function Montagem() {
   }, [destaque]);
 
   const salvar = (n: string, bs: Bloco[], atraso?: number) => {
-    sujo.current = true;
     salvarDepois('agente', async () => {
       const e = await api.entregas.salvarAgente(entrega.id, { nome: n.trim() || 'Meu agente', blocos: bs });
-      sujo.current = false;
       void revalidar();
       return e;
     }, atraso);
@@ -120,8 +117,8 @@ export default function Montagem() {
   };
 
   const temErro = validacao ? !validacao.podeRodar : false;
-  const rodar = () => {
-    if (sujo.current) salvar(nome, blocos, 0);
+  const rodar = async () => {
+    await salvarAgora();
     navegar(`/estudante/desafio/${atribuicaoId}/execucao`);
   };
 

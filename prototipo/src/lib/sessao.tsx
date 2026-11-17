@@ -26,7 +26,11 @@ interface Ctx {
   /** Hora do último salvamento no servidor ("21:48"), para o indicador da barra lateral. */
   salvoEm: string | null;
   salvando: boolean;
-  marcarSalvando: (s: boolean) => void;
+  /** true: salvando. false: salvo agora. false com erro: o salvamento falhou e o erro fica visível. */
+  marcarSalvando: (s: boolean, erro?: string) => void;
+  /** Mensagem quando o último salvamento falhou ("Não salvo"). */
+  erroSalvar: string | null;
+  setErroSalvar: (m: string | null) => void;
   aviso: (texto: string) => void;
 }
 
@@ -40,6 +44,7 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
   const [uso, setUso] = useState<UsoIA | null>(null);
   const [salvoEm, setSalvoEm] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
+  const [erroSalvar, setErroSalvar] = useState<string | null>(null);
 
   useEffect(() => {
     api.auth.eu().then(setUsuario).catch(() => setUsuario(null)).finally(() => setCarregando(false));
@@ -74,16 +79,19 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
     setUso(null);
   }, []);
 
-  const marcarSalvando = useCallback((s: boolean) => {
+  const marcarSalvando = useCallback((s: boolean, erro?: string) => {
     setSalvando(s);
-    if (!s) setSalvoEm(hora());
+    if (s) return;
+    if (erro) { setErroSalvar(erro); return; }
+    setSalvoEm(hora());
+    setErroSalvar(null);
   }, []);
 
   const aviso = useCallback((texto: string) => { toast(texto); }, []);
 
   const valor = useMemo(
-    () => ({ usuario, carregando, entrar, sair, trocarPerfil, reiniciar, uso, setUso, salvoEm, salvando, marcarSalvando, aviso }),
-    [usuario, carregando, entrar, sair, trocarPerfil, reiniciar, uso, salvoEm, salvando, marcarSalvando, aviso],
+    () => ({ usuario, carregando, entrar, sair, trocarPerfil, reiniciar, uso, setUso, salvoEm, salvando, marcarSalvando, erroSalvar, setErroSalvar, aviso }),
+    [usuario, carregando, entrar, sair, trocarPerfil, reiniciar, uso, salvoEm, salvando, marcarSalvando, erroSalvar, aviso],
   );
   return <SessaoContext.Provider value={valor}>{children}</SessaoContext.Provider>;
 }

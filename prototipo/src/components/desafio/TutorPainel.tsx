@@ -53,7 +53,7 @@ function Bolha({ m }: { m: MensagemTutor }) {
  * ou de um painel deslizante: ocupa toda a altura que receber.
  */
 export default function TutorPainel({ etapa, className }: { etapa: EtapaDesafio; className?: string }) {
-  const { entrega } = useEntrega();
+  const { entrega, recarregar } = useEntrega();
   const { setUso } = useSessao();
   const [estado, setEstado] = useState<TutorEstado | null>(null);
   const [falhaCarga, setFalhaCarga] = useState<string | null>(null);
@@ -62,14 +62,15 @@ export default function TutorPainel({ etapa, className }: { etapa: EtapaDesafio;
   const [pendente, setPendente] = useState<string | null>(null);
   const [esperando, setEsperando] = useState(false);
   const lista = useRef<HTMLDivElement>(null);
+  const campo = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     let vivo = true;
-    api.entregas.tutor(entrega.id)
+    api.entregas.tutor(entrega.id, etapa)
       .then((e) => { if (vivo) setEstado(e); })
       .catch((e) => { if (vivo) setFalhaCarga(e instanceof ApiErro ? e.message : 'Não foi possível abrir o tutor.'); });
     return () => { vivo = false; };
-  }, [entrega.id]);
+  }, [entrega.id, etapa]);
 
   useEffect(() => {
     const el = lista.current;
@@ -83,6 +84,8 @@ export default function TutorPainel({ etapa, className }: { etapa: EtapaDesafio;
       const r = await api.entregas.perguntarTutor(entrega.id, entrada);
       setEstado(r.estado);
       setUso(r.uso);
+      // cada dica vira sugestão no diário: atualiza a entrega para o diário não ficar desatualizado
+      if (entrada.pedirDica) void recarregar();
       return true;
     } catch (e) {
       const cota = e instanceof ApiErro && (e.codigo === 'cota_esgotada' || e.status === 429);
@@ -94,7 +97,8 @@ export default function TutorPainel({ etapa, className }: { etapa: EtapaDesafio;
     }
   };
 
-  const pedirDica = () => { if (!esperando) void chamar({ pedirDica: true, etapa }); };
+  // Depois da dica o foco volta para o campo, para o teclado (Esc, Tab) continuar funcionando no painel.
+  const pedirDica = () => { if (!esperando) void chamar({ pedirDica: true, etapa }).then(() => campo.current?.focus()); };
 
   const enviar = async (ev?: FormEvent) => {
     ev?.preventDefault();
@@ -194,6 +198,7 @@ export default function TutorPainel({ etapa, className }: { etapa: EtapaDesafio;
         <form onSubmit={enviar} className="flex items-end gap-2 rounded-2xl bg-primary p-1 pl-3.5 shadow-xs ring-1 ring-primary focus-within:ring-2 focus-within:ring-brand">
           <label htmlFor={`pergunta-${etapa}`} className="sr-only">Escreva para o tutor</label>
           <textarea
+            ref={campo}
             id={`pergunta-${etapa}`}
             rows={1}
             className="block max-h-32 min-h-8 flex-1 resize-none self-center bg-transparent py-1 text-sm text-primary outline-none placeholder:text-placeholder"

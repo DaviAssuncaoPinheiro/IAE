@@ -53,7 +53,7 @@ function Comparacao({ caso, execucao }: { caso: CasoTeste | undefined; execucao:
 }
 
 export default function Execucao() {
-  const { entrega, setEntrega } = useEntrega();
+  const { entrega, setEntrega, salvarAgora } = useEntrega();
   const { setUso, aviso } = useSessao();
   const navegar = useNavigate();
   const { atribuicaoId } = useParams();
@@ -78,10 +78,11 @@ export default function Execucao() {
     setRodando(true);
     setErro(null);
     try {
+      await salvarAgora();
       const r = await api.entregas.executar(entrega.id, escolha === LIVRE ? { entradaLivre: textoLivre.trim() } : { casoTesteId: escolha });
       setExecucao(r.execucao);
       setUso(r.uso);
-      setEntrega({ ...entrega, ultimaExecucao: r.execucao });
+      setEntrega((anterior) => ({ ...anterior, ultimaExecucao: r.execucao }));
       if (window.matchMedia?.('(max-width: 1023px)').matches) {
         window.requestAnimationFrame(() => resultado.current?.scrollIntoView({ behavior: reduzido() ? 'auto' : 'smooth', block: 'start' }));
       }

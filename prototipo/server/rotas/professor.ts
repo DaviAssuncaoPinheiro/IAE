@@ -63,7 +63,7 @@ export function rotasProfessor(r: Roteador): void {
     if (!desafio.disponivel) throw erros.invalido('Este desafio ainda não está disponível.');
     const prazo = typeof o.prazo === 'string' ? o.prazo.trim() : '';
     const prazoData = new Date(prazo);
-    if (!prazo || Number.isNaN(prazoData.getTime())) throw erros.invalido('Informe um prazo válido.');
+    if (!prazo || Number.isNaN(prazoData.getTime()) || !/(Z|[+-]\d{2}:?\d{2})$/.test(prazo)) throw erros.invalido('Informe um prazo válido, com fuso horário.');
     if (prazoData.getTime() <= agora().getTime()) throw erros.invalido('Escolha um prazo no futuro.');
     const nivel = o.nivelMaximoDica;
     if (nivel !== 1 && nivel !== 2 && nivel !== 3) throw erros.invalido('Escolha o nível máximo de dica: 1, 2 ou 3.');
@@ -71,7 +71,7 @@ export function rotasProfessor(r: Roteador): void {
       throw new ErroHttp(409, 'invalido', 'Este desafio já foi atribuído a esta turma.');
     }
     const id = novoId('atr');
-    exec(ctx.db, 'INSERT INTO atribuicao (id, turma_id, desafio_id, prazo, nivel_maximo_dica, criada_em) VALUES (?, ?, ?, ?, ?, ?)', id, turmaId, desafio.id, prazo, nivel, agoraIso());
+    exec(ctx.db, 'INSERT INTO atribuicao (id, turma_id, desafio_id, prazo, nivel_maximo_dica, criada_em) VALUES (?, ?, ?, ?, ?, ?)', id, turmaId, desafio.id, prazoData.toISOString(), nivel, agoraIso());
     return obterAtribuicao(ctx.db, id);
   });
 

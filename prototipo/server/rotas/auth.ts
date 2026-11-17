@@ -2,7 +2,7 @@
 import type { Perfil } from '../../shared/contrato.ts';
 import { buscarUsuarioPorEmail, conferirSenha, cookieApagado, criarSessao, encerrarSessao, exigirUsuario, usuarioPublico } from '../auth.ts';
 import { exec, reiniciarBanco } from '../db.ts';
-import { erros, type Roteador } from '../http.ts';
+import { erros, ErroHttp, type Roteador } from '../http.ts';
 import { agoraIso } from '../tempo.ts';
 
 const PERFIS: Perfil[] = ['estudante', 'professor', 'monitor'];
@@ -39,8 +39,13 @@ export function rotasAuth(r: Roteador): void {
     return publico;
   });
 
-  // Demonstração: qualquer pessoa pode recriar o banco a partir da semente (as sessões são apagadas).
+  // Demonstração: quem está logado pode recriar o banco a partir da semente (as sessões são apagadas).
+  // Em produção, só com AGENTLAB_DEMO=1.
   r.post('/api/demo/reiniciar', (ctx) => {
+    if (process.env.NODE_ENV === 'production' && process.env.AGENTLAB_DEMO !== '1') {
+      throw new ErroHttp(403, 'proibido', 'Reiniciar a demonstração está desligado neste servidor.');
+    }
+    exigirUsuario(ctx);
     reiniciarBanco(ctx.db);
     ctx.cabecalhos['Set-Cookie'] = cookieApagado();
     return { ok: true };

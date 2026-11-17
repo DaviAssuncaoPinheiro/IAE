@@ -14,7 +14,7 @@ import TutorPainel from '@/components/desafio/TutorPainel';
 import { dataCurta, prazoRelativo, progressoPorStatus } from '@/components/desafio/textos';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { api, ApiErro } from '@/lib/api';
-import { ETAPAS, EntregaProvider, useEntrega } from '@/lib/entrega';
+import { ETAPAS, prazoEncerrado, EntregaProvider, useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
 
@@ -119,8 +119,10 @@ function Moldura({ atribuicaoId }: { atribuicaoId: string }) {
   const temTutor = COM_TUTOR.includes(slug);
   const tutorAoLado = temTutor && slug === 'especificacao' && largo;
   const prazo = prazoRelativo(entrega.atribuicao.prazo);
-  const travada = Boolean(entrega.finalizadaEm) && slug !== 'diario';
-  const soLeitura = travada && (slug === 'especificacao' || slug === 'montagem' || slug === 'execucao');
+  const finalizada = Boolean(entrega.finalizadaEm);
+  const encerrada = !finalizada && prazoEncerrado(entrega);
+  const travada = (finalizada && slug !== 'diario') || encerrada;
+  const soLeitura = travada && (slug === 'especificacao' || slug === 'montagem' || slug === 'execucao' || slug === 'diario');
 
   return (
     <div className="flex flex-col gap-6">
@@ -149,9 +151,9 @@ function Moldura({ atribuicaoId }: { atribuicaoId: string }) {
       <IndicadorEtapas base={base} atual={idx} />
 
       {travada && (
-        <p className="flex items-center gap-2 rounded-2xl bg-success-primary px-4 py-3 text-sm text-success-primary ring-1 ring-green-200 dark:ring-green-900" role="status">
+        <p className={cx('flex items-center gap-2 rounded-2xl px-4 py-3 text-sm ring-1', encerrada ? 'bg-warning-primary text-warning-primary ring-yellow-200 dark:ring-yellow-900' : 'bg-success-primary text-success-primary ring-green-200 dark:ring-green-900')} role="status">
           <Check className="size-4 shrink-0" aria-hidden />
-          Entrega finalizada. As etapas ficam abertas só para consulta.
+          {encerrada ? 'O prazo terminou. As etapas ficam abertas só para consulta.' : 'Entrega finalizada. As etapas ficam abertas só para consulta.'}
         </p>
       )}
 

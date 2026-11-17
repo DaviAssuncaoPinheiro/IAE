@@ -58,7 +58,7 @@ function Orcamento({ banca, orcamento }: { banca: ResultadoBanca; orcamento: num
 }
 
 export default function Banca() {
-  const { entrega, setEntrega } = useEntrega();
+  const { entrega, setEntrega, salvarAgora } = useEntrega();
   const { setUso, aviso, usuario } = useSessao();
   const navegar = useNavigate();
   const { atribuicaoId } = useParams();
@@ -76,6 +76,7 @@ export default function Banca() {
     setRodando(true);
     setErro(null);
     try {
+      await salvarAgora();
       const r = await api.entregas.banca(entrega.id);
       setBanca(r.banca);
       setEntrega(r.entrega);

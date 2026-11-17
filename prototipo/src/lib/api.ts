@@ -57,7 +57,7 @@ export const api = {
     executar: (id: string, e: C.ExecutarEntrada) => req<{ execucao: C.Execucao; uso: C.UsoIA }>('POST', `/entregas/${enc(id)}/executar`, e),
     execucao: (id: string, execucaoId: string) => req<C.Execucao>('GET', `/entregas/${enc(id)}/execucoes/${enc(execucaoId)}`),
     banca: (id: string) => req<{ banca: C.ResultadoBanca; uso: C.UsoIA; entrega: C.Entrega }>('POST', `/entregas/${enc(id)}/banca`),
-    tutor: (id: string) => req<C.TutorEstado>('GET', `/entregas/${enc(id)}/tutor`),
+    tutor: (id: string, etapa?: C.EtapaDesafio) => req<C.TutorEstado>('GET', `/entregas/${enc(id)}/tutor${etapa ? `?etapa=${enc(etapa)}` : ''}`),
     perguntarTutor: (id: string, e: C.TutorEntrada) => req<{ estado: C.TutorEstado; uso: C.UsoIA }>('POST', `/entregas/${enc(id)}/tutor`, e),
     salvarDiario: (id: string, d: C.RegistroDiario[]) => req<C.Entrega>('PUT', `/entregas/${enc(id)}/diario`, d),
     finalizar: (id: string) => req<C.Entrega>('POST', `/entregas/${enc(id)}/finalizar`),

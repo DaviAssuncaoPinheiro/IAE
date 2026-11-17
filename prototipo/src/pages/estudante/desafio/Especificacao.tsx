@@ -223,14 +223,12 @@ function ListaTestes({ casos, criterios, desatualizada }: { casos: CasoTeste[]; 
 }
 
 export default function Especificacao() {
-  const { entrega, setEntrega, salvarDepois } = useEntrega();
-  const { salvando, aviso } = useSessao();
+  const { entrega, setEntrega, salvarDepois, salvarAgora } = useEntrega();
+  const { aviso } = useSessao();
   const navegar = useNavigate();
   const [spec, setSpec] = useState<Spec>(entrega.especificacao);
   const specRef = useRef(spec);
-  const salvandoRef = useRef(salvando);
-  salvandoRef.current = salvando;
-  const [alterada, setAlterada] = useState(false);
+  const [alterada, setAlterada] = useState(Boolean(entrega.especificacaoEnviadaEm && entrega.especificacaoAlterada));
   const [enviando, setEnviando] = useState(false);
   const [erroEnvio, setErroEnvio] = useState<string | null>(null);
   const [confirmarExemplo, setConfirmarExemplo] = useState(false);
@@ -267,7 +265,7 @@ export default function Especificacao() {
   };
 
   const esperarSalvamento = async () => {
-    for (let i = 0; i < 40 && salvandoRef.current; i++) await new Promise((r) => window.setTimeout(r, 100));
+    await salvarAgora();
   };
 
   const enviar = async () => {

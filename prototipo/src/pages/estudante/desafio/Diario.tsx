@@ -25,16 +25,28 @@ const corOrigem = (o: string) => (/^tutor/i.test(o) ? 'success' : /^banca/i.test
 const completo = (r: RegistroDiario) => !!r.decisao && r.justificativa.trim().length >= MIN;
 
 export default function Diario() {
-  const { entrega, setEntrega, salvarDepois } = useEntrega();
-  const { usuario, salvando, aviso } = useSessao();
+  const { entrega, setEntrega, salvarDepois, salvarAgora, recarregar } = useEntrega();
+  const { usuario, aviso } = useSessao();
   const [registros, setRegistros] = useState<RegistroDiario[]>(entrega.diario);
   const ref = useRef(registros);
-  const salvandoRef = useRef(salvando);
-  salvandoRef.current = salvando;
   const [finalizando, setFinalizando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => { ref.current = registros; }, [registros]);
+
+  // Busca o diário mais recente ao abrir (dicas novas do tutor viram sugestões).
+  useEffect(() => { void recarregar(); }, [recarregar]);
+  useEffect(() => {
+    setRegistros((atuais) => {
+      const porId = new Map(atuais.map((r) => [r.id, r]));
+      const juntos = entrega.diario.map((r) => {
+        const local = porId.get(r.id);
+        return local && (local.decisao || local.justificativa) ? { ...r, decisao: local.decisao, justificativa: local.justificativa } : r;
+      });
+      ref.current = juntos;
+      return juntos;
+    });
+  }, [entrega.diario]);
 
   const finalizada = !!entrega.finalizadaEm;
   const feitos = registros.filter(completo).length;
@@ -53,7 +65,7 @@ export default function Diario() {
     setFinalizando(true);
     setErro(null);
     try {
-      for (let i = 0; i < 40 && salvandoRef.current; i++) await new Promise((r) => window.setTimeout(r, 100));
+      await salvarAgora();
       await api.entregas.salvarDiario(entrega.id, ref.current);
       setEntrega(await api.entregas.finalizar(entrega.id));
       aviso('Entrega finalizada e enviada para o professor.');

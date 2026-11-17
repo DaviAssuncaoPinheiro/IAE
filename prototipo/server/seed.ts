@@ -292,8 +292,8 @@ function semearTudo(db: Banco): void {
   exec(db, 'INSERT INTO roteiro_aula (id, desafio_id, disciplina, duracao_min, conteudo) VALUES (?, ?, ?, ?, ?)', 'rot-triagem-es', 'triagem-chamados', 'Engenharia de Software', 50, ROTEIRO_TRIAGEM);
 
   // Atribuições
-  exec(db, 'INSERT INTO atribuicao (id, turma_id, desafio_id, prazo, nivel_maximo_dica, criada_em) VALUES (?, ?, ?, ?, ?, ?)', ATRIBUICAO_TRIAGEM_A, 'es-a', 'triagem-chamados', '2026-11-28T23:59:00', 3, '2026-11-03T13:00:00.000Z');
-  exec(db, 'INSERT INTO atribuicao (id, turma_id, desafio_id, prazo, nivel_maximo_dica, criada_em) VALUES (?, ?, ?, ?, ?, ?)', 'atr-triagem-pi-2', 'pi-2', 'triagem-chamados', '2026-12-05T23:59:00', 2, '2026-11-10T13:00:00.000Z');
+  exec(db, 'INSERT INTO atribuicao (id, turma_id, desafio_id, prazo, nivel_maximo_dica, criada_em) VALUES (?, ?, ?, ?, ?, ?)', ATRIBUICAO_TRIAGEM_A, 'es-a', 'triagem-chamados', '2026-11-29T03:59:00.000Z', 3, '2026-11-03T13:00:00.000Z');
+  exec(db, 'INSERT INTO atribuicao (id, turma_id, desafio_id, prazo, nivel_maximo_dica, criada_em) VALUES (?, ?, ?, ?, ?, ?)', 'atr-triagem-pi-2', 'pi-2', 'triagem-chamados', '2026-12-06T03:59:00.000Z', 2, '2026-11-10T13:00:00.000Z');
 
   semearAtividadeTurmaA(db);
 }
