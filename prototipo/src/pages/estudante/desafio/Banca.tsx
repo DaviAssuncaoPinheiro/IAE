@@ -212,7 +212,7 @@ export default function Banca() {
                 <NotaCircular valor={n.nota} rotulo={d.nome} />
                 <p className="mt-2 text-md font-bold text-primary">{d.nome}</p>
                 <p className="text-sm font-medium text-secondary">{aprovados(n.aprovados, n.total)}</p>
-                <p className="mt-1 max-w-[220px] text-xs text-tertiary">{n.resumo}</p>
+                {!/casos? aprovados?\.?$/.test(n.resumo) && <p className="mt-1 max-w-[220px] text-xs text-tertiary">{n.resumo}</p>}
               </li>
             );
           })}

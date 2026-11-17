@@ -8,6 +8,7 @@ const TAM = {
 
 /** Cor pela nota: verde aprovado, amarelo atenção, vermelho reprovado (mesmas cores das dicas). */
 export function tomNota(n: number) {
+  if (n >= 9) return { traco: 'stroke-fg-success-secondary', texto: 'text-success-primary', rotulo: 'ótima' };
   if (n >= 7) return { traco: 'stroke-fg-success-secondary', texto: 'text-success-primary', rotulo: 'boa' };
   if (n >= 5) return { traco: 'stroke-fg-warning-secondary', texto: 'text-warning-primary', rotulo: 'regular' };
   return { traco: 'stroke-fg-error-secondary', texto: 'text-error-primary', rotulo: 'baixa' };

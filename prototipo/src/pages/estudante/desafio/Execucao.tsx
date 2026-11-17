@@ -9,7 +9,7 @@ import { TextField as AriaTextField, Label as AriaLabel } from 'react-aria-compo
 import { PainelRastro } from '@/components/agente/LinhaTempoRastro';
 import { TIPOS_CASO } from '@/components/agente/casos';
 import { api, ApiErro } from '@/lib/api';
-import { useEntrega } from '@/lib/entrega';
+import { prazoEncerrado, useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
 
@@ -72,7 +72,9 @@ export default function Execucao() {
 
   const caso = visiveis.find((c) => c.id === escolha);
   const casoDaExecucao = execucao?.casoTesteId ? entrega.casos.find((c) => c.id === execucao.casoTesteId) : undefined;
-  const podeRodar = !rodando && (escolha === LIVRE ? textoLivre.trim().length > 0 : !!caso);
+  // Entrega finalizada ou prazo encerrado: só consulta (o servidor também recusa novas rodadas).
+  const travada = !!entrega.finalizadaEm || prazoEncerrado(entrega);
+  const podeRodar = !travada && !rodando && (escolha === LIVRE ? textoLivre.trim().length > 0 : !!caso);
   const irMontagem = () => navegar(`/estudante/desafio/${atribuicaoId}/montagem`);
 
   const rodar = async () => {
@@ -154,7 +156,7 @@ export default function Execucao() {
             {escolha === LIVRE && (
               <AriaTextField value={textoLivre} onChange={setTextoLivre} className="mt-2 flex flex-col gap-1.5">
                 <AriaLabel className="sr-only">Texto do chamado</AriaLabel>
-                <TextAreaBase rows={4} size="sm" placeholder="Ex.: Meu boleto não chegou e preciso pagar hoje." />
+                <TextAreaBase rows={4} size="sm" placeholder="Ex.: Meu boleto não chegou e preciso pagar hoje." disabled={travada} />
               </AriaTextField>
             )}
           </div>
@@ -163,7 +165,7 @@ export default function Execucao() {
           <Button size="lg" className="w-full" iconLeading={Play} onPress={() => void rodar()} isDisabled={!podeRodar} isLoading={rodando} showTextWhileLoading aria-keyshortcuts="Control+Enter">
             {rodando ? 'Rodando...' : 'Rodar'}
           </Button>
-          <p className="mt-2 text-center text-xs text-tertiary">Atalho: Ctrl + Enter. Cada rodada usa um pouco da sua cota.</p>
+          <p className="mt-2 text-center text-xs text-tertiary">{travada ? 'Etapa aberta só para consulta.' : 'Atalho: Ctrl + Enter. Cada rodada usa um pouco da sua cota.'}</p>
         </div>
       </section>
 
@@ -174,7 +176,7 @@ export default function Execucao() {
               ? <>{anterior ? 'Rodada anterior' : 'Última rodada'}: <span className="font-semibold text-secondary">{casoDaExecucao?.titulo ?? 'texto livre'}</span></>
               : 'Nenhuma rodada ainda.'}
           </p>
-          <Button size="sm" color="secondary" iconLeading={Edit05} onPress={irMontagem}>Ajustar blocos</Button>
+          <Button size="sm" color="secondary" iconLeading={Edit05} onPress={irMontagem}>{travada ? 'Ver blocos' : 'Ajustar blocos'}</Button>
         </div>
 
         {erro && (

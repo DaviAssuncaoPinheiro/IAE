@@ -122,7 +122,8 @@ function Moldura({ atribuicaoId }: { atribuicaoId: string }) {
   const finalizada = Boolean(entrega.finalizadaEm);
   const encerrada = !finalizada && prazoEncerrado(entrega);
   const travada = (finalizada && slug !== 'diario') || encerrada;
-  const soLeitura = travada && (slug === 'especificacao' || slug === 'montagem' || slug === 'execucao' || slug === 'diario');
+  // Execução fica fora: o rastro continua clicável para consulta e a própria tela desliga o botão Rodar.
+  const soLeitura = travada && (slug === 'especificacao' || slug === 'montagem' || slug === 'diario');
 
   return (
     <div className="flex flex-col gap-6">

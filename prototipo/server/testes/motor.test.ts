@@ -209,9 +209,9 @@ test('etapa que promete mascarar dados sem o bloco Proteções aparece como avis
     { tipo: 'modelo', config: { temperatura: 0 } },
     { tipo: 'etapas', config: { passos: ['Mascarar dados pessoais.', 'Classificar.'] } },
   ]);
-  const r = executarAgente(blocos, chamadoPorId('c2'));
+  const r = executarAgente(blocos, chamadoPorId("c2")!);
   const etapa = r.passos.find((p) => p.tipo === 'etapa');
   assert.equal(etapa?.status, 'aviso');
-  const semPii = executarAgente(blocos, chamadoPorId("c1")).passos.find((p) => p.tipo === 'etapa');
+  const semPii = executarAgente(blocos, chamadoPorId("c1")!).passos.find((p) => p.tipo === 'etapa');
   assert.equal(semPii?.status, 'ok');
 });

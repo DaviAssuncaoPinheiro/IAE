@@ -23,7 +23,7 @@ import {
   validarAgenteDaEntrega,
   type LinhaEntrega,
 } from '../servicos/entregas.ts';
-import { agoraIso } from '../tempo.ts';
+import { agora, agoraIso } from '../tempo.ts';
 
 interface LinhaModulo {
   id: string;
@@ -89,6 +89,10 @@ export function rotasEstudante(r: Roteador): void {
       const e = um<{ id: string; status: InicioEstudante['atribuicoes'][number]['status'] }>(db, 'SELECT id, status FROM entrega WHERE atribuicao_id = ? AND estudante_id = ?', a.id, u.id);
       return { ...a, status: e ? e.status : ('nao_iniciada' as const), entregaId: e ? e.id : null };
     });
+    // Ordem da tela inicial: primeiro o que ainda está aberto, pelo prazo mais próximo; depois os prazos encerrados e as entregas finalizadas.
+    const agoraMs = agora().getTime();
+    const peso = (x: (typeof atribuicoes)[number]) => (x.status === 'finalizada' ? 2 : new Date(x.prazo).getTime() < agoraMs ? 1 : 0);
+    atribuicoes.sort((x, y) => peso(x) - peso(y) || new Date(x.prazo).getTime() - new Date(y.prazo).getTime());
     const { tokenHash: _t, ...usuario } = u;
     void _t;
     return {
