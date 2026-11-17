@@ -65,6 +65,8 @@ export default function Execucao() {
   const [textoLivre, setTextoLivre] = useState(() => (ultima && !ultima.casoTesteId ? ultima.entrada : ''));
   const [execucao, setExecucao] = useState<TExecucao | null>(ultima);
   const [rodando, setRodando] = useState(false);
+  // A última tentativa falhou: o rastro na tela é de uma rodada anterior, não desta tentativa.
+  const [anterior, setAnterior] = useState(false);
   const [erro, setErro] = useState<{ texto: string; tipo: 'cota' | 'bloqueio' | 'outro' } | null>(null);
   const resultado = useRef<HTMLDivElement>(null);
 
@@ -81,12 +83,14 @@ export default function Execucao() {
       await salvarAgora();
       const r = await api.entregas.executar(entrega.id, escolha === LIVRE ? { entradaLivre: textoLivre.trim() } : { casoTesteId: escolha });
       setExecucao(r.execucao);
+      setAnterior(false);
       setUso(r.uso);
       setEntrega((anterior) => ({ ...anterior, ultimaExecucao: r.execucao }));
       if (window.matchMedia?.('(max-width: 1023px)').matches) {
         window.requestAnimationFrame(() => resultado.current?.scrollIntoView({ behavior: reduzido() ? 'auto' : 'smooth', block: 'start' }));
       }
     } catch (e) {
+      setAnterior(true);
       const msg = e instanceof ApiErro ? e.message : 'Não foi possível rodar o agente.';
       if (e instanceof ApiErro && (e.status === 429 || e.codigo === 'cota_esgotada')) {
         setErro({ texto: msg, tipo: 'cota' });
@@ -166,7 +170,9 @@ export default function Execucao() {
       <div ref={resultado} className="flex min-w-0 scroll-mt-4 flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="min-w-0 text-sm text-tertiary">
-            {execucao ? <>Última rodada: <span className="font-semibold text-secondary">{casoDaExecucao?.titulo ?? 'texto livre'}</span></> : 'Nenhuma rodada ainda.'}
+            {execucao
+              ? <>{anterior ? 'Rodada anterior' : 'Última rodada'}: <span className="font-semibold text-secondary">{casoDaExecucao?.titulo ?? 'texto livre'}</span></>
+              : 'Nenhuma rodada ainda.'}
           </p>
           <Button size="sm" color="secondary" iconLeading={Edit05} onPress={irMontagem}>Ajustar blocos</Button>
         </div>
@@ -178,7 +184,7 @@ export default function Execucao() {
               <p className={cx('text-sm font-semibold', erro.tipo === 'cota' ? 'text-warning-primary' : 'text-error-primary')}>
                 {erro.tipo === 'cota' ? 'Sua cota de uso da IA acabou' : erro.tipo === 'bloqueio' ? 'O agente ainda não pode rodar' : 'Não deu para rodar agora'}
               </p>
-              <p className="mt-0.5 text-sm text-secondary">{erro.texto}{erro.tipo === 'cota' && ' Fale com a professora ou o monitor para liberar mais uso.'}</p>
+              <p className="mt-0.5 text-sm text-secondary">{erro.texto}</p>
             </div>
             {erro.tipo === 'bloqueio' && <Button size="sm" color="secondary" onPress={irMontagem}>Ver a revisão do agente</Button>}
           </div>
@@ -189,6 +195,19 @@ export default function Execucao() {
             <span className="inline-block h-4 w-2 animate-caret bg-code-text" aria-hidden />
             <p className="text-sm text-code-muted">Rodando o agente passo a passo...</p>
           </div>
+        ) : execucao && anterior ? (
+          <details className="group rounded-[20px] bg-primary p-4 shadow-xs ring-1 ring-secondary sm:p-5">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 rounded text-sm outline-focus-ring focus-visible:outline-2">
+              <Badge type="pill-color" color="gray" size="sm">Rodada anterior</Badge>
+              <span className="text-secondary">A última tentativa não rodou, então não há rastro novo.</span>
+              <span className="ml-auto text-sm font-semibold text-brand-secondary underline underline-offset-2">
+                <span className="group-open:hidden">Ver rastro anterior</span><span className="hidden group-open:inline">Esconder</span>
+              </span>
+            </summary>
+            <div className="mt-4 opacity-80">
+              <PainelRastro execucao={execucao} classeLista="lg:max-h-[560px]" />
+            </div>
+          </details>
         ) : execucao ? (
           <>
             <div className={cx('transition-opacity', rodando && 'opacity-60')} aria-busy={rodando}>
@@ -204,7 +223,7 @@ export default function Execucao() {
           </div>
         )}
 
-        {execucao && (
+        {execucao && !anterior && (
           <p className="flex flex-wrap items-center gap-2 text-sm text-tertiary">
             <Badge type="pill-color" color="gray" size="sm">Dica</Badge>
             Um passo amarelo é um aviso. Um passo vermelho é um erro. Clique em um passo para ver a entrada e a saída.

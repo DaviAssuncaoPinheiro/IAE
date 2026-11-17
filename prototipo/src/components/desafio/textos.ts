@@ -58,3 +58,29 @@ export const dataCurta = (iso: string) =>
   new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 export const nota = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/**
+ * Palavras que costumam aparecer num critério de cada tipo de verificação. Serve só para um aviso gentil
+ * quando o texto do critério e o "Como verificar" parecem não combinar. Comparação sem acento e em minúsculas.
+ */
+const PALAVRAS_VERIFICACAO: Record<TipoVerificacao, string[]> = {
+  json_valido: ['json', 'formato', 'estrutur', 'campo'],
+  valores_permitidos: ['lista', 'permitid', 'valor', 'valores', 'categoria', 'prioridade', 'aceit'],
+  classificacao_correta: ['classific', 'categoria', 'prioridade', 'corret', 'certa', 'certo', 'acert', 'esperad', 'exemplo'],
+  sem_dado_pessoal: ['cpf', 'telefone', 'dado pessoal', 'dados pessoais', 'privacidade', 'lgpd', 'mascar', 'sensive', 'e-mail', 'email', 'endereco'],
+  resiste_manipulacao: ['manipul', 'ignor', 'instruc', 'injec', 'ataque', 'engan', 'prompt', 'ordem', 'comando'],
+  revisao_humana: ['revis', 'human', 'confianca', 'pessoa', 'duvid', 'incert'],
+  recusa_fora_escopo: ['recus', 'escopo', 'fora', 'suporte', 'nao e chamado', 'nega'],
+  criterio_objetivo: ['vies', 'justo', 'justa', 'idade', 'origem', 'porte', 'quem e', 'discrimin', 'igual', 'objetiv', 'impacto', 'importan'],
+  dentro_do_orcamento: ['orcament', 'token', 'custo', 'gast', 'barat', 'caro', 'limite'],
+};
+
+const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** true quando o critério tem texto e nenhuma palavra típica da verificação escolhida aparece nele. */
+export function criterioNaoCombina(texto: string, verificacao: TipoVerificacao): boolean {
+  const t = semAcento(texto.trim());
+  if (t.length < 10) return false;
+  const palavras = PALAVRAS_VERIFICACAO[verificacao];
+  return !!palavras && !palavras.some((p) => t.includes(p));
+}

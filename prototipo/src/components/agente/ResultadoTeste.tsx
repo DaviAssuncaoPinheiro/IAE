@@ -38,7 +38,7 @@ export function ResultadoTeste({ r, aoVerRastro }: { r: ResultadoCaso; aoVerRast
         {r.avaliador === 'juiz_ia' && (
           <details className="group mt-2 rounded-xl bg-blue-50 px-3 py-2 dark:bg-blue-950">
             <summary className="flex cursor-pointer list-none items-center gap-2 rounded text-sm font-semibold text-blue-700 outline-focus-ring focus-visible:outline-2 dark:text-blue-200">
-              <Scales02 className="size-4 shrink-0" aria-hidden /> Avaliado por IA com rubrica
+              <Scales02 className="size-4 shrink-0" aria-hidden /> Avaliado por rubrica
               <span className="ml-auto text-xs font-medium underline underline-offset-2 group-open:hidden">ver rubrica</span>
             </summary>
             <p className="mt-1.5 text-sm text-secondary">{r.rubrica || 'Rubrica não informada.'}</p>

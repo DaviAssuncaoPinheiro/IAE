@@ -277,15 +277,13 @@ export function montarEntrega(db: Banco, l: LinhaEntrega): Entrega {
     diario: diarioDe(db, l.id),
     finalizadaEm: l.finalizada_em,
     salvoEm: l.salvo_em,
-    liberadas: {
-      problema: true,
-      especificacao: true,
-      montagem: enviada,
-      execucao: enviada,
-      banca: enviada,
-      diario: !!banca,
-    },
+    liberadas: etapasLiberadas(enviada, !!banca),
   };
+}
+
+/** Etapas que o estudante já pode abrir. */
+function etapasLiberadas(enviada: boolean, temBanca: boolean): Record<EtapaDesafio, boolean> {
+  return { problema: true, especificacao: true, montagem: enviada, execucao: enviada, banca: enviada, diario: temBanca };
 }
 
 export function entregaPorId(db: Banco, id: string): Entrega {
@@ -365,22 +363,51 @@ export function normalizarEspecificacao(v: unknown): Especificacao {
   };
 }
 
+/** Limite de texto da especificação inteira (somando todos os campos), em bytes. */
+export const LIMITE_ESPECIFICACAO_BYTES = 20 * 1024;
+
+/** Soma o texto de todos os campos de texto do corpo recebido, antes de qualquer corte. */
+function bytesDeTexto(v: unknown): number {
+  if (typeof v === 'string') return Buffer.byteLength(v, 'utf8');
+  if (Array.isArray(v)) return v.reduce((t: number, x) => t + bytesDeTexto(x), 0);
+  if (v && typeof v === 'object') return Object.values(v).reduce((t: number, x) => t + bytesDeTexto(x), 0);
+  return 0;
+}
+
 export function salvarEspecificacao(db: Banco, l: LinhaEntrega, corpo: unknown): Entrega {
   exigirAberta(db, l);
+  if (bytesDeTexto(corpo) > LIMITE_ESPECIFICACAO_BYTES) {
+    throw erros.invalido('A especificação ficou grande demais (o limite é de cerca de 20 mil caracteres no total). Encurte alguns textos para salvar.');
+  }
   const esp = normalizarEspecificacao(corpo);
   exec(db, 'UPDATE entrega SET especificacao_json = ?, salvo_em = ? WHERE id = ?', JSON.stringify(esp), agoraIso(), l.id);
   return entregaPorId(db, l.id);
 }
 
+/** Junta itens em português: "a", "a e b", "a, b e c". */
+function juntar(itens: string[]): string {
+  return itens.length <= 1 ? (itens[0] ?? '') : `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`;
+}
+
+/** Tudo o que falta para a especificação poder ser enviada. A tela do estudante repete esta regra. */
+export function faltasEspecificacao(e: Especificacao): string[] {
+  const faltas: string[] = [];
+  if (e.objetivo.trim().length < 15) faltas.push('o objetivo (15 caracteres ou mais)');
+  if (e.entradas.trim().length < 15) faltas.push('as entradas (15 caracteres ou mais)');
+  if (e.saidas.trim().length < 15) faltas.push('as saídas (15 caracteres ou mais)');
+  if (e.etapas.filter((x) => x.trim()).length < 2) faltas.push('pelo menos 2 passos');
+  if (e.criterios.length < 2) faltas.push('pelo menos 2 critérios de aceite');
+  const curtos = e.criterios.flatMap((c, i) => (c.texto.trim().length < 10 ? [i + 1] : []));
+  if (curtos.length === 1) faltas.push(`o texto do critério ${curtos[0]} (10 caracteres ou mais)`);
+  else if (curtos.length > 1) faltas.push(`o texto dos critérios ${juntar(curtos.map(String))} (10 caracteres ou mais cada)`);
+  const semVerificacao = e.criterios.flatMap((c, i) => (VERIFICACOES.includes(c.verificacao) ? [] : [i + 1]));
+  if (semVerificacao.length) faltas.push(`como verificar ${semVerificacao.length === 1 ? 'o critério' : 'os critérios'} ${juntar(semVerificacao.map(String))}`);
+  return faltas;
+}
+
 function validarEspecificacao(e: Especificacao): void {
-  if (e.objetivo.trim().length < 15) throw erros.invalido('Escreva o objetivo com pelo menos 15 caracteres.');
-  if (e.entradas.trim().length < 15) throw erros.invalido('Descreva as entradas com pelo menos 15 caracteres.');
-  if (e.saidas.trim().length < 15) throw erros.invalido('Descreva as saídas com pelo menos 15 caracteres.');
-  if (e.etapas.filter((x) => x.trim()).length < 2) throw erros.invalido('Liste pelo menos 2 etapas para resolver o problema.');
-  if (e.criterios.length < 2 || e.criterios.some((c) => c.texto.trim().length < 10)) {
-    throw erros.invalido('Escreva pelo menos 2 critérios de aceite, cada um com pelo menos 10 caracteres.');
-  }
-  if (e.criterios.some((c) => !VERIFICACOES.includes(c.verificacao))) throw erros.invalido('Escolha uma verificação para cada critério de aceite.');
+  const faltas = faltasEspecificacao(e);
+  if (faltas.length) throw erros.invalido(`Para enviar, complete: ${juntar(faltas)}.`);
 }
 
 /** Envia a especificação: gera os casos de teste e cria o agente inicial (se ainda não existir). */
@@ -747,16 +774,23 @@ export function estadoTutor(db: Banco, l: LinhaEntrega, etapaPedida?: string | n
   };
 }
 
+export const MENSAGEM_DICAS_ESGOTADAS = 'Você já usou as dicas liberadas. Leve a dúvida para a aula ou para a monitoria.';
+
 export function perguntarTutor(db: Banco, l: LinhaEntrega, corpo: unknown): { estado: TutorEstado; uso: UsoIA } {
   const atrib = exigirAberta(db, l);
   const e = (corpo && typeof corpo === 'object' ? corpo : {}) as TutorEntrada;
   if (!ETAPAS.includes(e.etapa)) throw erros.invalido('Informe em qual etapa do desafio você está.');
+  if (!etapasLiberadas(!!l.especificacao_enviada_em, !!ultimaBancaLinha(db, l.id))[e.etapa]) {
+    throw erros.etapaBloqueada('Esta etapa ainda está bloqueada. O tutor ajuda nas etapas que você já abriu.');
+  }
   const pedirDica = e.pedirDica === true;
   const mensagem = typeof e.mensagem === 'string' ? e.mensagem.trim().slice(0, 1000) : '';
   if (!pedirDica && !mensagem) throw erros.invalido('Escreva uma pergunta ou peça uma dica.');
 
   const foco = escolherFoco(contextoTutor(db, l, e.etapa));
-  const resp = responderTutor(foco, { pedirDica, mensagem }, dicasDoFoco(db, l.id, foco), atrib.nivel_maximo_dica);
+  const bruta = responderTutor(foco, { pedirDica, mensagem }, dicasDoFoco(db, l.id, foco), atrib.nivel_maximo_dica);
+  // Dicas esgotadas: mesma frase que a tela mostra. Não existe canal de mensagens, então não sugere um.
+  const resp = pedirDica && bruta.nivel === null && !bruta.cobrar ? { ...bruta, texto: MENSAGEM_DICAS_ESGOTADAS } : bruta;
   if (resp.cobrar) verificarCota(db, l.estudante_id, atrib.turma_id, TOKENS_TUTOR);
 
   const quando = agoraIso();

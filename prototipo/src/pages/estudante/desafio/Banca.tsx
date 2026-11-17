@@ -14,8 +14,13 @@ import { useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
 
-function mensagem(n: number, nome: string | undefined) {
+/** "1 teste aprovado", "3 testes aprovados". */
+const aprovados = (n: number, total: number, nome = '') => `${n} de ${total}${nome ? ` ${total === 1 ? nome : `${nome}s`}` : ''} ${total === 1 ? 'aprovado' : 'aprovados'}`;
+
+function mensagem(n: number, nome: string | undefined, todosAprovados: boolean) {
   const p = nome ? `, ${nome}` : '';
+  if (todosAprovados && n >= 7) return `Muito bem${p}. Seu agente passou em todos os testes da banca.`;
+  if (todosAprovados) return `Seu agente passou em todos os testes${p}, mas a nota ainda pode subir. Veja o que melhorar.`;
   if (n >= 8) return `Muito bem${p}. Seu agente passou em quase toda a banca.`;
   if (n >= 6) return `Bom caminho${p}. Alguns testes ainda reprovam.`;
   if (n >= 4) return `A banca achou pontos importantes${p}. Dá para melhorar bastante.`;
@@ -101,7 +106,7 @@ export default function Banca() {
         <p className={cx('text-sm font-semibold', erro.tipo === 'cota' ? 'text-warning-primary' : 'text-error-primary')}>
           {erro.tipo === 'cota' ? 'Sua cota de uso da IA acabou' : erro.tipo === 'bloqueio' ? 'A banca ainda não pode rodar' : 'Não deu para rodar a banca'}
         </p>
-        <p className="mt-0.5 text-sm text-secondary">{erro.texto}{erro.tipo === 'cota' && ' Fale com a professora ou o monitor para liberar mais uso.'}</p>
+        <p className="mt-0.5 text-sm text-secondary">{erro.texto}</p>
       </div>
       {erro.tipo === 'bloqueio' && <Button size="sm" color="secondary" onPress={() => ir('montagem')}>Ajustar blocos</Button>}
     </div>
@@ -145,6 +150,9 @@ export default function Banca() {
   }
 
   const tom = tomNota(banca.notaFinal);
+  const totalAprovados = banca.casos.filter((c) => c.aprovado).length;
+  // Nota abaixo de 7: o próximo passo mais útil é voltar aos blocos, não o diário.
+  const precisaAjustar = banca.notaFinal < 7;
   const quando = new Date(banca.criadaEm).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
   return (
@@ -168,15 +176,20 @@ export default function Banca() {
         </div>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-brand-secondary">Banca · agente versão {banca.agenteVersao} · {quando}</p>
-          <h2 id="nota-h" className="mt-2 text-display-xs font-bold text-primary">{mensagem(banca.notaFinal, primeiroNome)}</h2>
+          <h2 id="nota-h" className="mt-2 text-display-xs font-bold text-primary">{mensagem(banca.notaFinal, primeiroNome, totalAprovados === banca.casos.length)}</h2>
           <p className="mt-2 text-md text-tertiary">
-            {banca.casos.filter((c) => c.aprovado).length} de {banca.casos.length} testes aprovados. Nota <span className={cx('font-semibold', tom.texto)}>{tom.rotulo}</span>.
+            {aprovados(totalAprovados, banca.casos.length, 'teste')}. Nota <span className={cx('font-semibold', tom.texto)}>{tom.rotulo}</span>.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             {desatualizada ? (
               <>
                 <Button size="lg" iconLeading={RefreshCcw01} onPress={() => void rodar()} isLoading={rodando} showTextWhileLoading>{rodando ? 'Rodando...' : 'Rodar de novo'}</Button>
                 <Button size="lg" color="secondary" iconLeading={Edit05} onPress={() => ir('diario')}>Escrever diário</Button>
+              </>
+            ) : precisaAjustar ? (
+              <>
+                <Button size="lg" iconLeading={Edit05} iconTrailing={ArrowRight} onPress={() => ir('montagem')}>Ajustar blocos</Button>
+                <Button size="lg" color="secondary" onPress={() => ir('diario')}>Escrever diário</Button>
               </>
             ) : (
               <>
@@ -198,7 +211,7 @@ export default function Banca() {
               <li key={d.id} className="flex flex-col items-center text-center">
                 <NotaCircular valor={n.nota} rotulo={d.nome} />
                 <p className="mt-2 text-md font-bold text-primary">{d.nome}</p>
-                <p className="text-sm font-medium text-secondary">{n.aprovados} de {n.total} {n.total === 1 ? 'aprovado' : 'aprovados'}</p>
+                <p className="text-sm font-medium text-secondary">{aprovados(n.aprovados, n.total)}</p>
                 <p className="mt-1 max-w-[220px] text-xs text-tertiary">{n.resumo}</p>
               </li>
             );
@@ -221,7 +234,7 @@ export default function Banca() {
           ) : (
             <p className="mt-3 text-md text-tertiary">Nada urgente. Seu agente passou em todos os pontos principais.</p>
           )}
-          <Button className="mt-5" size="sm" color="link-color" iconLeading={Edit05} onPress={() => ir('montagem')}>Ajustar blocos</Button>
+          {!precisaAjustar && <Button className="mt-5" size="sm" color="link-color" iconLeading={Edit05} onPress={() => ir('montagem')}>Ajustar blocos</Button>}
         </Card>
         <Orcamento banca={banca} orcamento={entrega.desafio.orcamentoTokens} />
       </div>
@@ -238,7 +251,7 @@ export default function Banca() {
               key={d.id}
               defaultOpen={aprov < casos.length}
               title={<span className="flex items-center gap-2">{d.nome}{aprov < casos.length && <span className="size-2 rounded-full bg-error-solid" aria-hidden />}</span>}
-              meta={`${aprov} de ${casos.length} aprovados`}
+              meta={aprovados(aprov, casos.length)}
             >
               <ul className="divide-y divide-border-secondary">
                 {ordenados.map((c) => <ResultadoTeste key={`${c.casoTesteId}-${c.verificacao}`} r={c} aoVerRastro={setRastro} />)}

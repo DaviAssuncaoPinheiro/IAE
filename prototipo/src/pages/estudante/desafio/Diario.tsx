@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle, GitBranch01, Lock01, ThumbsUp, XClose } from '@untitledui/icons';
+import { AlertCircle, CheckCircle, GitBranch01, Lock01, Send01, ThumbsUp, XClose } from '@untitledui/icons';
 import type { Decisao, RegistroDiario } from '@shared/contrato';
 import { Button } from '@/components/base/buttons/button';
 import { Badge } from '@/components/base/badges/badges';
 import { ButtonGroup, ButtonGroupItem } from '@/components/base/button-group/button-group';
 import { TextArea } from '@/components/base/textarea/textarea';
 import { ProgressBarCircle } from '@/components/base/progress-indicators/progress-circles';
+import { FeaturedIcon } from '@/components/foundations/featured-icon/featured-icon';
+import { Dialog, Modal, ModalOverlay } from '@/components/application/modals/modal';
 import { Card } from '@/components/app/ui';
 import { CenaSucesso, CenaVazia } from '@/components/app/illustrations';
 import { nota } from '@/components/desafio/textos';
@@ -30,6 +32,7 @@ export default function Diario() {
   const [registros, setRegistros] = useState<RegistroDiario[]>(entrega.diario);
   const ref = useRef(registros);
   const [finalizando, setFinalizando] = useState(false);
+  const [confirmar, setConfirmar] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => { ref.current = registros; }, [registros]);
@@ -62,6 +65,7 @@ export default function Diario() {
   };
 
   const finalizar = async () => {
+    setConfirmar(false);
     setFinalizando(true);
     setErro(null);
     try {
@@ -174,10 +178,28 @@ export default function Diario() {
               <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden /> <span>{erro}</span>
             </p>
           )}
-          <Button size="lg" className="mt-6 w-full" isDisabled={!pronto} onPress={finalizar} isLoading={finalizando} showTextWhileLoading>Finalizar entrega</Button>
+          <Button size="lg" className="mt-6 w-full" isDisabled={!pronto} onPress={() => setConfirmar(true)} isLoading={finalizando} showTextWhileLoading>Finalizar entrega</Button>
           {!pronto && <p className="mt-2 text-center text-sm text-tertiary">Registre as {total} sugestões para liberar.</p>}
         </Card>
       </aside>
+
+      <ModalOverlay isOpen={confirmar} onOpenChange={setConfirmar} isDismissable>
+        <Modal className="max-w-[440px]">
+          <Dialog aria-label="Finalizar entrega">
+            <div className="p-6">
+              <FeaturedIcon icon={Send01} color="brand" theme="light" size="lg" />
+              <h2 className="mt-4 text-lg font-bold text-primary">Finalizar a entrega?</h2>
+              <p className="mt-2 text-md text-tertiary">
+                O professor recebe sua especificação, seu agente, a última banca e o diário. Depois disso não dá para desfazer: as etapas ficam só para consulta e nada mais pode ser alterado.
+              </p>
+            </div>
+            <div className="flex flex-col-reverse gap-3 p-6 pt-0 sm:flex-row sm:justify-end">
+              <Button color="secondary" size="lg" onPress={() => setConfirmar(false)}>Continuar editando</Button>
+              <Button size="lg" onPress={() => void finalizar()}>Finalizar entrega</Button>
+            </div>
+          </Dialog>
+        </Modal>
+      </ModalOverlay>
     </div>
   );
 }

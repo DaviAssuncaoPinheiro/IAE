@@ -109,7 +109,7 @@ export default function Problema() {
               <li key={f.id} className="rounded-2xl bg-secondary p-4">
                 <p className="flex items-center gap-2 text-md font-semibold text-primary"><Tool02 className="size-4 text-fg-quaternary" aria-hidden /> {f.nome}</p>
                 <p className="mt-1 text-sm text-tertiary">{f.descricao}</p>
-                <code className="scroll-code mt-3 block overflow-x-auto whitespace-pre rounded-xl bg-code-bg px-3 py-2 font-mono text-[12.5px] text-code-text">{f.esquema}</code>
+                <code className="mt-3 block whitespace-pre-wrap break-words rounded-xl bg-code-bg px-3 py-2 font-mono text-[12.5px] text-code-text [overflow-wrap:anywhere]">{f.esquema}</code>
               </li>
             ))}
           </ul>

@@ -182,13 +182,13 @@ export default function TutorPainel({ etapa, className }: { etapa: EtapaDesafio;
         {erro && (
           <p role="alert" className={cx('flex items-start gap-2 rounded-xl px-3 py-2 text-sm', erro.cota ? 'bg-warning-primary text-warning-primary' : 'bg-error-primary text-error-primary')}>
             <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>{erro.texto}{erro.cota && ' Fale com a monitora ou o professor.'}</span>
+            <span>{erro.texto}</span>
           </p>
         )}
         {estado && (proximo === null ? (
           <p className="flex items-start gap-2 rounded-xl bg-secondary px-3 py-2 text-sm text-secondary">
             <MessageChatCircle className="mt-0.5 size-4 shrink-0 text-fg-quaternary" aria-hidden />
-            <span>Você já usou as dicas liberadas. Fale com a monitora ou o professor.</span>
+            <span>Você já usou as dicas liberadas. Leve a dúvida para a aula ou para a monitoria.</span>
           </p>
         ) : (
           <Button color="secondary" size="sm" iconLeading={Lightbulb02} onPress={pedirDica} isDisabled={esperando} className="w-full">

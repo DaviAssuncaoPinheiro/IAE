@@ -72,6 +72,8 @@ export const api = {
     painel: (id: string) => req<C.PainelTurma>('GET', `/turmas/${enc(id)}/painel`),
     cota: (id: string) => req<C.CotaTurma>('GET', `/turmas/${enc(id)}/cota`),
     salvarCota: (id: string, e: C.CotaEntrada) => req<C.CotaTurma>('PUT', `/turmas/${enc(id)}/cota`, e),
+    painelDaAtribuicao: (id: string, atribuicaoId: string) => req<C.PainelTurma>('GET', `/turmas/${enc(id)}/painel?atribuicaoId=${enc(atribuicaoId)}`),
+    entrar: (codigo: string) => req<C.EntrarTurmaResposta>('POST', '/turmas/entrar', { codigo } satisfies C.EntrarTurmaEntrada),
   },
   desafios: { listar: () => req<C.DesafioCatalogo[]>('GET', '/desafios') },
   atribuicoes: {
