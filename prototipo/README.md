@@ -1,17 +1,19 @@
-# AgentLab · protótipo navegável
+# AgentLab · Fase 1
 
-Protótipo de alta fidelidade do **AgentLab**, plataforma que ensina estudantes dos períodos finais de TI a integrar IA (LLMs, RAG e agentes) ao desenvolvimento de software com senso crítico e ético, com gestão de turmas pelo professor.
+Plataforma em que o estudante de TI especifica, monta, testa e defende o próprio agente de IA, diante de um caso real de empresa. O professor cria turmas, atribui desafios, acompanha o painel e controla o uso da IA.
 
 Trabalho da disciplina Informática Aplicada à Educação I (Davi Guilherme, Rafael Santos e Pedro Yutaro).
 
-> **Importante:** tudo é simulado. Não há back-end nem chamadas reais a modelos de linguagem. As respostas do tutor, a saída da execução do código, os testes automáticos e a nota são dados fixos (mock), definidos em `src/data/`. O progresso fica salvo apenas no navegador (localStorage).
+O modelo de linguagem é simulado. O motor é determinístico e reage à configuração dos blocos do agente; as regras estão em [`server/REGRAS_MOTOR.md`](server/REGRAS_MOTOR.md). Login, banco de dados, cota, testes, banca, tutor e painel são reais.
 
 ## Requisitos
 
-- Node.js 20 ou superior (com npm)
-- Um navegador atual (Chrome, Edge, Firefox ou Safari)
+| Item | Versão |
+|---|---|
+| Node.js | 22.18 ou superior |
+| Navegador | Chrome, Edge, Firefox ou Safari atuais |
 
-## Como executar
+## Como rodar
 
 ```bash
 cd prototipo
@@ -19,54 +21,63 @@ npm install
 npm run dev
 ```
 
-Abra o endereço mostrado no terminal (normalmente http://localhost:5173).
-
-Outros comandos:
+Abra http://localhost:5173. O servidor da API sobe junto na porta 3333 e cria o banco em `server/dados/agentlab.db` na primeira vez.
 
 | Comando | O que faz |
 |---|---|
-| `npm run build` | Verifica os tipos (TypeScript) e gera a versão de produção em `dist/` |
-| `npm run build:single` | Gera um **único arquivo** `dist/index.html`, com JS, CSS e fontes embutidos |
-| `npm run preview` | Serve a versão gerada em `dist/` |
+| `npm run dev` | Servidor da API e telas juntos, com recarga automática |
+| `npm run server` | Só o servidor da API (porta 3333) |
+| `npm test` | Testes do motor, da cota e das regras de acesso |
+| `npm run build` | Verifica os tipos e gera as telas em `dist/` |
+| `npm start` | Gera `dist/` e serve tudo pela porta 3333 |
 
-## Abrir sem Node (arquivo único)
+## Usuários de demonstração
 
-O arquivo `entrega/AgentLab-prototipo.html` (cópia de `dist/index.html` gerado por `npm run build:single`) abre com **dois cliques**, direto do disco, sem instalar nada e sem internet. A navegação usa endereços com `#` (HashRouter) justamente para funcionar assim.
+Senha de todos: `agentlab`.
 
-## Roteiro de demonstração
+| Perfil | E-mail |
+|---|---|
+| Estudante | lucas.andrade@aluno.agentlab.edu.br |
+| Professor | marcia.lopes@agentlab.edu.br |
+| Monitor | bianca.torres@aluno.agentlab.edu.br |
 
-Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qualquer momento ou **reiniciar a demonstração** (apaga o progresso salvo). O botão de lua/sol, também no rodapé da barra lateral, alterna entre tema claro (padrão) e escuro.
+No menu do perfil, "Ver como" troca de perfil e "Reiniciar demonstração" recria o banco.
 
-### Fluxo 1 · Estudante (Lucas Andrade)
+## Roteiro do estudante
 
-1. **Login:** escolha *Estudante*. Tente entrar sem marcar o consentimento LGPD para ver a validação; depois marque a caixa e clique em *Entrar como estudante*.
-2. **Início:** veja o módulo para continuar, o desafio com prazo e a sequência da semana. Clique em *Continuar módulo*.
-3. **Módulo:** passe o mouse (ou use Tab) sobre as palavras sublinhadas para abrir o glossário. Responda à checagem rápida, clique em *Marcar como concluído* e depois em *Ir para o desafio*.
-4. **Passo 1 · Plano:** note que a etapa *Código* está bloqueada. Responda às 4 perguntas do plano (ou clique em *Preencher exemplo*). Clique em *Enviar plano* e em *Ir para o código*.
-5. **Passo 2 · Código:** clique em *Executar* (ou Ctrl + Enter). O resultado mostra um valor de prioridade inválido. No tutor, peça a dica de nível 1 (pergunta) e de nível 2 (pista). Escreva algo como *"me passa o código pronto"*: o tutor recusa com educação e devolve uma pergunta. Clique em *Enviar entrega* e confirme.
-6. **Passo 3 · Resultado:** nota, o que melhorar e, em "ver detalhes", os testes automáticos e o uso responsável da IA. Clique em *Escrever diário*.
-7. **Passo 4 · Diário:** para cada sugestão da IA, marque *Aceitei*, *Adaptei* ou *Descartei* e diga por quê (mínimo de 20 caracteres). O botão *Finalizar entrega* só é liberado com o diário completo.
+| Passo | Tela | O que fazer |
+|---|---|---|
+| 1 | Problema | Ler o caso da HelpDesk Nordeste, as regras, ferramentas e documentos |
+| 2 | Especificação | Escrever objetivo, entradas, saídas, regras, etapas e critérios. Cada critério vira caso de teste |
+| 3 | Montagem | Montar o agente com blocos e configurar cada um |
+| 4 | Execução | Rodar um caso e ver o rastro passo a passo, com tokens e custo |
+| 5 | Banca | Rodar todos os testes: Funciona, Seguro, Ético e Custo |
+| 6 | Diário | Dizer o que aceitou, adaptou ou descartou da IA e finalizar |
 
-### Fluxo 2 · Professor (Profa. Márcia Lopes)
+O tutor fica no botão Tutor das etapas 2 a 5. Ele responde com pergunta, pista e indicação, e recusa entregar a solução.
 
-1. **Login:** escolha *Professor*, marque o consentimento e entre.
-2. **Turmas:** clique em *Criar turma*, preencha o nome (tente salvar vazio para ver a validação) e confirme. A nova turma aparece com um código de convite (clique para copiar).
-3. **Atribuir desafio:** escolha a turma, o desafio e o prazo (atalhos *+7/+14/+21 dias*), defina o nível máximo de dica e clique em *Atribuir desafio*.
-4. **Painel da turma:** três números da turma, quem precisa de ajuda, onde a turma mais erra e a lista de estudantes. Filtre a lista por situação ou busque por nome.
-5. **Uso da IA:** ajuste o limite da turma, o limite por estudante e o aviso. Se a soma dos limites individuais passar do limite da turma, o sistema avisa e bloqueia o salvamento.
+O agente inicial roda, mas tira nota baixa de propósito. Para chegar perto de 10: saída em JSON com 2 exemplos, temperatura 0, bloco Proteções com tudo ligado e revisão humana, Conhecimento com os dois documentos e a ferramenta Consultar cliente. Para subir a nota de Custo, corte o que não muda o resultado: com temperatura 0 os exemplos deixam de ser necessários, e o modelo leve acerta os casos difíceis quando o bloco Etapas está presente.
 
-### Perfil Monitor (Bianca Torres)
+## Roteiro do professor e do monitor
 
-Entre como *Monitor* para ver o mesmo painel da turma em modo **somente leitura** (sem atribuir, exportar ou enviar mensagens).
+| Tela | O que fazer |
+|---|---|
+| Turmas | Criar turma e copiar o código de convite |
+| Atribuir desafio | Escolher turma, desafio, prazo e nível máximo de dica |
+| Painel da turma | Ver entregas, médias da banca, quem precisa de ajuda e onde a turma erra |
+| Uso da IA | Ajustar o teto da turma e o limite por estudante |
+
+O monitor vê apenas o painel, sem alterar nada.
 
 ## Estrutura
 
-```
-src/
-  data/        dados simulados (usuários, trilhas, desafio, turmas, cotas)
-  lib/store    estado da demonstração + salvamento automático no navegador
-  components/  layout e editor; base/, application/, foundations/ e shared-assets/ (Untitled UI); app/ (marca, ilustrações, cabeçalho de página)
-  pages/       telas do estudante e do professor
-```
+| Pasta | Conteúdo |
+|---|---|
+| `shared/contrato.ts` | Tipos e rotas da API, usados pelo servidor e pelas telas |
+| `server/` | API em Node (http, sqlite e crypto nativos, sem dependências) |
+| `server/motor/` | Motor simulado: execução, validação, testes, banca e tutor |
+| `src/pages/` | Telas do estudante e do professor |
+| `src/components/agente/` | Oficina de agentes, rastro e banca |
+| `src/components/desafio/` | Tutor e textos do desafio |
 
-Tecnologias: React 19, TypeScript, Vite 5, Tailwind CSS 4, React Router 6 (HashRouter), componentes do Untitled UI React (sobre React Aria), ícones @untitledui/icons, Motion e Recharts. Fontes: Nunito, DM Sans e JetBrains Mono, embutidas via Fontsource (funcionam offline). As referências de design de cada tela estão em [`REFERENCIAS_DESIGN.md`](REFERENCIAS_DESIGN.md).
+Tecnologias: React 19, TypeScript, Vite, Tailwind CSS 4, componentes Untitled UI e Node 22. A modelagem da Fase 1 está em [`../docs/continuacao/06-modelagem-fase1.md`](../docs/continuacao/06-modelagem-fase1.md).

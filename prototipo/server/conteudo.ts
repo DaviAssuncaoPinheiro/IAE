@@ -1,6 +1,6 @@
 /**
  * Conteúdo fixo usado na semente: trilhas, módulos, glossário, desafios e competências.
- * Portado de src/data/trilhas.ts, src/data/turmas.ts e src/data/desafio.ts.
+ * Conteúdo das trilhas, turmas e do desafio (antes em dados fixos no navegador).
  */
 import { CATEGORIAS, CHAMADOS, DOCUMENTOS, ORCAMENTO_BANCA, PRIORIDADES } from './motor/chamados.ts';
 import { formatarNumero } from './motor/custo.ts';
@@ -123,7 +123,7 @@ const SECOES_SAIDA_ESTRUTURADA = [
     id: 'por-que',
     titulo: 'Por que texto livre não basta',
     texto:
-      'Quando outro sistema vai consumir a resposta de um modelo, "quase certo" é o mesmo que errado. Um campo com nome diferente, um valor que ninguém previu ou um parágrafo de cortesia antes do JSON quebram a integração em produção.\n\nO modelo processa e devolve [[Token|tokens]], não objetos. Ele não sabe que existe um banco de dados esperando a resposta. Quem sabe é você, e por isso o formato precisa ser combinado e conferido.',
+      'Quando outro sistema vai consumir a resposta de um modelo, "quase certo" é o mesmo que errado. Um campo com nome diferente, um valor que ninguém previu ou um parágrafo de cortesia antes do JSON quebram a integração em produção.\n\nO modelo processa e devolve pedaços de texto, cada um chamado [[Token]], e não objetos. Ele não sabe que existe um banco de dados esperando a resposta. Quem sabe é você, e por isso o formato precisa ser combinado e conferido.',
   },
   {
     id: 'contrato',
@@ -135,13 +135,13 @@ const SECOES_SAIDA_ESTRUTURADA = [
     id: 'prompt',
     titulo: 'Prompt de sistema e exemplos',
     texto:
-      'O [[Prompt de sistema]] descreve o papel do modelo e repete o formato esperado. Dois ou três exemplos de entrada e saída, a técnica [[Few-shot]], costumam reduzir bastante os desvios.\n\nPara classificação, use [[Temperatura|temperatura]] baixa: você quer a mesma resposta para o mesmo chamado, não criatividade.',
+      'O [[Prompt de sistema]] descreve o papel do modelo e repete o formato esperado. Dois ou três exemplos de entrada e saída, a técnica [[Few-shot]], costumam reduzir bastante os desvios.\n\nPara classificação, use [[Temperatura]] baixa: você quer a mesma resposta para o mesmo chamado, não criatividade.',
   },
   {
     id: 'validar',
     titulo: 'Validar antes de confiar',
     texto:
-      'Mesmo com tudo isso, o modelo pode inventar um valor plausível e fora do combinado. É uma forma de [[Alucinação|alucinação]]. O prompt pede; quem garante o contrato é o seu código.\n\nUso responsável da IA: decida antes o que acontece quando a validação falha. Tentar de novo, usar um valor padrão seguro ou pedir a uma pessoa para revisar. Essa decisão vai para o seu diário.',
+      'Mesmo com tudo isso, o modelo pode inventar um valor plausível e fora do combinado. É uma forma de [[Alucinação]]. O prompt pede; quem garante o contrato é o seu código.\n\nUso responsável da IA: decida antes o que acontece quando a validação falha. Tentar de novo, usar um valor padrão seguro ou pedir a uma pessoa para revisar. Essa decisão vai para o seu diário.',
   },
   {
     id: 'checagem',
@@ -151,7 +151,7 @@ const SECOES_SAIDA_ESTRUTURADA = [
   },
 ];
 
-/** Seções e glossário de um módulo. Termos marcados com [[termo]] ou [[termo|texto]]. */
+/** Seções e glossário de um módulo. Termos marcados com [[termo]]. */
 export function conteudoDoModulo(trilha: TrilhaSemente, m: TrilhaSemente['modulos'][number]): { secoes: { id: string; titulo: string; texto: string }[]; glossario: Record<string, string> } {
   const secoes =
     m.id === 'saida-estruturada'
@@ -166,7 +166,7 @@ export function conteudoDoModulo(trilha: TrilhaSemente, m: TrilhaSemente['modulo
         ];
   const glossario: Record<string, string> = {};
   for (const s of secoes) {
-    for (const m2 of s.texto.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) {
+    for (const m2 of s.texto.matchAll(/\[\[([^\]]+)\]\]/g)) {
       const termo = m2[1];
       if (GLOSSARIO[termo]) glossario[termo] = GLOSSARIO[termo];
     }

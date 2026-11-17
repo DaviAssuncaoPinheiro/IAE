@@ -119,6 +119,8 @@ function Moldura({ atribuicaoId }: { atribuicaoId: string }) {
   const temTutor = COM_TUTOR.includes(slug);
   const tutorAoLado = temTutor && slug === 'especificacao' && largo;
   const prazo = prazoRelativo(entrega.atribuicao.prazo);
+  const travada = Boolean(entrega.finalizadaEm) && slug !== 'diario';
+  const soLeitura = travada && (slug === 'especificacao' || slug === 'montagem' || slug === 'execucao');
 
   return (
     <div className="flex flex-col gap-6">
@@ -146,9 +148,18 @@ function Moldura({ atribuicaoId }: { atribuicaoId: string }) {
 
       <IndicadorEtapas base={base} atual={idx} />
 
+      {travada && (
+        <p className="flex items-center gap-2 rounded-2xl bg-success-primary px-4 py-3 text-sm text-success-primary ring-1 ring-green-200 dark:ring-green-900" role="status">
+          <Check className="size-4 shrink-0" aria-hidden />
+          Entrega finalizada. As etapas ficam abertas só para consulta.
+        </p>
+      )}
+
       <div className={cx(tutorAoLado && 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]')}>
         <motion.div key={slug} className="min-w-0" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}>
-          <Outlet />
+          <fieldset disabled={soLeitura} className="m-0 min-w-0 border-0 p-0">
+            <Outlet />
+          </fieldset>
         </motion.div>
         {tutorAoLado && (
           <aside className="sticky top-8 h-[calc(100dvh-4rem)] max-h-[760px] min-h-[480px]">

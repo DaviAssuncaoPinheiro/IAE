@@ -11,7 +11,7 @@
     "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:server\" \"vite\"",
     "web": "vite",
     "server": "node --disable-warning=ExperimentalWarning server/index.ts",
-    "test": "node --disable-warning=ExperimentalWarning --test server/",
+    "test": "node --disable-warning=ExperimentalWarning --test \"server/**/*.test.ts\"",
     "build": "tsc -b && vite build",
     "build:single": "tsc -b && vite build --mode single",
     "preview": "vite preview",

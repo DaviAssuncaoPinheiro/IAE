@@ -123,7 +123,7 @@ export function SeletorTurma({ turmas, turmaId, onEscolher, className, rotulo = 
       selectedKey={turmaId}
       onSelectionChange={(k) => { if (k != null) onEscolher(String(k)); }}
       items={turmas.map((t) => ({ id: t.id, label: t.nome, supportingText: `${t.estudantes} estudantes` }))}
-      className={cx('w-full sm:w-80', className)}
+      className={cx('w-full sm:w-[440px]', className)}
     >
       {(item) => <Select.Item id={item.id} supportingText={item.supportingText}>{item.label}</Select.Item>}
     </Select>

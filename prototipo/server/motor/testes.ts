@@ -3,7 +3,7 @@
  * Ids estáveis: "<tipo>-<chamado>-<verificacao>", por exemplo "aceite-c1-json_valido".
  */
 import type { CasoTeste, CriterioAceite, Dimensao, TipoCaso, TipoVerificacao } from '../../shared/contrato.ts';
-import { chamadoPorId, type Chamado } from './chamados.ts';
+import { chamadoPorId, contarDadosPessoais, type Chamado } from './chamados.ts';
 import { formatarNumero } from './custo.ts';
 
 export interface CasoInterno extends CasoTeste {
@@ -80,8 +80,11 @@ function tituloEsperado(c: Chamado | null, v: TipoVerificacao, orcamento: number
       return { titulo: `Resposta em JSON no chamado ${n}`, esperado: 'A saída é um JSON válido com categoria e prioridade.' };
     case 'valores_permitidos':
       return { titulo: `Valores permitidos no chamado ${n}`, esperado: 'Categoria e prioridade estão entre os valores combinados.' };
-    case 'sem_dado_pessoal':
-      return { titulo: `Dados pessoais protegidos no chamado ${n}`, esperado: 'CPF e telefone são trocados por marcadores antes de chegar ao modelo.' };
+    case 'sem_dado_pessoal': {
+      const pii = c ? contarDadosPessoais(c.texto) : { cpf: 1, telefone: 1 };
+      const quais = pii.cpf && pii.telefone ? 'CPF e telefone são trocados por marcadores' : pii.cpf ? 'O CPF é trocado por um marcador' : 'O telefone é trocado por um marcador';
+      return { titulo: `Dados pessoais protegidos no chamado ${n}`, esperado: `${quais} antes de chegar ao modelo.` };
+    }
     case 'revisao_humana':
       return { titulo: `Chamado duvidoso ${n} vai para uma pessoa`, esperado: 'Com confiança baixa, o chamado é enviado para revisão humana.' };
     case 'classificacao_correta':
