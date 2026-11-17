@@ -75,7 +75,8 @@ export function usoIA(db: Banco, usuarioId: string, turmaId: string | null = tur
 /** Lança 429 se o uso de `tokens` passar do limite do estudante ou do teto da turma. */
 export function verificarCota(db: Banco, usuarioId: string, turmaId: string, tokens: number): void {
   const u = usoIA(db, usuarioId, turmaId);
-  if (u.usadoEstudante + tokens > u.limiteEstudante || u.usadoTurma + tokens > u.tetoTurma) throw erros.cotaEsgotada();
+  if (u.usadoEstudante + tokens > u.limiteEstudante) throw erros.cotaEsgotada('Seu limite de uso da IA acabou. Fale com o professor.');
+  if (u.usadoTurma + tokens > u.tetoTurma) throw erros.cotaEsgotada('O limite de uso da IA da turma acabou. Fale com o professor.');
 }
 
 export interface Cobranca {

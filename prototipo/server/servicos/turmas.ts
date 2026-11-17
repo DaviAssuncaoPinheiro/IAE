@@ -4,6 +4,8 @@ import type {
   CotaEntrada,
   CotaTurma,
   Dimensao,
+  EntrarTurmaEntrada,
+  EntrarTurmaResposta,
   EtapaDesafio,
   NovaTurmaEntrada,
   PainelTurma,
@@ -16,7 +18,7 @@ import type {
 import { randomBytes } from 'node:crypto';
 import { iniciais } from '../auth.ts';
 import { exec, todos, um, type Banco } from '../db.ts';
-import { erros } from '../http.ts';
+import { ErroHttp, erros } from '../http.ts';
 import { formatarDecimal, formatarNumero } from '../motor/custo.ts';
 import { ROTULO_VERIFICACAO, VERIFICACOES } from '../motor/testes.ts';
 import { agora, agoraIso, periodoDe } from '../tempo.ts';
@@ -140,7 +142,30 @@ export function criarTurma(db: Banco, professorId: string, corpo: unknown): Turm
   return turmaResumo(db, linhaTurma(db, id)!);
 }
 
+/* ───────────── Entrar com o código de convite ───────────── */
+
+/** Matricula o estudante na turma do código. 400 para código desconhecido, 409 se já está na turma. */
+export function entrarNaTurma(db: Banco, estudanteId: string, corpo: unknown): EntrarTurmaResposta {
+  const o = (corpo && typeof corpo === 'object' ? corpo : {}) as Partial<EntrarTurmaEntrada>;
+  const codigo = typeof o.codigo === 'string' ? o.codigo.trim().toUpperCase() : '';
+  if (!codigo) throw erros.invalido('Digite o código de convite que o professor passou.');
+  const t = um<{ id: string; nome: string }>(db, 'SELECT id, nome FROM turma WHERE upper(codigo_convite) = ?', codigo);
+  if (!t) throw erros.invalido('Não encontramos uma turma com esse código. Confira com o professor.');
+  if (um(db, 'SELECT turma_id FROM matricula WHERE usuario_id = ? AND turma_id = ?', estudanteId, t.id)) {
+    throw new ErroHttp(409, 'invalido', `Você já está na turma ${t.nome}.`);
+  }
+  exec(db, "INSERT INTO matricula (usuario_id, turma_id, papel, criada_em) VALUES (?, ?, 'estudante', ?)", estudanteId, t.id, agoraIso());
+  return { turmaId: t.id, turmaNome: t.nome };
+}
+
 /* ───────────── Painel ───────────── */
+
+/** Dias de calendário entre hoje e o prazo, na hora local (a mesma regra da tela do estudante). */
+function diasDeCalendario(prazoIso: string, hoje: Date): number {
+  const fim = new Date(prazoIso);
+  const dia = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((dia(fim) - dia(hoje)) / 86_400_000);
+}
 
 function etapaDoStatus(status: StatusEntrega): EtapaDesafio {
   switch (status) {
@@ -178,7 +203,8 @@ export function painelTurma(db: Banco, turmaId: string, atribuicaoId?: string | 
     const naoIniciada = !e || (e.status === 'rascunho' && especificacaoVazia(e.especificacao_json));
     if (!e || naoIniciada) {
       const urgente = !!atribuicao && diasAtePrazo >= 0 && diasAtePrazo <= 5;
-      const dias = Math.max(0, Math.ceil(diasAtePrazo));
+      const dias = atribuicao ? Math.max(0, diasDeCalendario(atribuicao.prazo, agora())) : 0;
+      const quando = dias === 0 ? 'termina hoje' : dias === 1 ? 'termina amanhã' : `termina em ${dias} dias`;
       return {
         ...base,
         situacao: (urgente ? 'precisa_ajuda' : 'nao_iniciada') as SituacaoAluno,
@@ -186,8 +212,9 @@ export function painelTurma(db: Banco, turmaId: string, atribuicaoId?: string | 
         notaFinal: null,
         notas: null,
         dicasUsadas: 0,
-        motivo: urgente ? `Ainda não começou e o prazo termina em ${dias} ${dias === 1 ? 'dia' : 'dias'}.` : null,
+        motivo: urgente ? `Ainda não começou e o prazo ${quando}.` : null,
         atualizadoEm: e ? e.salvo_em : null,
+        entregaId: e ? e.id : null,
       };
     }
     const bancaLinha = um<{ resultado_json: string }>(db, 'SELECT resultado_json FROM banca WHERE entrega_id = ? ORDER BY criada_em DESC, rowid DESC LIMIT 1', e.id);
@@ -220,6 +247,7 @@ export function painelTurma(db: Banco, turmaId: string, atribuicaoId?: string | 
       dicasUsadas: dicas.length,
       motivo,
       atualizadoEm: e.salvo_em,
+      entregaId: e.id,
     };
   });
 
@@ -270,8 +298,9 @@ export function cotaTurma(db: Banco, turmaId: string): CotaTurma {
     const dia = `${periodo}-${String(d).padStart(2, '0')}`;
     usoPorDia.push({ dia, tokens: porDia.get(dia) ?? 0 });
   }
-  const maioresConsumos = estudantes
-    .map((a) => ({ usuarioId: a.id, nome: a.nome, tokens: usadoUsuario(db, a.id, periodo), limite: cfg.limitePorEstudante }))
+  const usoPorEstudante = estudantes.map((a) => ({ usuarioId: a.id, nome: a.nome, tokens: usadoUsuario(db, a.id, periodo) }));
+  const maioresConsumos = usoPorEstudante
+    .map((a) => ({ ...a, limite: cfg.limitePorEstudante }))
     .filter((a) => a.tokens > 0)
     .sort((a, b) => b.tokens - a.tokens)
     .slice(0, 5);
@@ -285,6 +314,7 @@ export function cotaTurma(db: Banco, turmaId: string): CotaTurma {
     estudantes: estudantes.length,
     usoPorDia,
     maioresConsumos,
+    usoPorEstudante,
   };
 }
 

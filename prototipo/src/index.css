@@ -196,3 +196,11 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
+
+/* Etapa só para consulta (DesafioLayout envolve a etapa em <fieldset disabled>): botões parecem desligados. */
+fieldset:disabled button,
+fieldset:disabled [role="button"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

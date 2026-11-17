@@ -429,6 +429,8 @@ export interface AlunoPainel {
   tokens: number;
   motivo: string | null; // por que precisa de ajuda
   atualizadoEm: string | null;
+  /** Entrega do estudante no desafio do painel (null se ainda não abriu). Professor e monitor leem em GET /api/entregas/:id. */
+  entregaId: string | null;
 }
 
 export interface PainelTurma {
@@ -455,6 +457,17 @@ export interface CotaTurma {
   estudantes: number;
   usoPorDia: { dia: string; tokens: number }[];
   maioresConsumos: { usuarioId: string; nome: string; tokens: number; limite: number }[];
+  /** Uso no período de todos os estudantes da turma, inclusive quem não usou. */
+  usoPorEstudante?: { usuarioId: string; nome: string; tokens: number }[];
+}
+
+export interface EntrarTurmaEntrada {
+  codigo: string; // código de convite, ex.: "PI2-M4XA"
+}
+
+export interface EntrarTurmaResposta {
+  turmaId: string;
+  turmaNome: string;
 }
 
 export interface CotaEntrada {
@@ -492,6 +505,7 @@ export interface CotaEntrada {
  *
  * GET    /api/turmas                                                 -> TurmaResumo[]
  * POST   /api/turmas                           NovaTurmaEntrada      -> TurmaResumo
+ * POST   /api/turmas/entrar                    EntrarTurmaEntrada    -> EntrarTurmaResposta (estudante; 400 código inválido, 409 já está na turma)
  * GET    /api/desafios                                               -> DesafioCatalogo[]
  * GET    /api/atribuicoes?turmaId=                                   -> AtribuicaoResumo[]
  * POST   /api/atribuicoes                      NovaAtribuicaoEntrada -> AtribuicaoResumo

@@ -12,12 +12,15 @@ export class ApiErro extends Error {
 
 async function req<T>(metodo: 'GET' | 'POST' | 'PUT', caminho: string, corpo?: unknown): Promise<T> {
   let r: Response;
+  const body = corpo === undefined ? undefined : JSON.stringify(corpo);
   try {
     r = await fetch(`/api${caminho}`, {
       method: metodo,
       credentials: 'include',
-      headers: corpo === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: corpo === undefined ? undefined : JSON.stringify(corpo),
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body,
+      // Gravações (PUT) continuam mesmo se a página fechar ou recarregar no meio. O navegador limita keepalive a 64 KB.
+      keepalive: metodo === 'PUT' && body !== undefined && new TextEncoder().encode(body).length < 60_000,
     });
   } catch {
     throw new ApiErro(0, { erro: 'Sem conexão com o servidor. Verifique se ele está rodando.' });

@@ -5,7 +5,7 @@ import { exec, todos, um } from '../db.ts';
 import { ErroHttp, erros, type Roteador } from '../http.ts';
 import { listarAtribuicoes, obterAtribuicao } from '../servicos/entregas.ts';
 import { novoId } from '../servicos/ids.ts';
-import { atualizarCota, cotaTurma, criarTurma, listarTurmas, painelTurma } from '../servicos/turmas.ts';
+import { atualizarCota, cotaTurma, criarTurma, entrarNaTurma, listarTurmas, painelTurma } from '../servicos/turmas.ts';
 import { agora, agoraIso } from '../tempo.ts';
 
 export function rotasProfessor(r: Roteador): void {
@@ -17,6 +17,11 @@ export function rotasProfessor(r: Roteador): void {
   r.post('/api/turmas', (ctx) => {
     const u = exigirPerfil(ctx, 'professor');
     return criarTurma(ctx.db, u.id, ctx.corpo);
+  });
+
+  r.post('/api/turmas/entrar', (ctx) => {
+    const u = exigirPerfil(ctx, 'estudante');
+    return entrarNaTurma(ctx.db, u.id, ctx.corpo);
   });
 
   r.get('/api/desafios', (ctx): DesafioCatalogo[] => {

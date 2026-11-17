@@ -103,6 +103,19 @@ export function EntregaProvider({ atribuicaoId, children, carregando, erro }: { 
   // Ao sair do desafio, envia o que ficou pendente.
   useEffect(() => () => { void salvarAgora(); }, [salvarAgora]);
 
+  // Recarregar, fechar a aba ou trocar de app: envia na hora o que ainda espera o atraso do salvamento automático.
+  // As gravações saem com keepalive (ver api.ts), então terminam mesmo com a página indo embora.
+  useEffect(() => {
+    const aoEsconder = () => { if (document.visibilityState === 'hidden') void salvarAgora(); };
+    const aoSair = () => { void salvarAgora(); };
+    document.addEventListener('visibilitychange', aoEsconder);
+    window.addEventListener('pagehide', aoSair);
+    return () => {
+      document.removeEventListener('visibilitychange', aoEsconder);
+      window.removeEventListener('pagehide', aoSair);
+    };
+  }, [salvarAgora]);
+
   if (falha) return <>{erro(falha)}</>;
   if (!entrega) return <>{carregando}</>;
   return <EntregaContext.Provider value={{ entrega, setEntrega, recarregar, salvarDepois, salvarAgora }}>{children}</EntregaContext.Provider>;
