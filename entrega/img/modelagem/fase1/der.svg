@@ -1,0 +1,522 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="2426" viewBox="0 0 3300 2426" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="3300" height="2426" fill="#FFFFFF"/>
+<rect x="1710" y="260" width="1560" height="739" rx="26" fill="#EAF1FB"/>
+<text x="3244" y="981" font-size="26" font-weight="800" text-anchor="end" fill="#2F5F98" letter-spacing="0.3">PESSOAS E TURMAS</text>
+<rect x="30" y="636" width="1560" height="1205" rx="26" fill="#EDF5EA"/>
+<text x="56" y="678" font-size="26" font-weight="800" text-anchor="start" fill="#3E6B34" letter-spacing="0.3">CONTEÚDO E DESAFIOS</text>
+<rect x="1710" y="1056" width="1560" height="1340" rx="26" fill="#FFF0E6"/>
+<text x="3244" y="1098" font-size="26" font-weight="800" text-anchor="end" fill="#A3470C" letter-spacing="0.3">ENTREGAS E AGENTES</text>
+<text x="60" y="88" font-size="42" font-weight="800" fill="#1F2328">AgentLab · Modelo entidade-relacionamento (Fase 1)</text>
+<text x="60" y="130" font-size="22" fill="#565C66">Entidades da AP1 mantidas e entidades novas do redesenho (agente montado, banca de testes e competências)</text>
+<path d="M2840.0,369.5 L2690.0,369.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2490.0,700.0 L2490.0,457.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2370.0,700.0 L2370.0,595.0 L2040.0,595.0 L2040.0,519.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2900.0,550.0 L2900.0,595.0 L2610.0,595.0 L2610.0,700.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2290.0,769.5 L2140.0,769.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M3140.0,550.0 L3140.0,700.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2940.0,300.0 L2940.0,230.0 L1940.0,230.0 L1940.0,300.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M3090.0,300.0 L3090.0,175.0 L1360.0,175.0 L1360.0,700.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M3010.0,550.0 L3010.0,640.0 L2765.0,640.0 L2765.0,1482.0 L2540.0,1482.0 L2540.0,1592.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2390.0,919.0 L2390.0,1010.0 L2040.0,1010.0 L2040.0,1120.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M460.0,769.5 L610.0,769.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1010.0,769.5 L1160.0,769.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M260.0,888.0 L260.0,1010.0 L1360.0,1010.0 L1360.0,1120.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1160.0,1189.5 L1010.0,1189.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1490.0,1370.0 L1490.0,1592.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1210.0,1370.0 L1210.0,1482.0 L260.0,1482.0 L260.0,1339.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1310.0,1370.0 L1310.0,1530.0 L860.0,1530.0 L860.0,1592.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M460.0,1661.5 L610.0,1661.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1560.0,1220.5 L1740.0,1220.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1560.0,1661.5 L1740.0,1661.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1560.0,1754.5 L1650.0,1754.5 L1650.0,2092.5 L1740.0,2092.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2140.0,1189.5 L2215.0,1189.5 L2215.0,1661.5 L2290.0,1661.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2440.0,1592.0 L2440.0,1370.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2620.0,1592.0 L2620.0,1530.0 L2960.0,1530.0 L2960.0,1432.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2690.0,1661.5 L2840.0,1661.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2290.0,1723.5 L2140.0,1723.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2490.0,1873.0 L2490.0,2023.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2350.0,1873.0 L2350.0,1943.0 L1990.0,1943.0 L1990.0,2023.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2630.0,1873.0 L2630.0,1943.0 L2990.0,1943.0 L2990.0,2023.0" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M2140.0,2216.5 L2290.0,2216.5" fill="none" stroke="#2F353D" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="2826.0" y1="356.5" x2="2826.0" y2="382.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2815.0" y1="356.5" x2="2815.0" y2="382.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2718.0" y1="369.5" x2="2690.0" y2="355.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2718.0" y1="369.5" x2="2690.0" y2="369.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2718.0" y1="369.5" x2="2690.0" y2="383.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2730.0" cy="369.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2503.0" y1="686.0" x2="2477.0" y2="686.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2503.0" y1="675.0" x2="2477.0" y2="675.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2490.0" y1="485.0" x2="2504.0" y2="457.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2490.0" y1="485.0" x2="2490.0" y2="457.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2490.0" y1="485.0" x2="2476.0" y2="457.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2490.0" cy="497.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2383.0" y1="686.0" x2="2357.0" y2="686.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2383.0" y1="675.0" x2="2357.0" y2="675.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2040.0" y1="547.0" x2="2054.0" y2="519.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2040.0" y1="547.0" x2="2040.0" y2="519.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2040.0" y1="547.0" x2="2026.0" y2="519.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2040.0" cy="559.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2887.0" y1="564.0" x2="2913.0" y2="564.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2887.0" y1="575.0" x2="2913.0" y2="575.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2610.0" y1="672.0" x2="2596.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2610.0" y1="672.0" x2="2610.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2610.0" y1="672.0" x2="2624.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2610.0" cy="660.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2276.0" y1="756.5" x2="2276.0" y2="782.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2265.0" y1="756.5" x2="2265.0" y2="782.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2168.0" y1="769.5" x2="2140.0" y2="755.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2168.0" y1="769.5" x2="2140.0" y2="769.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2168.0" y1="769.5" x2="2140.0" y2="783.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2180.0" cy="769.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="3127.0" y1="564.0" x2="3153.0" y2="564.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="3127.0" y1="575.0" x2="3153.0" y2="575.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="3140.0" y1="672.0" x2="3126.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="3140.0" y1="672.0" x2="3140.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="3140.0" y1="672.0" x2="3154.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="3140.0" cy="660.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2953.0" y1="286.0" x2="2927.0" y2="286.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2953.0" y1="275.0" x2="2927.0" y2="275.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1940.0" y1="272.0" x2="1926.0" y2="300.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1940.0" y1="272.0" x2="1940.0" y2="300.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1940.0" y1="272.0" x2="1954.0" y2="300.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1940.0" cy="260.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="3103.0" y1="286.0" x2="3077.0" y2="286.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="3103.0" y1="275.0" x2="3077.0" y2="275.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1360.0" y1="672.0" x2="1346.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1360.0" y1="672.0" x2="1360.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1360.0" y1="672.0" x2="1374.0" y2="700.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1360.0" cy="660.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2997.0" y1="564.0" x2="3023.0" y2="564.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2997.0" y1="575.0" x2="3023.0" y2="575.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2540.0" y1="1564.0" x2="2526.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2540.0" y1="1564.0" x2="2540.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2540.0" y1="1564.0" x2="2554.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2540.0" cy="1552.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2377.0" y1="933.0" x2="2403.0" y2="933.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2377.0" y1="944.0" x2="2403.0" y2="944.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2040.0" y1="1092.0" x2="2026.0" y2="1120.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2040.0" y1="1092.0" x2="2040.0" y2="1120.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2040.0" y1="1092.0" x2="2054.0" y2="1120.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2040.0" cy="1080.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="474.0" y1="782.5" x2="474.0" y2="756.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="485.0" y1="782.5" x2="485.0" y2="756.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="582.0" y1="769.5" x2="610.0" y2="783.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="582.0" y1="769.5" x2="610.0" y2="769.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="582.0" y1="769.5" x2="610.0" y2="755.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="570.0" cy="769.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1024.0" y1="782.5" x2="1024.0" y2="756.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1035.0" y1="782.5" x2="1035.0" y2="756.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1132.0" y1="769.5" x2="1160.0" y2="783.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1132.0" y1="769.5" x2="1160.0" y2="769.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1132.0" y1="769.5" x2="1160.0" y2="755.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1120.0" cy="769.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="247.0" y1="902.0" x2="273.0" y2="902.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="247.0" y1="913.0" x2="273.0" y2="913.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1360.0" y1="1092.0" x2="1346.0" y2="1120.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1360.0" y1="1092.0" x2="1360.0" y2="1120.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1360.0" y1="1092.0" x2="1374.0" y2="1120.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1360.0" cy="1080.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1146.0" y1="1176.5" x2="1146.0" y2="1202.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1135.0" y1="1176.5" x2="1135.0" y2="1202.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1038.0" y1="1189.5" x2="1010.0" y2="1175.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1038.0" y1="1189.5" x2="1010.0" y2="1189.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1038.0" y1="1189.5" x2="1010.0" y2="1203.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1050.0" cy="1189.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1477.0" y1="1384.0" x2="1503.0" y2="1384.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1477.0" y1="1395.0" x2="1503.0" y2="1395.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1490.0" y1="1564.0" x2="1476.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1490.0" y1="1564.0" x2="1490.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1490.0" y1="1564.0" x2="1504.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1490.0" cy="1552.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1197.0" y1="1384.0" x2="1223.0" y2="1384.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1197.0" y1="1395.0" x2="1223.0" y2="1395.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="260.0" y1="1367.0" x2="274.0" y2="1339.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="260.0" y1="1367.0" x2="260.0" y2="1339.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="260.0" y1="1367.0" x2="246.0" y2="1339.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="260.0" cy="1379.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1297.0" y1="1384.0" x2="1323.0" y2="1384.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1297.0" y1="1395.0" x2="1323.0" y2="1395.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="860.0" y1="1564.0" x2="846.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="860.0" y1="1564.0" x2="860.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="860.0" y1="1564.0" x2="874.0" y2="1592.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="860.0" cy="1552.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="474.0" y1="1674.5" x2="474.0" y2="1648.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="485.0" y1="1674.5" x2="485.0" y2="1648.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="582.0" y1="1661.5" x2="610.0" y2="1675.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="582.0" y1="1661.5" x2="610.0" y2="1661.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="582.0" y1="1661.5" x2="610.0" y2="1647.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="570.0" cy="1661.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1574.0" y1="1233.5" x2="1574.0" y2="1207.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1585.0" y1="1233.5" x2="1585.0" y2="1207.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="1220.5" x2="1740.0" y2="1234.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="1220.5" x2="1740.0" y2="1220.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="1220.5" x2="1740.0" y2="1206.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1700.0" cy="1220.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1574.0" y1="1674.5" x2="1574.0" y2="1648.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1585.0" y1="1674.5" x2="1585.0" y2="1648.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="1661.5" x2="1740.0" y2="1675.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="1661.5" x2="1740.0" y2="1661.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="1661.5" x2="1740.0" y2="1647.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1700.0" cy="1661.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="1574.0" y1="1767.5" x2="1574.0" y2="1741.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1585.0" y1="1767.5" x2="1585.0" y2="1741.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="2092.5" x2="1740.0" y2="2106.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="2092.5" x2="1740.0" y2="2092.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1712.0" y1="2092.5" x2="1740.0" y2="2078.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1700.0" cy="2092.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2154.0" y1="1202.5" x2="2154.0" y2="1176.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2165.0" y1="1202.5" x2="2165.0" y2="1176.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2262.0" y1="1661.5" x2="2290.0" y2="1675.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2262.0" y1="1661.5" x2="2290.0" y2="1661.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2262.0" y1="1661.5" x2="2290.0" y2="1647.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2250.0" cy="1661.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2453.0" y1="1578.0" x2="2427.0" y2="1578.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2453.0" y1="1567.0" x2="2427.0" y2="1567.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2440.0" y1="1398.0" x2="2454.0" y2="1370.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2440.0" y1="1398.0" x2="2440.0" y2="1370.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2440.0" y1="1398.0" x2="2426.0" y2="1370.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2440.0" cy="1410.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2633.0" y1="1578.0" x2="2607.0" y2="1578.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2633.0" y1="1567.0" x2="2607.0" y2="1567.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2960.0" y1="1460.0" x2="2974.0" y2="1432.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2960.0" y1="1460.0" x2="2960.0" y2="1432.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2960.0" y1="1460.0" x2="2946.0" y2="1432.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2960.0" cy="1472.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2704.0" y1="1674.5" x2="2704.0" y2="1648.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2715.0" y1="1674.5" x2="2715.0" y2="1648.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2812.0" y1="1661.5" x2="2840.0" y2="1675.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2812.0" y1="1661.5" x2="2840.0" y2="1661.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2812.0" y1="1661.5" x2="2840.0" y2="1647.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2800.0" cy="1661.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2276.0" y1="1710.5" x2="2276.0" y2="1736.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2265.0" y1="1710.5" x2="2265.0" y2="1736.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2168.0" y1="1723.5" x2="2140.0" y2="1709.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2168.0" y1="1723.5" x2="2140.0" y2="1723.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2168.0" y1="1723.5" x2="2140.0" y2="1737.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2180.0" cy="1723.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2477.0" y1="1887.0" x2="2503.0" y2="1887.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2477.0" y1="1898.0" x2="2503.0" y2="1898.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2490.0" y1="1995.0" x2="2476.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2490.0" y1="1995.0" x2="2490.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2490.0" y1="1995.0" x2="2504.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2490.0" cy="1983.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2337.0" y1="1887.0" x2="2363.0" y2="1887.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2337.0" y1="1898.0" x2="2363.0" y2="1898.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1990.0" y1="1995.0" x2="1976.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1990.0" y1="1995.0" x2="1990.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="1990.0" y1="1995.0" x2="2004.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="1990.0" cy="1983.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2617.0" y1="1887.0" x2="2643.0" y2="1887.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2617.0" y1="1898.0" x2="2643.0" y2="1898.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2990.0" y1="1995.0" x2="2976.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2990.0" y1="1995.0" x2="2990.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2990.0" y1="1995.0" x2="3004.0" y2="2023.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2990.0" cy="1983.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<line x1="2154.0" y1="2229.5" x2="2154.0" y2="2203.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2165.0" y1="2229.5" x2="2165.0" y2="2203.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2262.0" y1="2216.5" x2="2290.0" y2="2230.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2262.0" y1="2216.5" x2="2290.0" y2="2216.5" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="2262.0" y1="2216.5" x2="2290.0" y2="2202.5" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="2250.0" cy="2216.5" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<rect x="2840" y="300" width="400" height="250" rx="14" fill="#FFFFFF" stroke="#2F5F98" stroke-width="2.6"/>
+<path d="M2840,346 L2840,314 Q2840,300 2854,300 L3226,300 Q3240,300 3240,314 L3240,346 Z" fill="#2F5F98"/>
+<text x="3040.0" y="331" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">USUARIO</text>
+<text x="2856" y="375.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2932" y="377.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2932" y="408.0" font-size="21" fill="#1F2328">nome</text>
+<text x="2932" y="439.0" font-size="21" fill="#1F2328">email</text>
+<text x="2932" y="470.0" font-size="21" fill="#1F2328">senha_hash</text>
+<text x="2932" y="501.0" font-size="21" fill="#1F2328">perfil</text>
+<text x="2932" y="532.0" font-size="21" fill="#1F2328">consentimento_lgpd_em</text>
+<rect x="2834" y="694" width="412" height="200" rx="20" fill="none" stroke="#2F5F98" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="2840" y="700" width="400" height="188" rx="14" fill="#FFFFFF" stroke="#2F5F98" stroke-width="2.6"/>
+<path d="M2840,746 L2840,714 Q2840,700 2854,700 L3226,700 Q3240,700 3240,714 L3240,746 Z" fill="#2F5F98"/>
+<text x="3012.8" y="731" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">SESSAO</text>
+<rect x="3177.6" y="712.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="3202.8" y="728.0" font-size="14" font-weight="800" text-anchor="middle" fill="#2F5F98">novo</text>
+<text x="2856" y="775.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2932" y="777.0" font-size="21" font-weight="700" fill="#1F2328">token</text>
+<text x="2856" y="806.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2932" y="808.0" font-size="21" fill="#1F2328">usuario_id</text>
+<text x="2932" y="839.0" font-size="21" fill="#1F2328">criada_em</text>
+<text x="2932" y="870.0" font-size="21" fill="#1F2328">expira_em</text>
+<rect x="2290" y="700" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#2F5F98" stroke-width="2.6"/>
+<path d="M2290,746 L2290,714 Q2290,700 2304,700 L2676,700 Q2690,700 2690,714 L2690,746 Z" fill="#2F5F98"/>
+<text x="2490.0" y="731" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">TURMA</text>
+<text x="2306" y="775.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2382" y="777.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2382" y="808.0" font-size="21" fill="#1F2328">nome</text>
+<text x="2382" y="839.0" font-size="21" fill="#1F2328">disciplina</text>
+<text x="2382" y="870.0" font-size="21" fill="#1F2328">semestre</text>
+<text x="2306" y="899.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="901.0" font-size="21" fill="#1F2328">professor_id</text>
+<rect x="2290" y="300" width="400" height="157" rx="14" fill="#FFFFFF" stroke="#2F5F98" stroke-width="2.6"/>
+<path d="M2290,346 L2290,314 Q2290,300 2304,300 L2676,300 Q2690,300 2690,314 L2690,346 Z" fill="#2F5F98"/>
+<text x="2490.0" y="331" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">MATRICULA</text>
+<text x="2306" y="375.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2333.25" y="375.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="377.0" font-size="21" font-weight="700" fill="#1F2328">usuario_id</text>
+<text x="2306" y="406.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2333.25" y="406.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="408.0" font-size="21" font-weight="700" fill="#1F2328">turma_id</text>
+<text x="2382" y="439.0" font-size="21" fill="#1F2328">papel</text>
+<rect x="1740" y="700" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#2F5F98" stroke-width="2.6"/>
+<path d="M1740,746 L1740,714 Q1740,700 1754,700 L2126,700 Q2140,700 2140,714 L2140,746 Z" fill="#2F5F98"/>
+<text x="1940.0" y="731" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">COTA</text>
+<text x="1756" y="775.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1832" y="777.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="1756" y="806.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="808.0" font-size="21" fill="#1F2328">turma_id</text>
+<text x="1832" y="839.0" font-size="21" fill="#1F2328">limite_tokens_turma</text>
+<text x="1832" y="870.0" font-size="21" fill="#1F2328">limite_por_estudante</text>
+<text x="1832" y="901.0" font-size="21" fill="#1F2328">periodo</text>
+<rect x="1740" y="300" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#2F5F98" stroke-width="2.6"/>
+<path d="M1740,346 L1740,314 Q1740,300 1754,300 L2126,300 Q2140,300 2140,314 L2140,346 Z" fill="#2F5F98"/>
+<text x="1940.0" y="331" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">USO_MODELO</text>
+<text x="1756" y="375.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1832" y="377.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="1756" y="406.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="408.0" font-size="21" fill="#1F2328">usuario_id</text>
+<text x="1756" y="437.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="439.0" font-size="21" fill="#1F2328">turma_id</text>
+<text x="1832" y="470.0" font-size="21" fill="#1F2328">tokens</text>
+<text x="1832" y="501.0" font-size="21" fill="#1F2328">data</text>
+<rect x="60" y="700" width="400" height="188" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M60,746 L60,714 Q60,700 74,700 L446,700 Q460,700 460,714 L460,746 Z" fill="#3E6B34"/>
+<text x="260.0" y="731" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">TRILHA</text>
+<text x="76" y="775.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="152" y="777.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="152" y="808.0" font-size="21" fill="#1F2328">titulo</text>
+<text x="152" y="839.0" font-size="21" fill="#1F2328">descricao</text>
+<text x="152" y="870.0" font-size="21" fill="#1F2328">ordem</text>
+<rect x="610" y="700" width="400" height="250" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M610,746 L610,714 Q610,700 624,700 L996,700 Q1010,700 1010,714 L1010,746 Z" fill="#3E6B34"/>
+<text x="810.0" y="731" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">MODULO</text>
+<text x="626" y="775.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="702" y="777.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="626" y="806.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="702" y="808.0" font-size="21" fill="#1F2328">trilha_id</text>
+<text x="702" y="839.0" font-size="21" fill="#1F2328">titulo</text>
+<text x="702" y="870.0" font-size="21" fill="#1F2328">conteudo</text>
+<text x="702" y="901.0" font-size="21" fill="#1F2328">duracao_min</text>
+<text x="702" y="932.0" font-size="21" fill="#1F2328">ordem</text>
+<rect x="1160" y="700" width="400" height="188" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M1160,746 L1160,714 Q1160,700 1174,700 L1546,700 Q1560,700 1560,714 L1560,746 Z" fill="#3E6B34"/>
+<text x="1360.0" y="731" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">PROGRESSO_MODULO</text>
+<text x="1176" y="775.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1203.25" y="775.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1252" y="777.0" font-size="21" font-weight="700" fill="#1F2328">usuario_id</text>
+<text x="1176" y="806.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1203.25" y="806.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1252" y="808.0" font-size="21" font-weight="700" fill="#1F2328">modulo_id</text>
+<text x="1252" y="839.0" font-size="21" fill="#1F2328">status</text>
+<text x="1252" y="870.0" font-size="21" fill="#1F2328">atualizado_em</text>
+<rect x="1160" y="1120" width="400" height="250" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M1160,1166 L1160,1134 Q1160,1120 1174,1120 L1546,1120 Q1560,1120 1560,1134 L1560,1166 Z" fill="#3E6B34"/>
+<text x="1360.0" y="1151" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">DESAFIO</text>
+<text x="1176" y="1195.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1252" y="1197.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="1176" y="1226.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1252" y="1228.0" font-size="21" fill="#1F2328">trilha_id</text>
+<text x="1252" y="1259.0" font-size="21" fill="#1F2328">titulo</text>
+<text x="1252" y="1290.0" font-size="21" fill="#1F2328">cenario</text>
+<text x="1252" y="1321.0" font-size="21" fill="#1F2328">enunciado</text>
+<text x="1252" y="1352.0" font-size="21" fill="#1F2328">nivel_bloom</text>
+<rect x="1160" y="1592" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M1160,1638 L1160,1606 Q1160,1592 1174,1592 L1546,1592 Q1560,1592 1560,1606 L1560,1638 Z" fill="#3E6B34"/>
+<text x="1360.0" y="1623" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">CRITERIO</text>
+<text x="1176" y="1667.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1252" y="1669.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="1176" y="1698.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1252" y="1700.0" font-size="21" fill="#1F2328">desafio_id</text>
+<text x="1252" y="1731.0" font-size="21" fill="#1F2328">descricao</text>
+<text x="1252" y="1762.0" font-size="21" fill="#1F2328">tipo</text>
+<text x="1252" y="1793.0" font-size="21" fill="#1F2328">peso</text>
+<rect x="604" y="1114" width="412" height="231" rx="20" fill="none" stroke="#3E6B34" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="610" y="1120" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M610,1166 L610,1134 Q610,1120 624,1120 L996,1120 Q1010,1120 1010,1134 L1010,1166 Z" fill="#3E6B34"/>
+<text x="782.8" y="1151" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">FERRAMENTA</text>
+<rect x="947.6" y="1132.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="972.8" y="1148.0" font-size="14" font-weight="800" text-anchor="middle" fill="#3E6B34">novo</text>
+<text x="626" y="1195.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="702" y="1197.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="626" y="1226.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="702" y="1228.0" font-size="21" fill="#1F2328">desafio_id</text>
+<text x="702" y="1259.0" font-size="21" fill="#1F2328">nome</text>
+<text x="702" y="1290.0" font-size="21" fill="#1F2328">descricao</text>
+<text x="702" y="1321.0" font-size="21" fill="#1F2328">esquema</text>
+<rect x="54" y="1586" width="412" height="169" rx="20" fill="none" stroke="#7F947A" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="60" y="1592" width="400" height="157" rx="14" fill="#FFFFFF" stroke="#7F947A" stroke-width="2.6" stroke-dasharray="10 6"/>
+<path d="M60,1638 L60,1606 Q60,1592 74,1592 L446,1592 Q460,1592 460,1606 L460,1638 Z" fill="#7F947A"/>
+<text x="199.5" y="1623" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">COMPETENCIA</text>
+<rect x="331.0" y="1604.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="356.1" y="1620.0" font-size="14" font-weight="800" text-anchor="middle" fill="#7F947A">novo</text>
+<rect x="387.3" y="1604.0" width="60.7" height="22" rx="11" fill="#F1F2F4" stroke="#F1F2F4" stroke-width="1.4"/><text x="417.7" y="1620.0" font-size="14" font-weight="800" text-anchor="middle" fill="#4F555E">Fase 2</text>
+<text x="76" y="1667.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="152" y="1669.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="152" y="1700.0" font-size="21" fill="#1F2328">nome</text>
+<text x="152" y="1731.0" font-size="21" fill="#1F2328">descricao</text>
+<rect x="604" y="1586" width="412" height="169" rx="20" fill="none" stroke="#3E6B34" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="610" y="1592" width="400" height="157" rx="14" fill="#FFFFFF" stroke="#3E6B34" stroke-width="2.6"/>
+<path d="M610,1638 L610,1606 Q610,1592 624,1592 L996,1592 Q1010,1592 1010,1606 L1010,1638 Z" fill="#3E6B34"/>
+<text x="782.8" y="1623" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">DESAFIO_COMPETENCIA</text>
+<rect x="947.6" y="1604.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="972.8" y="1620.0" font-size="14" font-weight="800" text-anchor="middle" fill="#3E6B34">novo</text>
+<text x="626" y="1667.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="653.25" y="1667.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="702" y="1669.0" font-size="21" font-weight="700" fill="#1F2328">desafio_id</text>
+<text x="626" y="1698.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="653.25" y="1698.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="702" y="1700.0" font-size="21" font-weight="700" fill="#1F2328">competencia_id</text>
+<text x="702" y="1731.0" font-size="21" fill="#1F2328">peso</text>
+<rect x="54" y="1114" width="412" height="231" rx="20" fill="none" stroke="#7F947A" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="60" y="1120" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#7F947A" stroke-width="2.6" stroke-dasharray="10 6"/>
+<path d="M60,1166 L60,1134 Q60,1120 74,1120 L446,1120 Q460,1120 460,1134 L460,1166 Z" fill="#7F947A"/>
+<text x="199.5" y="1151" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">ROTEIRO_AULA</text>
+<rect x="331.0" y="1132.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="356.1" y="1148.0" font-size="14" font-weight="800" text-anchor="middle" fill="#7F947A">novo</text>
+<rect x="387.3" y="1132.0" width="60.7" height="22" rx="11" fill="#F1F2F4" stroke="#F1F2F4" stroke-width="1.4"/><text x="417.7" y="1148.0" font-size="14" font-weight="800" text-anchor="middle" fill="#4F555E">Fase 2</text>
+<text x="76" y="1195.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="152" y="1197.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="76" y="1226.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="152" y="1228.0" font-size="21" fill="#1F2328">desafio_id</text>
+<text x="152" y="1259.0" font-size="21" fill="#1F2328">disciplina</text>
+<text x="152" y="1290.0" font-size="21" fill="#1F2328">duracao_min</text>
+<text x="152" y="1321.0" font-size="21" fill="#1F2328">conteudo</text>
+<rect x="1740" y="1120" width="400" height="188" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M1740,1166 L1740,1134 Q1740,1120 1754,1120 L2126,1120 Q2140,1120 2140,1134 L2140,1166 Z" fill="#A3470C"/>
+<text x="1940.0" y="1151" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">ATRIBUICAO</text>
+<text x="1756" y="1195.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1832" y="1197.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="1756" y="1226.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="1228.0" font-size="21" fill="#1F2328">turma_id</text>
+<text x="1756" y="1257.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="1259.0" font-size="21" fill="#1F2328">desafio_id</text>
+<text x="1832" y="1290.0" font-size="21" fill="#1F2328">prazo</text>
+<rect x="2290" y="1592" width="400" height="281" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M2290,1638 L2290,1606 Q2290,1592 2304,1592 L2676,1592 Q2690,1592 2690,1606 L2690,1638 Z" fill="#A3470C"/>
+<text x="2490.0" y="1623" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">ENTREGA</text>
+<text x="2306" y="1667.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2382" y="1669.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2306" y="1698.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="1700.0" font-size="21" fill="#1F2328">atribuicao_id</text>
+<text x="2306" y="1729.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="1731.0" font-size="21" fill="#1F2328">estudante_id</text>
+<text x="2382" y="1762.0" font-size="21" fill="#1F2328">especificacao</text>
+<text x="2382" y="1793.0" font-size="21" fill="#1F2328">agente_versao</text>
+<text x="2382" y="1824.0" font-size="21" fill="#1F2328">status</text>
+<text x="2382" y="1855.0" font-size="21" fill="#1F2328">enviada_em</text>
+<rect x="2284" y="1114" width="412" height="262" rx="20" fill="none" stroke="#A3470C" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="2290" y="1120" width="400" height="250" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M2290,1166 L2290,1134 Q2290,1120 2304,1120 L2676,1120 Q2690,1120 2690,1134 L2690,1166 Z" fill="#A3470C"/>
+<text x="2462.8" y="1151" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">AGENTE</text>
+<rect x="2627.6" y="1132.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="2652.8" y="1148.0" font-size="14" font-weight="800" text-anchor="middle" fill="#A3470C">novo</text>
+<text x="2306" y="1195.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2382" y="1197.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2306" y="1226.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="1228.0" font-size="21" fill="#1F2328">entrega_id</text>
+<text x="2382" y="1259.0" font-size="21" fill="#1F2328">versao</text>
+<text x="2382" y="1290.0" font-size="21" fill="#1F2328">nome</text>
+<text x="2382" y="1321.0" font-size="21" fill="#1F2328">configuracao_json</text>
+<text x="2382" y="1352.0" font-size="21" fill="#1F2328">salvo_em</text>
+<rect x="1734" y="2017" width="412" height="355" rx="20" fill="none" stroke="#A3470C" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="1740" y="2023" width="400" height="343" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M1740,2069 L1740,2037 Q1740,2023 1754,2023 L2126,2023 Q2140,2023 2140,2037 L2140,2069 Z" fill="#A3470C"/>
+<text x="1912.8" y="2054" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">CASO_TESTE</text>
+<rect x="2077.6" y="2035.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="2102.8" y="2051.0" font-size="14" font-weight="800" text-anchor="middle" fill="#A3470C">novo</text>
+<text x="1756" y="2098.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1832" y="2100.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="1756" y="2129.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="2131.0" font-size="21" fill="#1F2328">entrega_id</text>
+<text x="1756" y="2160.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="2162.0" font-size="21" fill="#1F2328">criterio_id</text>
+<text x="1832" y="2193.0" font-size="21" fill="#1F2328">tipo</text>
+<text x="1832" y="2224.0" font-size="21" fill="#1F2328">titulo</text>
+<text x="1832" y="2255.0" font-size="21" fill="#1F2328">entrada</text>
+<text x="1832" y="2286.0" font-size="21" fill="#1F2328">esperado</text>
+<text x="1832" y="2317.0" font-size="21" fill="#1F2328">verificacao</text>
+<text x="1832" y="2348.0" font-size="21" fill="#1F2328">visivel</text>
+<rect x="2284" y="2017" width="412" height="355" rx="20" fill="none" stroke="#A3470C" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="2290" y="2023" width="400" height="343" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M2290,2069 L2290,2037 Q2290,2023 2304,2023 L2676,2023 Q2690,2023 2690,2037 L2690,2069 Z" fill="#A3470C"/>
+<text x="2462.8" y="2054" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">EXECUCAO</text>
+<rect x="2627.6" y="2035.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="2652.8" y="2051.0" font-size="14" font-weight="800" text-anchor="middle" fill="#A3470C">novo</text>
+<text x="2306" y="2098.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2382" y="2100.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2306" y="2129.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="2131.0" font-size="21" fill="#1F2328">entrega_id</text>
+<text x="2382" y="2162.0" font-size="21" fill="#1F2328">agente_versao</text>
+<text x="2306" y="2191.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2382" y="2193.0" font-size="21" fill="#1F2328">caso_teste_id</text>
+<text x="2382" y="2224.0" font-size="21" fill="#1F2328">rastro_json</text>
+<text x="2382" y="2255.0" font-size="21" fill="#1F2328">saida_json</text>
+<text x="2382" y="2286.0" font-size="21" fill="#1F2328">tokens</text>
+<text x="2382" y="2317.0" font-size="21" fill="#1F2328">custo</text>
+<text x="2382" y="2348.0" font-size="21" fill="#1F2328">criada_em</text>
+<rect x="2834" y="1114" width="412" height="324" rx="20" fill="none" stroke="#A3470C" stroke-opacity="0.28" stroke-width="6"/>
+<rect x="2840" y="1120" width="400" height="312" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M2840,1166 L2840,1134 Q2840,1120 2854,1120 L3226,1120 Q3240,1120 3240,1134 L3240,1166 Z" fill="#A3470C"/>
+<text x="3012.8" y="1151" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">BANCA</text>
+<rect x="3177.6" y="1132.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/><text x="3202.8" y="1148.0" font-size="14" font-weight="800" text-anchor="middle" fill="#A3470C">novo</text>
+<text x="2856" y="1195.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2932" y="1197.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2856" y="1226.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2932" y="1228.0" font-size="21" fill="#1F2328">entrega_id</text>
+<text x="2932" y="1259.0" font-size="21" fill="#1F2328">agente_versao</text>
+<text x="2932" y="1290.0" font-size="21" fill="#1F2328">notas_json</text>
+<text x="2932" y="1321.0" font-size="21" fill="#1F2328">nota_final</text>
+<text x="2932" y="1352.0" font-size="21" fill="#1F2328">tokens</text>
+<text x="2932" y="1383.0" font-size="21" fill="#1F2328">custo</text>
+<text x="2932" y="1414.0" font-size="21" fill="#1F2328">criada_em</text>
+<rect x="1740" y="1592" width="400" height="188" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M1740,1638 L1740,1606 Q1740,1592 1754,1592 L2126,1592 Q2140,1592 2140,1606 L2140,1638 Z" fill="#A3470C"/>
+<text x="1940.0" y="1623" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">RESULTADO_CRITERIO</text>
+<text x="1756" y="1667.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1783.25" y="1667.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="1669.0" font-size="21" font-weight="700" fill="#1F2328">entrega_id</text>
+<text x="1756" y="1698.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="1783.25" y="1698.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="1832" y="1700.0" font-size="21" font-weight="700" fill="#1F2328">criterio_id</text>
+<text x="1832" y="1731.0" font-size="21" fill="#1F2328">atendido</text>
+<text x="1832" y="1762.0" font-size="21" fill="#1F2328">comentario</text>
+<rect x="2840" y="1592" width="400" height="281" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M2840,1638 L2840,1606 Q2840,1592 2854,1592 L3226,1592 Q3240,1592 3240,1606 L3240,1638 Z" fill="#A3470C"/>
+<text x="3040.0" y="1623" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">INTERACAO_TUTOR</text>
+<text x="2856" y="1667.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2932" y="1669.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2856" y="1698.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2932" y="1700.0" font-size="21" fill="#1F2328">entrega_id</text>
+<text x="2932" y="1731.0" font-size="21" fill="#1F2328">nivel_dica</text>
+<text x="2932" y="1762.0" font-size="21" fill="#1F2328">pergunta</text>
+<text x="2932" y="1793.0" font-size="21" fill="#1F2328">resposta</text>
+<text x="2932" y="1824.0" font-size="21" fill="#1F2328">tokens</text>
+<text x="2932" y="1855.0" font-size="21" fill="#1F2328">criada_em</text>
+<rect x="2840" y="2023" width="400" height="219" rx="14" fill="#FFFFFF" stroke="#A3470C" stroke-width="2.6"/>
+<path d="M2840,2069 L2840,2037 Q2840,2023 2854,2023 L3226,2023 Q3240,2023 3240,2037 L3240,2069 Z" fill="#A3470C"/>
+<text x="3040.0" y="2054" font-size="23" font-weight="800" text-anchor="middle" fill="#FFFFFF">REGISTRO_DIARIO</text>
+<text x="2856" y="2098.5" font-size="16" font-weight="800" fill="#A3470C">PK</text>
+<text x="2932" y="2100.0" font-size="21" font-weight="700" fill="#1F2328">id</text>
+<text x="2856" y="2129.5" font-size="16" font-weight="800" fill="#2F5F98">FK</text>
+<text x="2932" y="2131.0" font-size="21" fill="#1F2328">entrega_id</text>
+<text x="2932" y="2162.0" font-size="21" fill="#1F2328">sugestao_ia</text>
+<text x="2932" y="2193.0" font-size="21" fill="#1F2328">decisao</text>
+<text x="2932" y="2224.0" font-size="21" fill="#1F2328">justificativa</text>
+<rect x="2673.1" y="580.0" width="83.9" height="30" rx="15" fill="#FFFFFF" stroke="#C4C9D0" stroke-width="1.4"/>
+<text x="2715.0" y="601.0" font-size="18" font-style="italic" text-anchor="middle" fill="#1F2328">leciona</text>
+<rect x="2711.4" y="1020.0" width="107.2" height="30" rx="15" fill="#FFFFFF" stroke="#C4C9D0" stroke-width="1.4"/>
+<text x="2765.0" y="1041.0" font-size="18" font-style="italic" text-anchor="middle" fill="#1F2328">estudante</text>
+<text x="70" y="2053" font-size="24" font-weight="800" fill="#1F2328">Legenda</text>
+<line x1="70" y1="2105" x2="180" y2="2105" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="166.0" y1="2092.0" x2="166.0" y2="2118.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="155.0" y1="2092.0" x2="155.0" y2="2118.0" stroke="#2F353D" stroke-width="2.6"/>
+<text x="205" y="2113" font-size="21" fill="#1F2328">exatamente um</text>
+<line x1="70" y1="2161" x2="180" y2="2161" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="152.0" y1="2161.0" x2="180.0" y2="2175.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="152.0" y1="2161.0" x2="180.0" y2="2161.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="152.0" y1="2161.0" x2="180.0" y2="2147.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="140.0" cy="2161.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<text x="205" y="2169" font-size="21" fill="#1F2328">zero ou muitos</text>
+<text x="70" y="2225" font-size="21" fill="#1F2328"><tspan font-weight="800" fill="#A3470C">PK</tspan> chave primária</text>
+<text x="330" y="2225" font-size="21" fill="#1F2328"><tspan font-weight="800" fill="#2F5F98">FK</tspan> chave estrangeira</text>
+<rect x="70.0" y="2262.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#3E6B34" stroke-width="1.4"/><text x="95.2" y="2278.0" font-size="14" font-weight="800" text-anchor="middle" fill="#3E6B34">novo</text>
+<text x="134.375" y="2281" font-size="21" fill="#1F2328">entidade nova no redesenho (contorno realçado)</text>
+<rect x="70.0" y="2318.0" width="60.7" height="22" rx="11" fill="#F1F2F4" stroke="#C4C9D0" stroke-width="1.4"/><text x="100.3" y="2334.0" font-size="14" font-weight="800" text-anchor="middle" fill="#4F555E">Fase 2</text>
+<text x="144.671875" y="2337" font-size="21" fill="#1F2328">prevista para a Fase 2 (contorno tracejado)</text>
+<text x="70" y="2393" font-size="21" fill="#1F2328">Todas as relações são de um para muitos; DESAFIO_COMPETENCIA resolve a relação</text>
+<text x="70" y="2421" font-size="21" fill="#1F2328">muitos para muitos entre DESAFIO e COMPETENCIA.</text>
+</svg>

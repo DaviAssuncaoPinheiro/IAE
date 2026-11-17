@@ -337,6 +337,8 @@ export interface Entrega {
   status: StatusEntrega;
   especificacao: Especificacao;
   especificacaoEnviadaEm: string | null;
+  /** true quando a especificação salva difere da última enviada (mostrar "Enviar de novo"). */
+  especificacaoAlterada?: boolean;
   casos: CasoTeste[]; // vazio até enviar a especificação
   agente: Agente | null; // criado ao enviar a especificação, com blocos iniciais mínimos
   ultimaExecucao: Execucao | null;

@@ -163,6 +163,7 @@ CREATE TABLE IF NOT EXISTS entrega (
   status TEXT NOT NULL CHECK (status IN ('rascunho', 'especificacao_enviada', 'agente_pronto', 'avaliada', 'finalizada')),
   especificacao_json TEXT NOT NULL,
   especificacao_enviada_em TEXT,
+  especificacao_enviada_json TEXT, -- cópia da especificação no último envio (mostra "enviar de novo")
   finalizada_em TEXT,
   criada_em TEXT NOT NULL,
   salvo_em TEXT NOT NULL,

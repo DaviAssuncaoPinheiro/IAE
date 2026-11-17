@@ -117,7 +117,7 @@ export default function Execucao() {
           <h2 id="casos-h" className="text-md font-bold text-primary">Escolha um chamado</h2>
           <p className="text-sm text-tertiary">Rode um caso de teste ou escreva o seu.</p>
         </div>
-        <div className="scroll-thin mt-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4">
+        <div className="scroll-thin mt-3 flex max-h-[28rem] min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 lg:max-h-none">
           {TIPOS_CASO.map((g) => {
             const itens = visiveis.filter((c) => c.tipo === g.tipo);
             if (!itens.length) return null;

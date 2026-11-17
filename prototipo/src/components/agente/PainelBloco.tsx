@@ -151,7 +151,7 @@ function Conhecimento({ c, desafio, mudar }: { c: ConfigPorBloco['conhecimento']
       ) : (
         <p className="text-sm text-tertiary">Este desafio não tem documentos para consultar.</p>
       )}
-      <Toggle className="w-full" size="md" isSelected={c.citarFonte} onChange={(v) => mudar({ citarFonte: v })} label="Citar a fonte" hint="A saída diz de qual documento veio a decisão. Ajuda a conferir." />
+      <Toggle className="w-full [&>div:last-child]:min-w-0 [&>div:last-child]:flex-1" size="md" isSelected={c.citarFonte} onChange={(v) => mudar({ citarFonte: v })} label="Citar a fonte" hint="A saída diz de qual documento veio a decisão. Ajuda a conferir." />
     </>
   );
 }
@@ -172,13 +172,13 @@ function Protecoes({ c, mudar }: { c: ConfigPorBloco['protecoes']; mudar: (p: Pa
       <ul className="flex flex-col gap-4">
         {PROTECOES.map((p) => (
           <li key={p.chave}>
-            <Toggle className="w-full" size="md" isSelected={c[p.chave]} onChange={(v) => mudar({ [p.chave]: v })} label={p.nome} hint={p.ajuda} />
+            <Toggle className="w-full [&>div:last-child]:min-w-0 [&>div:last-child]:flex-1" size="md" isSelected={c[p.chave]} onChange={(v) => mudar({ [p.chave]: v })} label={p.nome} hint={p.ajuda} />
           </li>
         ))}
       </ul>
       <div className="rounded-2xl bg-secondary p-3.5">
         <Toggle
-          className="w-full"
+          className="w-full [&>div:last-child]:min-w-0 [&>div:last-child]:flex-1"
           size="md"
           isSelected={ligada}
           onChange={(v) => mudar({ revisaoHumanaAbaixo: v ? 0.7 : null })}
