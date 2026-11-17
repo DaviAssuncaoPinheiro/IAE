@@ -500,23 +500,23 @@
 <text x="2715.0" y="601.0" font-size="18" font-style="italic" text-anchor="middle" fill="#1F2328">leciona</text>
 <rect x="2711.4" y="1020.0" width="107.2" height="30" rx="15" fill="#FFFFFF" stroke="#C4C9D0" stroke-width="1.4"/>
 <text x="2765.0" y="1041.0" font-size="18" font-style="italic" text-anchor="middle" fill="#1F2328">estudante</text>
-<text x="70" y="2053" font-size="24" font-weight="800" fill="#1F2328">Legenda</text>
-<line x1="70" y1="2105" x2="180" y2="2105" stroke="#2F353D" stroke-width="2.6"/>
-<line x1="166.0" y1="2092.0" x2="166.0" y2="2118.0" stroke="#2F353D" stroke-width="2.6"/>
-<line x1="155.0" y1="2092.0" x2="155.0" y2="2118.0" stroke="#2F353D" stroke-width="2.6"/>
-<text x="205" y="2113" font-size="21" fill="#1F2328">exatamente um</text>
-<line x1="70" y1="2161" x2="180" y2="2161" stroke="#2F353D" stroke-width="2.6"/>
-<line x1="152.0" y1="2161.0" x2="180.0" y2="2175.0" stroke="#2F353D" stroke-width="2.6"/>
-<line x1="152.0" y1="2161.0" x2="180.0" y2="2161.0" stroke="#2F353D" stroke-width="2.6"/>
-<line x1="152.0" y1="2161.0" x2="180.0" y2="2147.0" stroke="#2F353D" stroke-width="2.6"/>
-<circle cx="140.0" cy="2161.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
-<text x="205" y="2169" font-size="21" fill="#1F2328">zero ou muitos</text>
-<text x="70" y="2225" font-size="21" fill="#1F2328"><tspan font-weight="800" fill="#A3470C">PK</tspan> chave primária</text>
-<text x="330" y="2225" font-size="21" fill="#1F2328"><tspan font-weight="800" fill="#2F5F98">FK</tspan> chave estrangeira</text>
-<rect x="70.0" y="2262.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#3E6B34" stroke-width="1.4"/><text x="95.2" y="2278.0" font-size="14" font-weight="800" text-anchor="middle" fill="#3E6B34">novo</text>
-<text x="134.375" y="2281" font-size="21" fill="#1F2328">entidade nova no redesenho (contorno realçado)</text>
-<rect x="70.0" y="2318.0" width="60.7" height="22" rx="11" fill="#F1F2F4" stroke="#C4C9D0" stroke-width="1.4"/><text x="100.3" y="2334.0" font-size="14" font-weight="800" text-anchor="middle" fill="#4F555E">Fase 2</text>
-<text x="144.671875" y="2337" font-size="21" fill="#1F2328">prevista para a Fase 2 (contorno tracejado)</text>
-<text x="70" y="2393" font-size="21" fill="#1F2328">Todas as relações são de um para muitos; DESAFIO_COMPETENCIA resolve a relação</text>
-<text x="70" y="2421" font-size="21" fill="#1F2328">muitos para muitos entre DESAFIO e COMPETENCIA.</text>
+<text x="70" y="1951" font-size="24" font-weight="800" fill="#1F2328">Legenda</text>
+<line x1="70" y1="2003" x2="180" y2="2003" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="166.0" y1="1990.0" x2="166.0" y2="2016.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="155.0" y1="1990.0" x2="155.0" y2="2016.0" stroke="#2F353D" stroke-width="2.6"/>
+<text x="205" y="2011" font-size="21" fill="#1F2328">exatamente um</text>
+<line x1="70" y1="2059" x2="180" y2="2059" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="152.0" y1="2059.0" x2="180.0" y2="2073.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="152.0" y1="2059.0" x2="180.0" y2="2059.0" stroke="#2F353D" stroke-width="2.6"/>
+<line x1="152.0" y1="2059.0" x2="180.0" y2="2045.0" stroke="#2F353D" stroke-width="2.6"/>
+<circle cx="140.0" cy="2059.0" r="7.5" fill="#FFFFFF" stroke="#2F353D" stroke-width="2.4"/>
+<text x="205" y="2067" font-size="21" fill="#1F2328">zero ou muitos</text>
+<text x="70" y="2123" font-size="21" fill="#1F2328"><tspan font-weight="800" fill="#A3470C">PK</tspan> chave primária</text>
+<text x="330" y="2123" font-size="21" fill="#1F2328"><tspan font-weight="800" fill="#2F5F98">FK</tspan> chave estrangeira</text>
+<rect x="70.0" y="2160.0" width="50.4" height="22" rx="11" fill="#FFFFFF" stroke="#3E6B34" stroke-width="1.4"/><text x="95.2" y="2176.0" font-size="14" font-weight="800" text-anchor="middle" fill="#3E6B34">novo</text>
+<text x="134.375" y="2179" font-size="21" fill="#1F2328">entidade nova no redesenho (contorno realçado)</text>
+<rect x="70.0" y="2216.0" width="60.7" height="22" rx="11" fill="#F1F2F4" stroke="#C4C9D0" stroke-width="1.4"/><text x="100.3" y="2232.0" font-size="14" font-weight="800" text-anchor="middle" fill="#4F555E">Fase 2</text>
+<text x="144.671875" y="2235" font-size="21" fill="#1F2328">prevista para a Fase 2 (contorno tracejado)</text>
+<text x="70" y="2291" font-size="21" fill="#1F2328">Todas as relações são de um para muitos; DESAFIO_COMPETENCIA resolve a relação</text>
+<text x="70" y="2319" font-size="21" fill="#1F2328">muitos para muitos entre DESAFIO e COMPETENCIA.</text>
 </svg>
