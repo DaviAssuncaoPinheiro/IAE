@@ -8,7 +8,7 @@ import { ToastBridge } from './components/app/toast-bridge';
 import Login from './pages/Login';
 import InicioEstudante from './pages/estudante/Inicio';
 import Modulo from './pages/estudante/Modulo';
-import DesafioLayout from './pages/estudante/DesafioLayout';
+import DesafioLayout, { DesafioAtual } from './pages/estudante/DesafioLayout';
 import Problema from './pages/estudante/desafio/Problema';
 import Especificacao from './pages/estudante/desafio/Especificacao';
 import Montagem from './pages/estudante/desafio/Montagem';
@@ -49,6 +49,7 @@ export default function App() {
               <Route path="/estudante" element={<Area perfil="estudante" />}>
                 <Route index element={<InicioEstudante />} />
                 <Route path="modulo/:moduloId" element={<Modulo />} />
+                <Route path="desafio/atual" element={<DesafioAtual />} />
                 <Route path="desafio/:atribuicaoId" element={<DesafioLayout />}>
                   <Route index element={<Navigate to="problema" replace />} />
                   <Route path="problema" element={<Problema />} />
