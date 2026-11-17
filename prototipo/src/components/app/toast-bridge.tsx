@@ -1,13 +1,7 @@
-import { useEffect } from 'react';
-import { Toaster, toast } from 'sonner';
-import { useDemo } from '@/lib/store';
+import { Toaster } from 'sonner';
 
-/** Liga o aviso do estado da demonstração ao Sonner (biblioteca de toast usada pelo Untitled UI). */
+/** Toaster do Sonner (biblioteca de toast usada pelo Untitled UI). Use useSessao().aviso(texto). */
 export function ToastBridge() {
-  const { toast: t } = useDemo();
-  useEffect(() => {
-    if (t) toast(t.texto, { id: t.id });
-  }, [t]);
   return (
     <Toaster
       position="bottom-center"

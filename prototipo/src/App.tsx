@@ -1,73 +1,81 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { DemoProvider, useDemo } from './lib/store';
-import type { Perfil } from './data/usuarios';
+import { MotionConfig } from 'motion/react';
+import type { Perfil } from '@shared/contrato';
+import { SessaoProvider, useSessao, inicioPorPerfil } from './lib/sessao';
+import { ThemeProvider } from './lib/theme';
 import AppShell from './components/AppShell';
 import { ToastBridge } from './components/app/toast-bridge';
-import { ThemeProvider } from './lib/theme';
-import { MotionConfig } from 'motion/react';
 import Login from './pages/Login';
 import InicioEstudante from './pages/estudante/Inicio';
 import Modulo from './pages/estudante/Modulo';
 import DesafioLayout from './pages/estudante/DesafioLayout';
-import Especificacao from './pages/estudante/Especificacao';
-import Ambiente from './pages/estudante/Ambiente';
-import Resultado from './pages/estudante/Resultado';
-import Diario from './pages/estudante/Diario';
+import Problema from './pages/estudante/desafio/Problema';
+import Especificacao from './pages/estudante/desafio/Especificacao';
+import Montagem from './pages/estudante/desafio/Montagem';
+import Execucao from './pages/estudante/desafio/Execucao';
+import Banca from './pages/estudante/desafio/Banca';
+import Diario from './pages/estudante/desafio/Diario';
 import Turmas from './pages/professor/Turmas';
 import Atribuir from './pages/professor/Atribuir';
 import Painel from './pages/professor/Painel';
 import Cota from './pages/professor/Cota';
 
-const inicio: Record<Perfil, string> = { estudante: '/estudante', professor: '/professor/turmas', monitor: '/monitor/painel' };
+function Carregando() {
+  return <div className="grid min-h-dvh place-items-center bg-secondary text-tertiary" role="status">Carregando…</div>;
+}
 
 function Area({ perfil }: { perfil: Perfil }) {
-  const { estado } = useDemo();
-  if (!estado.perfil) return <Navigate to="/login" replace />;
-  if (estado.perfil !== perfil) return <Navigate to={inicio[estado.perfil]} replace />;
+  const { usuario, carregando } = useSessao();
+  if (carregando) return <Carregando />;
+  if (!usuario) return <Navigate to="/login" replace />;
+  if (usuario.perfil !== perfil) return <Navigate to={inicioPorPerfil[usuario.perfil]} replace />;
   return <AppShell perfil={perfil} />;
 }
 
 function Raiz() {
-  const { estado } = useDemo();
-  return <Navigate to={estado.perfil ? inicio[estado.perfil] : '/login'} replace />;
+  const { usuario, carregando } = useSessao();
+  if (carregando) return <Carregando />;
+  return <Navigate to={usuario ? inicioPorPerfil[usuario.perfil] : '/login'} replace />;
 }
 
 export default function App() {
   return (
     <ThemeProvider>
-    <MotionConfig reducedMotion="user">
-    <DemoProvider>
-      <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/estudante" element={<Area perfil="estudante" />}>
-            <Route index element={<InicioEstudante />} />
-            <Route path="modulo" element={<Modulo />} />
-            <Route path="desafio" element={<DesafioLayout />}>
-              <Route index element={<Navigate to="especificacao" replace />} />
-              <Route path="especificacao" element={<Especificacao />} />
-              <Route path="ambiente" element={<Ambiente />} />
-              <Route path="resultado" element={<Resultado />} />
-              <Route path="diario" element={<Diario />} />
-            </Route>
-          </Route>
-          <Route path="/professor" element={<Area perfil="professor" />}>
-            <Route index element={<Navigate to="turmas" replace />} />
-            <Route path="turmas" element={<Turmas />} />
-            <Route path="atribuir" element={<Atribuir />} />
-            <Route path="painel" element={<Painel />} />
-            <Route path="cota" element={<Cota />} />
-          </Route>
-          <Route path="/monitor" element={<Area perfil="monitor" />}>
-            <Route index element={<Navigate to="painel" replace />} />
-            <Route path="painel" element={<Painel somenteLeitura />} />
-          </Route>
-          <Route path="*" element={<Raiz />} />
-        </Routes>
-        <ToastBridge />
-      </HashRouter>
-    </DemoProvider>
-    </MotionConfig>
+      <MotionConfig reducedMotion="user">
+        <SessaoProvider>
+          <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/estudante" element={<Area perfil="estudante" />}>
+                <Route index element={<InicioEstudante />} />
+                <Route path="modulo/:moduloId" element={<Modulo />} />
+                <Route path="desafio/:atribuicaoId" element={<DesafioLayout />}>
+                  <Route index element={<Navigate to="problema" replace />} />
+                  <Route path="problema" element={<Problema />} />
+                  <Route path="especificacao" element={<Especificacao />} />
+                  <Route path="montagem" element={<Montagem />} />
+                  <Route path="execucao" element={<Execucao />} />
+                  <Route path="banca" element={<Banca />} />
+                  <Route path="diario" element={<Diario />} />
+                </Route>
+              </Route>
+              <Route path="/professor" element={<Area perfil="professor" />}>
+                <Route index element={<Navigate to="turmas" replace />} />
+                <Route path="turmas" element={<Turmas />} />
+                <Route path="atribuir" element={<Atribuir />} />
+                <Route path="painel" element={<Painel />} />
+                <Route path="cota" element={<Cota />} />
+              </Route>
+              <Route path="/monitor" element={<Area perfil="monitor" />}>
+                <Route index element={<Navigate to="painel" replace />} />
+                <Route path="painel" element={<Painel somenteLeitura />} />
+              </Route>
+              <Route path="*" element={<Raiz />} />
+            </Routes>
+            <ToastBridge />
+          </HashRouter>
+        </SessaoProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }
