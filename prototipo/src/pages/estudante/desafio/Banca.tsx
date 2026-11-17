@@ -10,7 +10,7 @@ import { reais } from '@/components/agente/formato';
 import { NotaCircular, tomNota } from '@/components/agente/NotaCircular';
 import { ModalRastro, ResultadoTeste } from '@/components/agente/ResultadoTeste';
 import { api, ApiErro } from '@/lib/api';
-import { useEntrega } from '@/lib/entrega';
+import { entregaTravada, useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
 
@@ -64,6 +64,7 @@ function Orcamento({ banca, orcamento }: { banca: ResultadoBanca; orcamento: num
 
 export default function Banca() {
   const { entrega, setEntrega, salvarAgora } = useEntrega();
+  const travada = entregaTravada(entrega);
   const { setUso, aviso, usuario } = useSessao();
   const navegar = useNavigate();
   const { atribuicaoId } = useParams();
@@ -130,10 +131,16 @@ export default function Banca() {
             </ul>
           </div>
           <div className="flex w-full flex-col gap-2 md:w-auto md:items-end">
-            <Button size="xl" iconLeading={Play} onPress={() => void rodar()} isLoading={rodando} showTextWhileLoading className="w-full md:w-auto">
-              {rodando ? 'Rodando a banca...' : 'Rodar banca'}
-            </Button>
-            <p className="text-xs text-tertiary">Usa parte da sua cota de IA.</p>
+            {travada ? (
+              <p className="text-sm font-semibold text-tertiary">{entrega.finalizadaEm ? 'Entrega finalizada. A banca não roda mais.' : 'O prazo terminou. A banca não roda mais.'}</p>
+            ) : (
+              <>
+                <Button size="xl" iconLeading={Play} onPress={() => void rodar()} isLoading={rodando} showTextWhileLoading className="w-full md:w-auto">
+                  {rodando ? 'Rodando a banca...' : 'Rodar banca'}
+                </Button>
+                <p className="text-xs text-tertiary">Usa parte da sua cota de IA.</p>
+              </>
+            )}
           </div>
         </Card>
         <Card className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
@@ -181,7 +188,9 @@ export default function Banca() {
             {aprovados(totalAprovados, banca.casos.length, 'teste')}. Nota <span className={cx('font-semibold', tom.texto)}>{tom.rotulo}</span>.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            {desatualizada ? (
+            {travada ? (
+              <Button size="lg" color="secondary" iconLeading={Edit05} onPress={() => ir('diario')}>Ver diário</Button>
+            ) : desatualizada ? (
               <>
                 <Button size="lg" iconLeading={RefreshCcw01} onPress={() => void rodar()} isLoading={rodando} showTextWhileLoading>{rodando ? 'Rodando...' : 'Rodar de novo'}</Button>
                 <Button size="lg" color="secondary" iconLeading={Edit05} onPress={() => ir('diario')}>Escrever diário</Button>

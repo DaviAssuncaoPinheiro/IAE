@@ -239,3 +239,9 @@ test('estudante entra em outra turma pelo código de convite', async () => {
   assert.ok(comEntrega);
   assert.equal((await chamar(prof, 'GET', `/entregas/${comEntrega.entregaId}`)).status, 200);
 });
+
+test('cota recusa texto e valores absurdos', async () => {
+  const p = await entrar('marcia.lopes@agentlab.edu.br', 'professor');
+  assert.equal((await chamar(p, 'PUT', '/turmas/pi-2/cota', { tetoTurma: '1000', limitePorEstudante: 10, alerta: 0.8 })).status, 400);
+  assert.equal((await chamar(p, 'PUT', '/turmas/pi-2/cota', { tetoTurma: 1e20, limitePorEstudante: 10, alerta: 0.8 })).status, 400);
+});

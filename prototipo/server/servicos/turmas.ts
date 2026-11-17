@@ -320,11 +320,13 @@ export function cotaTurma(db: Banco, turmaId: string): CotaTurma {
 
 export function atualizarCota(db: Banco, turmaId: string, corpo: unknown): CotaTurma {
   const o = (corpo && typeof corpo === 'object' ? corpo : {}) as Partial<CotaEntrada>;
-  const teto = Number(o.tetoTurma);
-  const limite = Number(o.limitePorEstudante);
-  const alerta = Number(o.alerta);
-  if (!Number.isInteger(teto) || teto <= 0) throw erros.invalido('O teto da turma precisa ser um número inteiro de tokens maior que zero.');
-  if (!Number.isInteger(limite) || limite <= 0) throw erros.invalido('O limite por estudante precisa ser um número inteiro de tokens maior que zero.');
+  // Só números de verdade: texto como "1000" é recusado, e há um teto de sanidade de 100 milhões de tokens.
+  const MAXIMO = 100_000_000;
+  const teto = typeof o.tetoTurma === 'number' ? o.tetoTurma : NaN;
+  const limite = typeof o.limitePorEstudante === 'number' ? o.limitePorEstudante : NaN;
+  const alerta = typeof o.alerta === 'number' ? o.alerta : NaN;
+  if (!Number.isInteger(teto) || teto <= 0 || teto > MAXIMO) throw erros.invalido('O teto da turma precisa ser um número inteiro de tokens entre 1 e 100.000.000.');
+  if (!Number.isInteger(limite) || limite <= 0 || limite > MAXIMO) throw erros.invalido('O limite por estudante precisa ser um número inteiro de tokens entre 1 e 100.000.000.');
   if (!Number.isFinite(alerta) || alerta <= 0 || alerta >= 1) throw erros.invalido('O aviso precisa ser uma fração entre 0 e 1, por exemplo 0,8.');
   const n = estudantesDaTurma(db, turmaId).length;
   if (limite * n > teto) {

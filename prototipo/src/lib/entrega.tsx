@@ -15,6 +15,9 @@ export const ETAPAS: { slug: EtapaDesafio; rotulo: string; titulo: string; apoio
 /** O prazo da atribuição já passou? */
 export const prazoEncerrado = (e: Entrega) => new Date(e.atribuicao.prazo).getTime() < Date.now();
 
+/** Entrega finalizada ou com prazo encerrado: tudo fica só para consulta. */
+export const entregaTravada = (e: Entrega) => Boolean(e.finalizadaEm) || prazoEncerrado(e);
+
 type Salvar = () => Promise<Entrega>;
 
 interface Ctx {

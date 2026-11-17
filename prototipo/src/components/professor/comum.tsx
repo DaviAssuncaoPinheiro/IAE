@@ -147,7 +147,7 @@ export function CarregandoBloco({ linhas = 3, className, texto = 'Carregando…'
   );
 }
 
-export function ErroBloco({ mensagem, onTentar, className, titulo = 'Não foi possível carregar' }: { mensagem: string; onTentar: () => void; className?: string; titulo?: string }) {
+export function ErroBloco({ mensagem, onTentar, className, titulo = 'Não foi possível carregar' }: { mensagem: string; onTentar?: () => void; className?: string; titulo?: string }) {
   return (
     <Card className={cx('flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center', className)} role="alert">
       <AlertCircle className="size-6 shrink-0 text-fg-error-primary" aria-hidden />
@@ -155,7 +155,7 @@ export function ErroBloco({ mensagem, onTentar, className, titulo = 'Não foi po
         <p className="text-md font-semibold text-primary">{titulo}</p>
         <p className="mt-0.5 text-sm text-tertiary">{mensagem}</p>
       </div>
-      <Button color="secondary" size="md" iconLeading={RefreshCw01} onPress={onTentar}>Tentar de novo</Button>
+      {onTentar && <Button color="secondary" size="md" iconLeading={RefreshCw01} onPress={onTentar}>Tentar de novo</Button>}
     </Card>
   );
 }

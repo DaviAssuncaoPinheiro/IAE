@@ -14,7 +14,7 @@ import { PainelBloco } from '@/components/agente/PainelBloco';
 import { QuadroBlocos } from '@/components/agente/QuadroBlocos';
 import { RevisaoAgente } from '@/components/agente/RevisaoAgente';
 import { api } from '@/lib/api';
-import { useEntrega } from '@/lib/entrega';
+import { entregaTravada, useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 
 const reduzido = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +64,8 @@ export default function Montagem() {
     }, atraso);
   };
 
-  const trocarBlocos = (bs: Bloco[]) => { setBlocos(bs); salvar(nome, bs); };
+  const travada = entregaTravada(entrega);
+  const trocarBlocos = (bs: Bloco[]) => { if (travada) return; setBlocos(bs); salvar(nome, bs); };
   const presentes = useMemo(() => new Set(blocos.map((b) => b.tipo)), [blocos]);
   const blocoAtivo = blocos.find((b) => b.id === selecionado) ?? null;
   const codigo = useMemo(() => (verCodigo ? gerarPython(nome, agente?.versao ?? null, blocos, entrega.desafio) : ''), [verCodigo, nome, agente?.versao, blocos, entrega.desafio]);
@@ -76,6 +77,7 @@ export default function Montagem() {
   const selecionar = (id: string) => { setSelecionado(id); mostrarPainel(); };
 
   const adicionar = (tipo: IdBloco, posicao = blocos.length) => {
+    if (travada) return;
     const existente = blocos.find((b) => b.tipo === tipo);
     if (existente) return selecionar(existente.id);
     const b = novoBloco(tipo, entrega);

@@ -206,6 +206,8 @@ export default function AppShell({ perfil }: { perfil: Perfil }) {
         transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
         className={cx('mx-auto w-full px-4 pb-12 pt-6 outline-none md:px-10 md:pt-8', largo ? 'max-w-[1600px]' : 'max-w-[1200px]')}
       >
+        {/* No celular a barra lateral fica fechada: o estado do salvamento aparece aqui para não sumir. */}
+        {perfil === 'estudante' && <div className="mb-3 flex justify-end lg:hidden"><Salvamento /></div>}
         <Outlet />
       </motion.main>
     </div>

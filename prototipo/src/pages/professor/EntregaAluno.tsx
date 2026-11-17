@@ -217,7 +217,8 @@ function SecaoTutor({ tutor }: { tutor: TutorEstado | null }) {
   }
   const dicas = tutor.mensagens.filter((m) => m.autor === 'tutor' && m.nivel !== null);
   const porNivel = ([1, 2, 3] as const).map((n) => ({ n, total: dicas.filter((m) => m.nivel === n).length }));
-  const perguntas = tutor.mensagens.filter((m) => m.autor === 'estudante').length;
+  // Pedidos de dica também ficam como mensagem do estudante; aqui contam só as perguntas escritas.
+  const perguntas = tutor.mensagens.filter((m, i) => m.autor === 'estudante' && m.texto !== 'Pode me dar uma dica?' && tutor.mensagens[i + 1]?.nivel == null).length;
   const recusas = tutor.mensagens.filter((m) => m.recusa).length;
   return (
     <Secao id="tutor-h" titulo="Uso do tutor" apoio={`Dicas permitidas até o nível ${tutor.nivelMaximo}.`}>
@@ -271,7 +272,7 @@ export default function EntregaAluno() {
     return (
       <div className="flex flex-col gap-8">
         <PageHeader eyebrow={eyebrow} title="Entrega do estudante" actions={botaoVoltar} />
-        <ErroBloco mensagem={carga.erro ?? 'Entrega não encontrada.'} onTentar={carga.recarregar} titulo="Não foi possível abrir a entrega" />
+        <ErroBloco mensagem={carga.erro ?? 'Entrega não encontrada.'} onTentar={/acesso|não encontrad/i.test(carga.erro ?? 'não encontrada') ? undefined : carga.recarregar} titulo="Não foi possível abrir a entrega" />
       </div>
     );
   }

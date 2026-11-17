@@ -13,7 +13,7 @@ import { Dialog, Modal, ModalOverlay } from '@/components/application/modals/mod
 import { Card } from '@/components/app/ui';
 import { TIPO_CASO, VERIFICACOES, criterioNaoCombina, rotuloVerificacao } from '@/components/desafio/textos';
 import { api, ApiErro } from '@/lib/api';
-import { useEntrega } from '@/lib/entrega';
+import { entregaTravada, useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
 
@@ -251,7 +251,8 @@ export default function Especificacao() {
   const [confirmarExemplo, setConfirmarExemplo] = useState(false);
 
   const enviada = !!entrega.especificacaoEnviadaEm;
-  const finalizada = !!entrega.finalizadaEm;
+  // Finalizada ou com prazo encerrado: a especificação fica só para consulta.
+  const finalizada = entregaTravada(entrega);
 
   useEffect(() => { specRef.current = spec; }, [spec]);
 
@@ -360,7 +361,7 @@ export default function Especificacao() {
           )}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             {finalizada ? (
-              <p className="flex-1 text-md text-secondary">Entrega finalizada. A especificação fica aqui para consulta.</p>
+              <p className="flex-1 text-md text-secondary">{entrega.finalizadaEm ? 'Entrega finalizada.' : 'O prazo terminou.'} A especificação fica aqui para consulta.</p>
             ) : !enviada ? (
               <>
                 <p className="flex flex-1 items-center gap-2 text-md text-tertiary"><Lock01 className="size-4 shrink-0" aria-hidden /> A montagem abre depois do envio.</p>

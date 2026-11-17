@@ -14,7 +14,7 @@ import TutorPainel from '@/components/desafio/TutorPainel';
 import { dataCurta, prazoRelativo, progressoPorStatus } from '@/components/desafio/textos';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { api, ApiErro } from '@/lib/api';
-import { ETAPAS, prazoEncerrado, EntregaProvider, useEntrega } from '@/lib/entrega';
+import { ETAPAS, entregaTravada, prazoEncerrado, EntregaProvider, useEntrega } from '@/lib/entrega';
 import { useSessao } from '@/lib/sessao';
 import { cx } from '@/utils/cx';
 
@@ -116,7 +116,8 @@ function Moldura({ atribuicaoId }: { atribuicaoId: string }) {
   if (!entrega.liberadas[slug]) return <Bloqueada para={`${base}/problema`} motivo={MOTIVO_BLOQUEIO[slug]} />;
 
   const etapa = ETAPAS[idx];
-  const temTutor = COM_TUTOR.includes(slug);
+  // Depois da entrega ou do prazo o tutor sai de cena: o servidor recusaria as perguntas.
+  const temTutor = COM_TUTOR.includes(slug) && !entregaTravada(entrega);
   const tutorAoLado = temTutor && slug === 'especificacao' && largo;
   const prazo = prazoRelativo(entrega.atribuicao.prazo);
   const finalizada = Boolean(entrega.finalizadaEm);

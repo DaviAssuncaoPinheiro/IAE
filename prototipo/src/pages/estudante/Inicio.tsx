@@ -28,9 +28,12 @@ function hojeExtenso() {
 function textoDesafio(a: Atribuicao) {
   const { proxima } = progressoPorStatus(a.status);
   const titulo = ETAPAS.find((e) => e.slug === proxima)!.rotulo;
+  if (a.status !== 'finalizada' && new Date(a.prazo).getTime() < Date.now()) {
+    return { texto: 'O prazo terminou. O desafio fica aberto só para consulta.', cta: 'Ver desafio', etapa: 'problema' as const };
+  }
   switch (a.status) {
     case 'nao_iniciada': return { texto: 'Comece lendo o problema da empresa.', cta: 'Começar desafio', etapa: proxima };
-    case 'finalizada': return { texto: 'Entregue. A professora já pode ver seu agente, suas notas e seu diário.', cta: 'Ver entrega', etapa: proxima };
+    case 'finalizada': return { texto: 'Entregue. O professor da turma já pode ver seu agente, suas notas e seu diário.', cta: 'Ver entrega', etapa: proxima };
     case 'avaliada': return { texto: 'A banca terminou. Falta registrar o diário de decisões.', cta: 'Abrir diário', etapa: proxima };
     default: return { texto: `Próximo passo: ${titulo}.`, cta: 'Continuar desafio', etapa: proxima };
   }
