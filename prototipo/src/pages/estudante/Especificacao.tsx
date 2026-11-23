@@ -42,7 +42,7 @@ export default function Especificacao() {
 
   const enviar = () => {
     atualizar({ especificacaoEnviada: true });
-    mostrarToast('Plano enviado. O código está liberado.');
+    mostrarToast('Plano enviado. A montagem está liberada.');
   };
 
   return (
@@ -56,7 +56,7 @@ export default function Especificacao() {
             <p className="mt-1.5 text-md text-primary">{desafio.enunciado}</p>
           </div>
         </Card>
-        <Accordion title="Regras do desafio" meta={`${desafio.restricoes.length} regras`}>
+        <Accordion defaultOpen title="Regras do desafio" meta={`${desafio.restricoes.length} regras`}>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-md text-secondary marker:text-fg-brand-secondary">
             {desafio.restricoes.map((r) => <li key={r}>{r}</li>)}
           </ul>
@@ -108,19 +108,19 @@ export default function Especificacao() {
             {!enviada && <Button color="link-color" size="sm" iconLeading={Plus} className="mt-3" onPress={() => set({ criterios: [...s.criterios, ''] })}>Adicionar critério</Button>}
           </Pergunta>
           <Pergunta n={4} titulo="Como a IA entra na solução?" feito={ok.uso}>
-            <TextArea id="uso" aria-label="Como a IA será usada" rows={4} placeholder="Ex.: O modelo sugere a classificação; o código confere os valores…" value={s.usoIA} onChange={(v) => set({ usoIA: v })} isDisabled={enviada} hint="O que o modelo faz, o que ele não decide sozinho e como você confere a resposta." />
+            <TextArea id="uso" aria-label="Como a IA será usada" rows={4} placeholder="Ex.: O modelo sugere a classificação; o sistema confere os valores…" value={s.usoIA} onChange={(v) => set({ usoIA: v })} isDisabled={enviada} hint="O que o modelo faz, o que ele não decide sozinho e como você confere a resposta." />
           </Pergunta>
         </fieldset>
 
         <div className="flex flex-col gap-4 rounded-b-[20px] border-t border-secondary bg-secondary px-6 py-5 sm:flex-row sm:items-center">
           {enviada ? (
             <>
-              <p className="flex-1 text-md text-secondary"><strong className="font-semibold text-primary">Plano enviado.</strong> O código está liberado e o plano fica aqui para consulta.</p>
-              <Button size="lg" iconTrailing={ArrowRight} onPress={() => navegar('/estudante/desafio/ambiente')}>Ir para o código</Button>
+              <p className="flex-1 text-md text-secondary"><strong className="font-semibold text-primary">Plano enviado.</strong> A montagem está liberada e o plano fica aqui para consulta.</p>
+              <Button size="lg" iconTrailing={ArrowRight} onPress={() => navegar('/estudante/desafio/ambiente')}>Ir para a montagem</Button>
             </>
           ) : (
             <>
-              <p className="flex flex-1 items-center gap-2 text-md text-tertiary"><Lock01 className="size-4 shrink-0" aria-hidden /> {pronta ? 'Tudo pronto. O código abre depois do envio.' : `O código abre depois do envio. Faltam ${4 - completas} pergunta${4 - completas === 1 ? '' : 's'}.`}</p>
+              <p className="flex flex-1 items-center gap-2 text-md text-tertiary"><Lock01 className="size-4 shrink-0" aria-hidden /> {pronta ? 'Tudo pronto. A montagem abre depois do envio.' : `A montagem abre depois do envio. Faltam ${4 - completas} pergunta${4 - completas === 1 ? '' : 's'}.`}</p>
               <Button size="lg" iconLeading={Send01} isDisabled={!pronta} onPress={enviar}>Enviar plano</Button>
             </>
           )}

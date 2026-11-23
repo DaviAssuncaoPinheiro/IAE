@@ -19,7 +19,7 @@ import { usuarios, rotuloPerfil, type Perfil } from '@/data/usuarios';
 const navs: Record<Perfil, NavItemType[]> = {
   estudante: [
     { label: 'Início', href: '#/estudante', icon: Home03 },
-    { label: 'Módulo atual', href: '#/estudante/modulo', icon: BookOpen01 },
+    { label: 'Aulas', href: '#/estudante/aulas', icon: BookOpen01 },
     { label: 'Desafio', href: '#/estudante/desafio/especificacao', icon: Edit05 },
   ],
   professor: [
@@ -93,7 +93,7 @@ function Lateral({ perfil }: { perfil: Perfil }) {
   const { pathname } = useLocation();
   const { estado, salvando } = useDemo();
   const { theme, alternar } = useTheme();
-  const ativo = pathname.startsWith('/estudante/desafio') ? '#/estudante/desafio/especificacao' : `#${pathname}`;
+  const ativo = pathname.startsWith('/estudante/desafio') ? '#/estudante/desafio/especificacao' : pathname.startsWith('/estudante/aula') ? '#/estudante/aulas' : `#${pathname}`;
   return (
     <aside className="flex h-full w-full max-w-full flex-col overflow-auto border-secondary bg-primary pt-6 md:border-r lg:w-(--largura)" style={{ '--largura': '280px' } as React.CSSProperties}>
       <div className="px-5">

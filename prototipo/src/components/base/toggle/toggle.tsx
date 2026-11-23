@@ -130,7 +130,7 @@ export const Toggle = ({ label, hint, className, size = "sm", slim, ...ariaSwitc
                         isDisabled={isDisabled}
                         isFocusVisible={isFocusVisible}
                         isSelected={isSelected}
-                        className={slim ? "mt-0.5" : ""}
+                        className={cx("shrink-0", slim && "mt-0.5")}
                     />
 
                     {(label || hint) && (

@@ -7,8 +7,8 @@ import { cx } from '@/utils/cx';
 import { desafio } from '@/data/desafio';
 
 const textos: Record<string, { titulo: string; apoio: string }> = {
-  especificacao: { titulo: 'Escreva seu plano', apoio: 'Antes de abrir o código, explique o que vai construir e como a IA entra na solução.' },
-  ambiente: { titulo: 'Rode e melhore seu código', apoio: 'Execute, leia o resultado e peça uma dica ao tutor se travar.' },
+  especificacao: { titulo: 'Escreva seu plano', apoio: 'Antes de montar, explique o que vai construir e como a IA entra na solução.' },
+  ambiente: { titulo: 'Monte e teste seu assistente', apoio: 'Ligue os blocos, teste e peça uma dica ao tutor se travar.' },
   resultado: { titulo: 'Veja como foi', apoio: 'A correção automática terminou. Veja o que já está bom e o que dá para melhorar.' },
   diario: { titulo: 'Registre suas decisões', apoio: 'Conte o que você fez com cada sugestão da IA. Isso finaliza a entrega.' },
 };
@@ -18,9 +18,9 @@ export default function DesafioLayout() {
   const { pathname } = useLocation();
   const passos = [
     { slug: 'especificacao', rotulo: 'Plano', liberado: true, feito: estado.especificacaoEnviada, motivo: '' },
-    { slug: 'ambiente', rotulo: 'Código', liberado: estado.especificacaoEnviada, feito: estado.entregaEnviada, motivo: 'Envie o plano para liberar o código.' },
-    { slug: 'resultado', rotulo: 'Resultado', liberado: estado.entregaEnviada, feito: estado.entregaEnviada, motivo: 'Aparece depois que você enviar o código.' },
-    { slug: 'diario', rotulo: 'Diário', liberado: estado.entregaEnviada, feito: estado.entregaFinalizada, motivo: 'Aparece depois que você enviar o código.' },
+    { slug: 'ambiente', rotulo: 'Montar', liberado: estado.especificacaoEnviada, feito: estado.entregaEnviada, motivo: 'Envie o plano para liberar a montagem.' },
+    { slug: 'resultado', rotulo: 'Resultado', liberado: estado.entregaEnviada, feito: estado.entregaEnviada, motivo: 'Aparece depois que você enviar a entrega.' },
+    { slug: 'diario', rotulo: 'Diário', liberado: estado.entregaEnviada, feito: estado.entregaFinalizada, motivo: 'Aparece depois que você enviar a entrega.' },
   ];
   const idx = passos.findIndex((p) => pathname.endsWith(p.slug));
   const atual = passos[idx];

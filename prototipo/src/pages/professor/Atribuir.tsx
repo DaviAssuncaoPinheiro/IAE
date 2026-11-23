@@ -43,7 +43,7 @@ const cartao = ({ isSelected, isFocusVisible }: { isSelected: boolean; isFocusVi
   isFocusVisible && 'outline-2 outline-offset-2',
 );
 
-const nivelInfo = { 1: 'Só perguntas que fazem pensar.', 2: 'Perguntas e pistas de onde olhar.', 3: 'Até apontar o trecho do código. Nunca a resposta.' } as const;
+const nivelInfo = { 1: 'Só perguntas que fazem pensar.', 2: 'Perguntas e pistas de onde olhar.', 3: 'Até apontar o bloco que resolve. Nunca a resposta pronta.' } as const;
 
 export default function Atribuir() {
   const { estado, atualizar, mostrarToast } = useDemo();
@@ -80,7 +80,7 @@ export default function Atribuir() {
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-5">
           <Passo n={1} titulo="Para qual turma?">
-            <AriaRadioGroup aria-label="Turma" value={turmaId} onChange={setTurmaId} className="grid gap-3 md:grid-cols-2">
+            <AriaRadioGroup aria-label="Turma" value={turmaId} onChange={setTurmaId} className="grid gap-3 md:grid-cols-3">
               {estado.turmas.map((t) => (
                 <AriaRadio key={t.id} value={t.id} className={cartao}>
                   {({ isSelected }) => (<>
@@ -99,11 +99,12 @@ export default function Atribuir() {
             <AriaRadioGroup aria-label="Desafio" value={desafioId} onChange={setDesafioId} className="flex flex-col gap-3">
               {catalogoDesafios.map((d) => {
                 const ativo = estado.atribuicoes.some((a) => a.turmaId === turmaId && a.desafioId === d.id);
+                const embreve = d.trilha === 'Em breve';
                 return (
-                  <AriaRadio key={d.id} value={d.id} className={cartao}>
+                  <AriaRadio key={d.id} value={d.id} isDisabled={embreve} className={(r) => cx(cartao(r), embreve && 'cursor-not-allowed opacity-55 hover:bg-transparent')}>
                     {({ isSelected }) => (<>
                       <span className="flex-1">
-                        <span className="flex flex-wrap items-center gap-2 text-md font-semibold text-primary">{d.titulo}{ativo && <Badge type="pill-color" color="warning" size="sm">Já atribuído a esta turma</Badge>}</span>
+                        <span className="flex flex-wrap items-center gap-2 text-md font-semibold text-primary">{d.titulo}{ativo && <Badge type="pill-color" color="warning" size="sm">Já atribuído a esta turma</Badge>}{embreve && <Badge type="pill-color" color="gray" size="sm">Em breve</Badge>}</span>
                         <span className="mt-0.5 block text-sm text-tertiary">{d.descricao}</span>
                       </span>
                       <RadioButtonBase isSelected={isSelected} className="mt-1" />
@@ -140,7 +141,7 @@ export default function Atribuir() {
                 </ButtonGroup>
                 <p className="text-sm text-tertiary">{nivelInfo[nivel]}</p>
               </div>
-              <Toggle isSelected={diario} onChange={setDiario} label="Diário de decisões obrigatório" hint="A entrega só termina com o diário completo." size="md" />
+              <div className="min-w-0"><Toggle className="w-full" isSelected={diario} onChange={setDiario} label="Diário de decisões obrigatório" hint="A entrega só termina com o diário completo." size="md" /></div>
             </div>
           </Passo>
         </div>

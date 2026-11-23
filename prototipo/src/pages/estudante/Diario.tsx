@@ -8,7 +8,8 @@ import { Card } from '@/components/app/ui';
 import { CenaSucesso } from '@/components/app/illustrations';
 import { useDemo } from '@/lib/store';
 import { cx } from '@/utils/cx';
-import { sugestoesDiario, type Decisao } from '@/data/desafio';
+import type { Decisao } from '@/data/desafio';
+import { sugestoesDoDiario } from '@/lib/diario';
 
 const MIN = 20;
 const decisoes: { id: Decisao; rotulo: string; icone: typeof Check }[] = [
@@ -21,6 +22,7 @@ const origemCor = { Tutor: 'success', Modelo: 'gray', Avaliação: 'brand' } as 
 export default function Diario() {
   const { estado, atualizar, mostrarToast } = useDemo();
   const reg = estado.diario;
+  const sugestoesDiario = sugestoesDoDiario(estado);
   const completo = (id: string) => !!reg[id]?.decisao && (reg[id]?.justificativa.trim().length ?? 0) >= MIN;
   const feitos = sugestoesDiario.filter((s) => completo(s.id)).length;
   const pronto = feitos === sugestoesDiario.length;
@@ -39,7 +41,7 @@ export default function Diario() {
           return (
             <Card as="article" key={s.id} className={cx('p-6', ok && 'ring-fg-success-secondary/40')} aria-labelledby={`sug-${s.id}`}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold text-tertiary">Sugestão {i + 1} de {sugestoesDiario.length}</span>
+                <span className="text-sm font-semibold text-tertiary">Sugestão {i + 1} de {sugestoesDiario.length} · {s.quando}</span>
                 <Badge type="pill-color" color={origemCor[s.origem]} size="sm">{s.origem === 'Modelo' ? 'Do modelo' : s.origem === 'Tutor' ? 'Do tutor' : 'Da correção'}</Badge>
                 {ok && <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-success-primary"><CheckCircle className="size-4" aria-hidden /> Registrado</span>}
               </div>
@@ -49,7 +51,7 @@ export default function Diario() {
                 <ButtonGroup size="md" aria-label={`O que você fez com a sugestão ${i + 1}`} selectedKeys={r?.decisao ? [r.decisao] : []} onSelectionChange={(k) => { const v = [...k][0]; if (v) set(s.id, { decisao: v as Decisao }); }} isDisabled={finalizada}>
                   {decisoes.map((d) => <ButtonGroupItem key={d.id} id={d.id} iconLeading={d.icone} className="selected:bg-brand-primary selected:text-brand-secondary selected:ring-brand">{d.rotulo}</ButtonGroupItem>)}
                 </ButtonGroup>
-                <TextArea id={`just-${s.id}`} label="Por quê?" rows={2} placeholder="O que mudou no código ou no plano por causa disso?" value={r?.justificativa ?? ''} onChange={(v) => set(s.id, { justificativa: v })} isDisabled={finalizada}
+                <TextArea id={`just-${s.id}`} label="Por quê?" rows={2} placeholder="O que mudou nos blocos ou no plano por causa disso?" value={r?.justificativa ?? ''} onChange={(v) => set(s.id, { justificativa: v })} isDisabled={finalizada}
                   hint={len >= MIN ? 'Pronto.' : `Escreva pelo menos ${MIN} caracteres (${len}/${MIN}).`} />
               </fieldset>
             </Card>
@@ -76,7 +78,7 @@ export default function Diario() {
             </div>
             <ul className="mt-5 flex flex-col gap-2.5 border-t border-secondary pt-5 text-md">
               <li className="flex items-center gap-2 text-secondary"><CheckCircle className="size-5 text-fg-success-primary" aria-hidden /> Plano enviado</li>
-              <li className="flex items-center gap-2 text-secondary"><CheckCircle className="size-5 text-fg-success-primary" aria-hidden /> Código corrigido</li>
+              <li className="flex items-center gap-2 text-secondary"><CheckCircle className="size-5 text-fg-success-primary" aria-hidden /> Assistente testado e corrigido</li>
               <li className={cx('flex items-center gap-2', pronto ? 'text-secondary' : 'text-tertiary')}>{pronto ? <CheckCircle className="size-5 text-fg-success-primary" aria-hidden /> : <Lock01 className="size-5 text-fg-quaternary" aria-hidden />} Diário completo</li>
             </ul>
             <Button size="lg" className="mt-6 w-full" isDisabled={!pronto} onPress={finalizar}>Finalizar entrega</Button>

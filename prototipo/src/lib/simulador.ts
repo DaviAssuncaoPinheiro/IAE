@@ -1,7 +1,7 @@
 // Modelo simulado: responde de forma determinística conforme os blocos ligados.
 // Imita falhas reais de modelos de linguagem (conversar em vez de classificar, inventar valores,
 // confundir categorias parecidas, variar com temperatura alta) para que o aluno aprenda testando.
-import { chamados, type Chamado } from '../conteudo/missao';
+import { chamados, type Chamado } from '../data/missao';
 import { avaliar, avaliarCaso, type Execucao } from './avaliacao';
 import { mascarar, type Config } from './montagem';
 

@@ -75,7 +75,7 @@ export default function Turmas() {
         actions={<Button size="lg" iconLeading={Plus} onPress={() => setAberto(true)}>Criar turma</Button>}
       />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {estado.turmas.map((t) => <CartaoTurma key={t.id} t={t} />)}
       </div>
 

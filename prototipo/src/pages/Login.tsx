@@ -15,7 +15,7 @@ import { cx } from '@/utils/cx';
 import { usuarios, type Perfil } from '@/data/usuarios';
 
 const opcoes: { perfil: Perfil; rotulo: string; icone: typeof Users01; texto: string }[] = [
-  { perfil: 'estudante', rotulo: 'Estudante', icone: GraduationHat02, texto: 'Trilhas e desafios' },
+  { perfil: 'estudante', rotulo: 'Estudante', icone: GraduationHat02, texto: 'Aulas e desafio' },
   { perfil: 'professor', rotulo: 'Professor', icone: Users01, texto: 'Turmas e prazos' },
   { perfil: 'monitor', rotulo: 'Monitor', icone: Eye, texto: 'Acompanha a turma' },
 ];
@@ -46,7 +46,7 @@ export default function Login() {
         <div className="flex flex-1 items-center justify-center py-10">
           <div className="w-full max-w-[400px]">
             <h1 className="text-display-sm font-bold text-primary">Que bom ter você aqui</h1>
-            <p className="mt-3 text-md text-tertiary">Entre no AgentLab para continuar aprendendo a usar IA no seu código.</p>
+            <p className="mt-3 text-md text-tertiary">Entre no AgentLab para continuar aprendendo a usar IA com senso crítico.</p>
 
             <form onSubmit={entrar} className="mt-8 flex flex-col gap-5" noValidate>
               <AriaRadioGroup value={perfil} onChange={(v) => setPerfil(v as Perfil)} className="flex flex-col gap-1.5">
@@ -81,7 +81,7 @@ export default function Login() {
                   onChange={(v) => { setConsentiu(v); setErro(false); }}
                   isInvalid={invalido}
                   label="Concordo com o uso pedagógico dos meus dados"
-                  hint={<>Usamos seu código e suas conversas com o tutor só para acompanhar o aprendizado (LGPD). <button type="button" onClick={() => setTermo(true)} className="font-semibold text-brand-secondary underline underline-offset-2">Ler o termo</button></>}
+                  hint={<>Usamos suas escolhas e suas conversas com o tutor só para acompanhar o aprendizado (LGPD). <button type="button" onClick={() => setTermo(true)} className="font-semibold text-brand-secondary underline underline-offset-2">Ler o termo</button></>}
                 />
                 {invalido && <p role="alert" className="mt-2 pl-7 text-sm font-medium text-error-primary">Para entrar, é preciso aceitar o termo de uso de dados.</p>}
               </div>
@@ -98,7 +98,7 @@ export default function Login() {
       <section className="relative hidden p-4 lg:block">
         <div className="relative flex h-full flex-col overflow-hidden rounded-[32px] bg-brand-primary px-14 pt-20">
           <div className="max-w-md">
-            <p className="font-display text-display-sm font-bold leading-tight text-brand-primary">Use IA no seu código sabendo por quê.</p>
+            <p className="font-display text-display-sm font-bold leading-tight text-brand-primary">Use IA no trabalho sabendo por quê.</p>
             <p className="mt-4 text-lg text-brand-secondary">Planeje antes de programar, peça dicas em vez de respostas e registre suas decisões.</p>
           </div>
           <CenaLogin className="absolute inset-x-0 bottom-0 w-full" />
@@ -113,7 +113,7 @@ export default function Login() {
               <h2 className="mt-4 text-lg font-bold text-primary">Termo de uso de dados</h2>
               <p className="mt-1 text-sm text-tertiary">Resumo em linguagem simples (LGPD, Lei nº 13.709/2018).</p>
               <div className="mt-5 space-y-3 text-sm text-secondary">
-                <p><strong className="font-semibold text-primary">O que coletamos:</strong> nome, e-mail, plano e código enviados, conversas com o tutor e quanto você usou a IA.</p>
+                <p><strong className="font-semibold text-primary">O que coletamos:</strong> nome, e-mail, plano e montagens enviadas, conversas com o tutor e quanto você usou a IA.</p>
                 <p><strong className="font-semibold text-primary">Para quê:</strong> acompanhar seu progresso, gerar feedback e ajudar o professor a ajustar a turma. Nada é vendido nem usado para treinar modelos.</p>
                 <p><strong className="font-semibold text-primary">Quem vê:</strong> você, o professor da turma e a monitoria.</p>
                 <p><strong className="font-semibold text-primary">Seus direitos:</strong> consultar, corrigir, exportar ou excluir seus dados a qualquer momento.</p>

@@ -47,7 +47,7 @@ export default function Cota() {
     <div className="flex flex-col gap-8">
       <PageHeader eyebrow={`Uso da IA · ${cotaInicial.periodo}`} title="Uso da IA na Turma A" description="A turma tem um limite no mês e cada estudante tem o seu, dentro dele. Assim o custo fica previsível e ninguém fica sem acesso." />
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid items-stretch gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-w-0 flex-col gap-6">
           <Card as="section" aria-labelledby="uso-h" className="p-6">
             <h2 id="uso-h" className="text-sm font-medium text-tertiary">Usado até hoje</h2>

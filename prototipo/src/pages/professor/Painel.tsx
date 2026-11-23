@@ -68,7 +68,7 @@ export default function Painel({ somenteLeitura = false }: { somenteLeitura?: bo
         <Numero rotulo="Precisam de ajuda" valor={String(alunosAtencao.length)} apoio="veja quem são logo abaixo" />
       </Card>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card as="section" aria-labelledby="ajuda-h">
           <div className="px-6 pt-6">
             <h2 id="ajuda-h" className="text-lg font-bold text-primary">Quem precisa de ajuda</h2>
@@ -99,7 +99,7 @@ export default function Painel({ somenteLeitura = false }: { somenteLeitura?: bo
               </li>
             ))}
           </ul>
-          <p className="mt-6 rounded-2xl bg-brand-primary p-4 text-md text-brand-secondary">Sugestão: retome “Validar antes de confiar” (Trilha 2, módulo 4) na próxima aula.</p>
+          <p className="mt-6 rounded-2xl bg-brand-primary p-4 text-md text-brand-secondary">Sugestão: retome a Aula 3 · Não confie, verifique na próxima aula.</p>
         </Card>
       </div>
 
@@ -143,7 +143,7 @@ export default function Painel({ somenteLeitura = false }: { somenteLeitura?: bo
                       <span className="whitespace-nowrap text-sm font-semibold text-primary">{a.nome}</span>
                     </div>
                   </Table.Cell>
-                  <Table.Cell className="whitespace-nowrap">{a.etapa === 'Implementação' ? 'Código' : a.etapa === 'Especificação' ? 'Plano' : a.etapa}</Table.Cell>
+                  <Table.Cell className="whitespace-nowrap">{a.etapa}</Table.Cell>
                   <Table.Cell><div className="flex items-center gap-3"><ProgressBarBase value={a.progresso * 100} /><span className="w-9 text-sm text-tertiary tabular-nums">{pct(a.progresso)}</span></div></Table.Cell>
                   <Table.Cell><Badge type="pill-color" color={statusInfo[a.status].cor} size="sm">{statusInfo[a.status].rotulo}</Badge></Table.Cell>
                   <Table.Cell className="whitespace-nowrap">{a.ultimaAtividade}</Table.Cell>

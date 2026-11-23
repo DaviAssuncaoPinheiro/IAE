@@ -6,15 +6,15 @@ import { Accordion, Card, PageHeader } from '@/components/app/ui';
 import { CenaBoasVindas } from '@/components/app/illustrations';
 import { useDemo } from '@/lib/store';
 import { cx } from '@/utils/cx';
-import { moduloAtual, trilhas } from '@/data/trilhas';
+import { aulas, trilha } from '@/data/aulas';
 import { desafio } from '@/data/desafio';
 
-const ETAPAS = ['Plano', 'Código', 'Resultado', 'Diário'];
+const ETAPAS = ['Plano', 'Montar', 'Resultado', 'Diário'];
 
 function etapaDesafio(e: ReturnType<typeof useDemo>['estado']) {
   if (e.entregaFinalizada) return { texto: 'Entregue. Aguardando a revisão da professora.', to: '#/estudante/desafio/resultado', passo: 4, cta: 'Ver resultado' };
   if (e.entregaEnviada) return { texto: 'Falta só registrar o diário de decisões.', to: '#/estudante/desafio/diario', passo: 3, cta: 'Abrir diário' };
-  if (e.especificacaoEnviada) return { texto: 'Plano enviado. O código já está liberado.', to: '#/estudante/desafio/ambiente', passo: 1, cta: 'Continuar código' };
+  if (e.especificacaoEnviada) return { texto: 'Plano enviado. A montagem já está liberada.', to: '#/estudante/desafio/ambiente', passo: 1, cta: 'Continuar montagem' };
   return { texto: 'Comece escrevendo o seu plano.', to: '#/estudante/desafio/especificacao', passo: 0, cta: 'Escrever plano' };
 }
 
@@ -25,10 +25,9 @@ const estudou = (i: number) => i <= HOJE && i > HOJE - 3;
 
 export default function InicioEstudante() {
   const { estado } = useDemo();
-  const trilha = trilhas[1];
-  const concluidos = trilha.concluidos + (estado.moduloConcluido ? 1 : 0);
+  const concluidos = estado.aulasConcluidas.length;
   const etapa = etapaDesafio(estado);
-  const proximo = estado.moduloConcluido ? 'Prompts com exemplos (few-shot)' : moduloAtual.titulo;
+  const proxima = aulas.find((a) => !estado.aulasConcluidas.includes(a.id));
 
   return (
     <div className="flex flex-col gap-8">
@@ -36,14 +35,18 @@ export default function InicioEstudante() {
 
       <Card as="section" aria-labelledby="continuar-h" className="grid overflow-hidden md:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col p-8">
-          <p className="text-sm font-semibold text-brand-secondary">Continue de onde parou</p>
-          <h2 id="continuar-h" className="mt-2 text-display-xs font-bold text-primary">{proximo}</h2>
-          <p className="mt-2 text-md text-tertiary">Trilha 2 · {trilha.titulo} · cerca de {moduloAtual.duracaoMin} minutos</p>
+          <p className="text-sm font-semibold text-brand-secondary">{proxima ? (concluidos ? 'Continue de onde parou' : 'Comece por aqui') : 'Aulas concluídas'}</p>
+          <h2 id="continuar-h" className="mt-2 text-display-xs font-bold text-primary">{proxima ? `Aula ${proxima.id} · ${proxima.titulo}` : 'Hora do desafio'}</h2>
+          <p className="mt-2 text-md text-tertiary">{proxima ? `${trilha.titulo} · cerca de ${proxima.duracaoMin} minutos` : 'Você terminou as 4 aulas. Aplique tudo no desafio de triagem.'}</p>
           <div className="mt-6 max-w-sm">
-            <ProgressBar value={concluidos} max={trilha.modulos} labelPosition="right" valueFormatter={(v) => `${v} de ${trilha.modulos} módulos`} />
+            <ProgressBar value={concluidos} max={aulas.length} labelPosition="right" valueFormatter={(v) => `${v} de ${aulas.length} aulas`} />
           </div>
           <div className="mt-8">
-            <Button href="#/estudante/modulo" size="xl" iconTrailing={ArrowRight}>Continuar módulo</Button>
+            {proxima ? (
+              <Button href={`#/estudante/aula/${proxima.id}`} size="xl" iconTrailing={ArrowRight}>{concluidos || estado.secoesLidas.some((k) => k.startsWith(`${proxima.id}:`)) ? 'Continuar aula' : 'Começar aula'}</Button>
+            ) : (
+              <Button href={etapaDesafio(estado).to} size="xl" iconTrailing={ArrowRight}>Ir para o desafio</Button>
+            )}
           </div>
         </div>
         <div className="hidden items-end bg-brand-primary px-6 pt-8 md:flex">
@@ -92,17 +95,17 @@ export default function InicioEstudante() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <Accordion title="Todas as trilhas" meta="6 trilhas">
+        <Accordion title="Todas as aulas" meta={`${concluidos} de ${aulas.length} concluídas`}>
           <ul className="divide-y divide-border-secondary">
-            {trilhas.map((t) => {
-              const feitos = t.id === 2 ? concluidos : t.concluidos;
+            {aulas.map((a) => {
+              const feita = estado.aulasConcluidas.includes(a.id);
               return (
-                <li key={t.id} className="grid items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[minmax(0,1fr)_240px]">
+                <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-3.5">
                   <div>
-                    <p className="text-md font-semibold text-primary">{t.transversal ? 'Ética e uso responsável' : `Trilha ${t.id}`} · {t.titulo}</p>
-                    <p className="text-sm text-tertiary">{t.descricao}</p>
+                    <p className="text-md font-semibold text-primary">Aula {a.id} · {a.titulo}</p>
+                    <p className="text-sm text-tertiary">{a.resumo}</p>
                   </div>
-                  <ProgressBar value={feitos} max={t.modulos} labelPosition="right" valueFormatter={(v) => `${v}/${t.modulos}`} />
+                  {feita ? <Badge type="pill-color" color="success" size="md">Concluída</Badge> : <Button href={`#/estudante/aula/${a.id}`} color="link-color" size="sm">Abrir · {a.duracaoMin} min</Button>}
                 </li>
               );
             })}
@@ -115,7 +118,7 @@ export default function InicioEstudante() {
               <Badge type="pill-color" color="success" size="md">Concluído</Badge>
             </li>
             <li className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-              <div><p className="text-md font-semibold text-primary">Busca semântica no FAQ da biblioteca</p><p className="text-sm text-tertiary">Libera em 05/11, depois do módulo de embeddings</p></div>
+              <div><p className="text-md font-semibold text-primary">Busca semântica no FAQ da biblioteca</p><p className="text-sm text-tertiary">Próximo desafio da trilha, libera em 05/11</p></div>
               <BadgeWithIcon type="pill-color" color="gray" size="md" iconLeading={Lock01}>Em breve</BadgeWithIcon>
             </li>
           </ul>

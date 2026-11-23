@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Perfil } from '../data/usuarios';
-import { codigoInicial, especificacaoVazia, type Decisao, type Especificacao } from '../data/desafio';
+import { especificacaoVazia, type Decisao, type Especificacao } from '../data/desafio';
+import { configInicial, sanitizarConfig, type Config } from './montagem';
+import type { Execucao } from './avaliacao';
 import { cotaInicial, turmasIniciais, type Turma } from '../data/turmas';
 
 export interface MensagemTutor {
@@ -9,6 +11,7 @@ export interface MensagemTutor {
   texto: string;
   nivel?: 1 | 2 | 3;
   rotulo?: string;
+  criterio?: string;
   recusa?: boolean;
 }
 
@@ -28,14 +31,23 @@ export interface Atribuicao {
 export interface EstadoDemo {
   perfil: Perfil | null;
   consentimentoEm: string | null;
+  /** Seções lidas no formato "aulaId:secaoId". */
   secoesLidas: string[];
-  moduloConcluido: boolean;
+  aulasConcluidas: number[];
+  respostasChecagem: Record<string, string>;
   especificacao: Especificacao;
   especificacaoEnviada: boolean;
-  codigo: string;
+  config: Config;
   execucoes: number;
+  primeira: Execucao | null;
+  ultima: Execucao | null;
+  /** Configuração usada no último teste (para saber se o resultado está desatualizado). */
+  configTestada: Config | null;
+  entrega: Execucao | null;
+  notas: number[];
   mensagens: MensagemTutor[];
-  dicasReveladas: number;
+  /** Nível de dica já revelado por critério (1 a 3). */
+  dicasPorCriterio: Record<string, number>;
   tokensUsados: number;
   entregaEnviada: boolean;
   diario: Record<string, RegistroDiario>;
@@ -54,14 +66,20 @@ export const LIMITE_ESTUDANTE_INICIAL = cotaInicial.limitePorEstudante;
 const estadoInicial: EstadoDemo = {
   perfil: null,
   consentimentoEm: null,
-  secoesLidas: ['por-que'],
-  moduloConcluido: false,
+  secoesLidas: [],
+  aulasConcluidas: [],
+  respostasChecagem: {},
   especificacao: especificacaoVazia,
   especificacaoEnviada: false,
-  codigo: codigoInicial,
+  config: configInicial,
   execucoes: 0,
+  primeira: null,
+  ultima: null,
+  configTestada: null,
+  entrega: null,
+  notas: [],
   mensagens: [],
-  dicasReveladas: 0,
+  dicasPorCriterio: {},
   tokensUsados: 27_412,
   entregaEnviada: false,
   diario: {},
@@ -74,13 +92,14 @@ const estadoInicial: EstadoDemo = {
   salvoEm: null,
 };
 
-const CHAVE = 'agentlab-demo-v1';
+const CHAVE = 'agentlab-demo-v2';
 
 function carregar(): EstadoDemo {
   try {
     const bruto = window.localStorage.getItem(CHAVE);
     if (!bruto) return estadoInicial;
-    return { ...estadoInicial, ...(JSON.parse(bruto) as Partial<EstadoDemo>) };
+    const salvo = { ...estadoInicial, ...(JSON.parse(bruto) as Partial<EstadoDemo>) };
+    return { ...salvo, config: sanitizarConfig(salvo.config) };
   } catch {
     return estadoInicial;
   }

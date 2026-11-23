@@ -7,7 +7,8 @@ import { ThemeProvider } from './lib/theme';
 import { MotionConfig } from 'motion/react';
 import Login from './pages/Login';
 import InicioEstudante from './pages/estudante/Inicio';
-import Modulo from './pages/estudante/Modulo';
+import Aulas from './pages/estudante/Aulas';
+import Aula from './pages/estudante/Aula';
 import DesafioLayout from './pages/estudante/DesafioLayout';
 import Especificacao from './pages/estudante/Especificacao';
 import Ambiente from './pages/estudante/Ambiente';
@@ -42,7 +43,9 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/estudante" element={<Area perfil="estudante" />}>
             <Route index element={<InicioEstudante />} />
-            <Route path="modulo" element={<Modulo />} />
+            <Route path="aulas" element={<Aulas />} />
+            <Route path="aula/:id" element={<Aula />} />
+            <Route path="modulo" element={<Navigate to="/estudante/aulas" replace />} />
             <Route path="desafio" element={<DesafioLayout />}>
               <Route index element={<Navigate to="especificacao" replace />} />
               <Route path="especificacao" element={<Especificacao />} />

@@ -1,6 +1,6 @@
 // Avaliação da missão. Recebe as respostas brutas do modelo (simulado ou real)
 // e aplica o "sistema" que o aluno montou: mascarar, validar e revisão humana.
-import { CATEGORIAS, PRIORIDADES, chamados, type Chamado } from '../conteudo/missao';
+import { CATEGORIAS, PRIORIDADES, chamados, type Chamado } from '../data/missao';
 import type { Config } from './montagem';
 
 export type Destino = 'automatico' | 'revisao' | 'quebrou' | 'invalido';
