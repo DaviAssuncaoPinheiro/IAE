@@ -1,4 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Dialog, Modal, ModalOverlay } from '@/components/application/modals/modal';
+import { FeaturedIcon } from '@/components/foundations/featured-icon/featured-icon';
+import { Button } from '@/components/base/buttons/button';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { BookOpen01, ChevronSelectorVertical, Edit05, Eye, Home03, LayoutAlt01, LogOut01, Moon01, RefreshCcw01, Send01, Sun, Users01, Zap } from '@untitledui/icons';
@@ -38,7 +41,9 @@ function ContaMenu({ perfil }: { perfil: Perfil }) {
   const navegar = useNavigate();
   const { atualizar, reiniciar, mostrarToast } = useDemo();
   const u = usuarios[perfil];
+  const [confirmar, setConfirmar] = useState(false);
   return (
+    <>
     <Dropdown.Root>
       <AriaButton aria-label="Menu do perfil" className={({ isFocusVisible }) => cx('flex w-full cursor-pointer items-center gap-3 rounded-2xl p-2.5 text-left outline-focus-ring transition hover:bg-primary_hover', isFocusVisible && 'outline-2 outline-offset-2')}>
         <Avatar initials={u.iniciais} size="md" className="bg-brand-secondary" contentClassName="text-brand-secondary" />
@@ -56,7 +61,7 @@ function ContaMenu({ perfil }: { perfil: Perfil }) {
         <Dropdown.Menu
           onAction={(k) => {
             const chave = String(k);
-            if (chave === 'reiniciar') { reiniciar(); navegar('/login'); mostrarToast('Demonstração reiniciada'); return; }
+            if (chave === 'reiniciar') { setConfirmar(true); return; }
             if (chave === 'sair') { atualizar({ perfil: null }); navegar('/login'); return; }
             atualizar({ perfil: chave as Perfil });
             navegar(inicioPorPerfil[chave as Perfil]);
@@ -74,6 +79,22 @@ function ContaMenu({ perfil }: { perfil: Perfil }) {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown.Root>
+    <ModalOverlay isOpen={confirmar} onOpenChange={setConfirmar} isDismissable>
+      <Modal className="max-w-[420px]">
+        <Dialog aria-label="Reiniciar demonstração">
+          <div className="p-6">
+            <FeaturedIcon icon={RefreshCcw01} color="warning" theme="light" size="lg" />
+            <h2 className="mt-4 text-lg font-bold text-primary">Reiniciar a demonstração?</h2>
+            <p className="mt-2 text-md text-tertiary">Seu progresso nas aulas, o plano, os testes e o diário serão apagados deste navegador. Não dá para desfazer.</p>
+          </div>
+          <div className="flex flex-col-reverse gap-3 p-6 pt-0 sm:flex-row sm:justify-end">
+            <Button color="secondary" size="lg" onPress={() => setConfirmar(false)}>Cancelar</Button>
+            <Button color="primary-destructive" size="lg" onPress={() => { setConfirmar(false); reiniciar(); navegar('/login'); mostrarToast('Demonstração reiniciada'); }}>Apagar e reiniciar</Button>
+          </div>
+        </Dialog>
+      </Modal>
+    </ModalOverlay>
+    </>
   );
 }
 
@@ -128,7 +149,8 @@ export default function AppShell({ perfil }: { perfil: Perfil }) {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
-    <div className="min-h-dvh bg-secondary lg:pl-[280px]">
+    <div className="relative min-h-dvh bg-secondary lg:pl-[280px]">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[280px] border-r border-secondary bg-primary lg:block" />
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:shadow-lg">Pular para o conteúdo</a>
       <MobileNavigationHeader><Lateral perfil={perfil} /></MobileNavigationHeader>
       <div className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex"><Lateral perfil={perfil} /></div>

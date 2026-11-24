@@ -61,7 +61,7 @@ export default function Especificacao() {
             {desafio.restricoes.map((r) => <li key={r}>{r}</li>)}
           </ul>
         </Accordion>
-        <Accordion title="Exemplos de chamados" meta={`${desafio.exemplos.length} exemplos`}>
+        <Accordion defaultOpen title="Exemplos de chamados" meta={`${desafio.exemplos.length} exemplos`}>
           <ul className="flex flex-col gap-3">
             {desafio.exemplos.map((ex) => (
               <li key={ex.id} className="rounded-2xl bg-secondary p-4">

@@ -49,7 +49,7 @@ export default function Cota() {
 
       <div className="grid items-stretch gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-w-0 flex-col gap-6">
-          <Card as="section" aria-labelledby="uso-h" className="p-6">
+          <Card as="section" aria-labelledby="uso-h" className="flex-1 p-6">
             <h2 id="uso-h" className="text-sm font-medium text-tertiary">Usado até hoje</h2>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
               <p className="font-display text-display-md font-bold text-primary">{pct(uso)}</p>
@@ -101,7 +101,7 @@ export default function Cota() {
           </Accordion>
         </div>
 
-        <Card as="section" aria-labelledby="limites-h" className="xl:sticky xl:top-8">
+        <Card as="section" aria-labelledby="limites-h">
           <div className="border-b border-secondary px-6 py-5">
             <h2 id="limites-h" className="text-lg font-bold text-primary">Limites</h2>
             <p className="text-sm text-tertiary">Valem para {cotaInicial.periodo.toLowerCase()}.</p>

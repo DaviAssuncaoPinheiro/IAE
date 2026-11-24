@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as KE } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, CheckCircle, ChevronDown, Lightbulb02, Play, Send01, ShieldTick, XCircle } from '@untitledui/icons';
+import { ArrowUp, CheckCircle, ChevronDown, InfoCircle, Lightbulb02, Play, RefreshCcw01, Send01, ShieldTick, XCircle } from '@untitledui/icons';
 import { Badge, BadgeWithIcon } from '@/components/base/badges/badges';
 import { Button } from '@/components/base/buttons/button';
 import { Toggle } from '@/components/base/toggle/toggle';
@@ -13,7 +13,7 @@ import { useDemo, type MensagemTutor } from '@/lib/store';
 import { cx } from '@/utils/cx';
 import { pedeResposta, respostaGenerica, respostaRecusa, TOKENS_POR_DICA, TOKENS_POR_EXECUCAO } from '@/data/desafio';
 import { chamados } from '@/data/missao';
-import { blocos, mascarar, montarPrompt, type ChaveBloco, type Config } from '@/lib/montagem';
+import { blocos, configInicial, mascarar, montarPrompt, type ChaveBloco, type Config } from '@/lib/montagem';
 import { avaliar, avaliarCaso, dicas, fmtConf, type Destino, type Execucao } from '@/lib/avaliacao';
 import { simular } from '@/lib/simulador';
 
@@ -257,13 +257,18 @@ export default function Ambiente() {
             </div>
             <div className="ml-auto flex items-center gap-2">
               {iaReal && <Toggle size="sm" isSelected={usarReal} onChange={setUsarReal} label="IA de verdade" className="mr-2" />}
+              <Button size="sm" color="tertiary" iconLeading={RefreshCcw01} onPress={() => { atualizar({ config: configInicial }); mostrarToast('Blocos voltaram ao início.'); }} isDisabled={mesmaConfig(configInicial, c) || rodando}>Restaurar</Button>
               <Button size="sm" color="tertiary" iconLeading={Send01} onPress={() => setConfirmar(true)} isDisabled={!ex || rodando || !atualizado}>Enviar entrega</Button>
-              <Button size="md" iconLeading={Play} onPress={testar} isLoading={rodando} showTextWhileLoading>{rodando ? 'Testando…' : 'Testar'}</Button>
+              <Button size="md" iconLeading={Play} onPress={testar} isLoading={rodando} showTextWhileLoading aria-keyshortcuts="Control+Enter">{rodando ? 'Testando…' : 'Testar'}</Button>
             </div>
           </div>
 
           {aba === 'blocos' && (
             <div className="flex flex-col gap-7 px-6 py-5">
+              <p className="flex items-start gap-2.5 rounded-2xl bg-secondary px-4 py-3 text-md text-secondary">
+                <InfoCircle className="mt-0.5 size-5 shrink-0 text-fg-brand-secondary" aria-hidden />
+                <span><strong className="font-semibold text-primary">Como funciona:</strong> ligue ou desligue os blocos, clique em Testar e veja o que aconteceu com cada chamado. Repita até passar nos 7 critérios. Atalho para testar: Ctrl + Enter.</span>
+              </p>
               <GrupoBlocos titulo="No prompt" apoio="O que o modelo lê antes de cada chamado." chaves={['papel', 'tarefa', 'formato', 'lista', 'exemplos']} c={c} mudar={mudar}>
                 <Controle rotulo="Temperatura" valor={c.temperatura} min={0} max={1} passo={0.1} aoMudar={(v) => mudar({ temperatura: v })} dica={c.temperatura <= 0.3 ? 'Aula 1 · Respostas previsíveis.' : 'Aula 1 · Respostas variam a cada vez.'} />
               </GrupoBlocos>

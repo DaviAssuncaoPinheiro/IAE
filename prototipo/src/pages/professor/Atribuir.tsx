@@ -146,7 +146,7 @@ export default function Atribuir() {
           </Passo>
         </div>
 
-        <aside className="xl:sticky xl:top-8">
+        <aside className="flex flex-col gap-4 xl:sticky xl:top-8">
           <Card className="overflow-hidden">
             <div className="bg-brand-primary p-6">
               <p className="text-sm font-semibold text-brand-secondary">Resumo</p>
@@ -160,6 +160,23 @@ export default function Atribuir() {
             <div className="border-t border-secondary p-6 pt-5">
               <Button type="submit" size="xl" className="w-full" isDisabled={dataInvalida || jaAtribuido} iconLeading={jaAtribuido ? Check : Send01}>{jaAtribuido ? 'Já atribuído' : 'Atribuir desafio'}</Button>
             </div>
+          </Card>
+          <Card className="p-6">
+            <p className="text-md font-bold text-primary">O que a turma vai fazer</p>
+            <ol className="mt-4 flex flex-col gap-3 text-md text-secondary">
+              {[
+                ['Plano', 'responde 4 perguntas antes de montar'],
+                ['Montar', 'liga os blocos e testa com 8 chamados'],
+                ['Resultado', 'recebe a nota em 7 critérios'],
+                ['Diário', 'explica o que aceitou da IA e por quê'],
+              ].map(([t, d], i) => (
+                <li key={t} className="flex gap-3">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-secondary text-xs font-bold text-brand-secondary">{i + 1}</span>
+                  <span><strong className="font-semibold text-primary">{t}:</strong> {d}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 border-t border-secondary pt-4 text-sm text-tertiary">Não exige programação. Leva cerca de 30 minutos, depois das 4 aulas da trilha.</p>
           </Card>
         </aside>
       </div>

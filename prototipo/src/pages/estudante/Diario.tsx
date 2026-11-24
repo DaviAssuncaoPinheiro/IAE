@@ -59,7 +59,7 @@ export default function Diario() {
         })}
       </div>
 
-      <aside className="xl:sticky xl:top-8">
+      <aside className="flex flex-col gap-4 xl:sticky xl:top-8">
         {finalizada ? (
           <Card className="flex flex-col items-center p-6 text-center">
             <CenaSucesso className="w-44" />
@@ -85,6 +85,14 @@ export default function Diario() {
             {!pronto && <p className="mt-2 text-center text-sm text-tertiary">Responda as {sugestoesDiario.length} sugestões para liberar.</p>}
           </Card>
         )}
+        <Card className="p-6">
+          <p className="text-md font-bold text-primary">Uma boa justificativa</p>
+          <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-md text-secondary marker:text-fg-brand-secondary">
+            <li>Diz o que mudou nos blocos ou no plano.</li>
+            <li>Explica o motivo com um chamado de exemplo.</li>
+            <li>Admite quando a IA ajudou, e quando atrapalhou.</li>
+          </ul>
+        </Card>
       </aside>
     </div>
   );
