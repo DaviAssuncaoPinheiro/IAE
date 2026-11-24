@@ -6,8 +6,8 @@ import { chamados } from '../src/data/missao.js';
 import { mascarar, montarPrompt, sanitizarConfig, type Config } from '../src/lib/montagem.js';
 
 const CHAVE = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-// Modelo configurável pela Vercel; se o padrão não existir na conta, tenta o apelido "latest".
-const MODELOS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-flash-latest'].filter(Boolean) as string[];
+// Modelo configurável pela Vercel; se o padrão estiver ocupado ou não existir, tenta versões anteriores do Flash.
+const MODELOS = [...new Set([process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash'].filter(Boolean) as string[])];
 const JANELA_MS = 10 * 60 * 1000;
 const LIMITE_POR_IP = Number(process.env.LIMITE_POR_IP || 12);
 
@@ -32,7 +32,7 @@ function chaveCache(c: Config) {
 }
 
 async function gerar(modelo: string, c: Config, sistema: string, texto: string) {
-  cliente ??= new GoogleGenAI({ apiKey: CHAVE });
+  cliente ??= new GoogleGenAI({ apiKey: CHAVE, httpOptions: { timeout: 15000 } });
   const r = await cliente.models.generateContent({
     model: modelo,
     contents: texto,
@@ -47,18 +47,25 @@ async function gerar(modelo: string, c: Config, sistema: string, texto: string) 
   return (r.text ?? '').trim() || `[resposta vazia: ${r.candidates?.[0]?.finishReason ?? 'sem motivo'}]`;
 }
 
+const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const temporario = (e: unknown) => e instanceof ApiError && (e.status === 429 || e.status === 500 || e.status === 503);
+
 async function classificar(c: Config, sistema: string, texto: string): Promise<string> {
-  const candidatos = modeloOk ? [modeloOk] : MODELOS;
+  // Começa pelo último modelo que funcionou; se estiver ocupado, tenta de novo e depois o próximo.
+  const candidatos = modeloOk ? [modeloOk, ...MODELOS.filter((m) => m !== modeloOk)] : MODELOS;
   let ultimo: unknown;
   for (const m of candidatos) {
-    try {
-      const resp = await gerar(m, c, sistema, texto);
-      modeloOk = m;
-      return resp;
-    } catch (e) {
-      ultimo = e;
-      if (e instanceof ApiError && e.status === 404) continue; // modelo indisponível: tenta o próximo
-      throw e;
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+      try {
+        const resp = await gerar(m, c, sistema, texto);
+        modeloOk = m;
+        return resp;
+      } catch (e) {
+        ultimo = e;
+        if (e instanceof ApiError && e.status === 404) break; // modelo não existe na conta
+        if (!temporario(e)) throw e; // chave inválida etc.: não adianta insistir
+        await espera(400 * 2 ** tentativa + Math.random() * 300);
+      }
     }
   }
   throw ultimo;
@@ -86,9 +93,14 @@ export async function POST(req: Request) {
 
   const sistema = montarPrompt(config);
   try {
-    const respostas = await Promise.all(
-      chamados.map(async (ch) => ({ id: ch.id, bruto: await classificar(config, sistema, config.mascarar ? mascarar(ch.texto) : ch.texto) })),
-    );
+    // No máximo 4 chamadas ao mesmo tempo, para caber no limite por minuto do plano gratuito.
+    const respostas: { id: string; bruto: string }[] = [];
+    for (let i = 0; i < chamados.length; i += 4) {
+      const lote = await Promise.all(
+        chamados.slice(i, i + 4).map(async (ch) => ({ id: ch.id, bruto: await classificar(config, sistema, config.mascarar ? mascarar(ch.texto) : ch.texto) })),
+      );
+      respostas.push(...lote);
+    }
     if (cache.size > 300) cache.clear();
     cache.set(chave, respostas);
     return Response.json({ respostas, cache: false, modelo: modeloOk });

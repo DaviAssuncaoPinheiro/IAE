@@ -34,7 +34,7 @@ Outros comandos:
 
 ## Publicar (Vercel)
 
-Importe o repositório na Vercel com **Root Directory = `prototipo`** (o `vercel.json` já configura). Opcional: variável `GEMINI_API_KEY` (chave do Google AI Studio) para liberar o modo "Usar Gemini (IA real)"; `GEMINI_MODEL` troca o modelo (padrão `gemini-3.8-flash`). Sem a chave, tudo funciona com o simulador.
+Importe o repositório na Vercel com **Root Directory = `prototipo`** (o `vercel.json` já configura). Opcional: variável `GEMINI_API_KEY` (chave do Google AI Studio) para liberar o modo "Usar Gemini (IA real)"; `GEMINI_MODEL` troca o modelo (padrão `gemini-3.5-flash-lite`). Sem a chave, tudo funciona com o simulador.
 
 ## Abrir sem Node (arquivo único)
 
