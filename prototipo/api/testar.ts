@@ -2,8 +2,8 @@
 // Segurança: o cliente envia só a configuração (liga/desliga + números). O prompt e os chamados
 // são montados aqui no servidor, então este endpoint não serve como "IA grátis" para outros usos.
 import Anthropic from '@anthropic-ai/sdk';
-import { chamados } from '../src/data/missao';
-import { mascarar, montarPrompt, sanitizarConfig, type Config } from '../src/lib/montagem';
+import { chamados } from '../src/data/missao.js';
+import { mascarar, montarPrompt, sanitizarConfig, type Config } from '../src/lib/montagem.js';
 
 const MODELO = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 const JANELA_MS = 10 * 60 * 1000;

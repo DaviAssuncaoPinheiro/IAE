@@ -12,7 +12,8 @@ cd prototipo
 node testes/producao.cjs https://agentlab-omega.vercel.app --paralelo 6
 ```
 
-O relatório sai em `testes/RELATORIO_PRODUCAO.md`.
+O relatório sai em `testes/RELATORIO_PRODUCAO.md`. Atrás de proxy corporativo, rode com
+`NODE_USE_ENV_PROXY=1` (e `NODE_EXTRA_CA_CERTS=<certificado>` se o proxy usar certificado próprio).
 
 ## Estudante
 

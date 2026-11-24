@@ -1,6 +1,6 @@
 // Montagem do assistente sem código: o aluno liga/desliga blocos e o prompt é gerado aqui.
 // Usado pelo navegador (pré-visualização e simulador) e pela função /api/testar (IA real).
-import { CATEGORIAS, PRIORIDADES } from '../data/missao';
+import { CATEGORIAS, PRIORIDADES } from '../data/missao.js';
 
 export interface Config {
   papel: boolean;
