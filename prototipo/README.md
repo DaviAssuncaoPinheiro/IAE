@@ -6,7 +6,7 @@ Protótipo de alta fidelidade do **AgentLab**, plataforma que ensina estudantes 
 
 Trabalho da disciplina Informática Aplicada à Educação I (Davi Guilherme, Rafael Santos e Pedro Yutaro).
 
-> **Como funciona:** o estudante faz 4 aulas curtas com atividades interativas e depois o desafio, **sem escrever código**: no passo 2 ele monta o assistente ligando blocos (papel, tarefa, formato, valores permitidos, exemplos, mascarar dados, validar, revisão humana) e testa com 8 chamados. A correção é real: o simulador em `src/lib/simulador.ts` reproduz falhas típicas de modelos e `src/lib/avaliacao.ts` aplica 7 critérios. Opcional: com `ANTHROPIC_API_KEY` no servidor, aparece o seletor "IA de verdade" (função `api/testar.ts`). O progresso fica salvo no navegador (localStorage); turmas e painel do professor usam dados de demonstração.
+> **Como funciona:** o estudante faz 4 aulas curtas com atividades interativas e depois o desafio, **sem escrever código**: no passo 2 ele monta o assistente ligando blocos (papel, tarefa, formato, valores permitidos, exemplos, mascarar dados, validar, revisão humana) e testa com 8 chamados. A correção é real: o simulador em `src/lib/simulador.ts` reproduz falhas típicas de modelos e `src/lib/avaliacao.ts` aplica 7 critérios. Opcional: com `GEMINI_API_KEY` no servidor, aparece o seletor "IA de verdade" (função `api/testar.ts`, que usa o **Gemini** do Google). O progresso fica salvo no navegador (localStorage); turmas e painel do professor usam dados de demonstração.
 
 ## Requisitos
 
@@ -34,7 +34,7 @@ Outros comandos:
 
 ## Publicar (Vercel)
 
-Importe o repositório na Vercel com **Root Directory = `prototipo`** (o `vercel.json` já configura). Opcional: variável `ANTHROPIC_API_KEY` para liberar o modo "IA de verdade". Sem ela, tudo funciona com o simulador.
+Importe o repositório na Vercel com **Root Directory = `prototipo`** (o `vercel.json` já configura). Opcional: variável `GEMINI_API_KEY` (chave do Google AI Studio) para liberar o modo "Usar Gemini (IA real)"; `GEMINI_MODEL` troca o modelo (padrão `gemini-3.8-flash`). Sem a chave, tudo funciona com o simulador.
 
 ## Abrir sem Node (arquivo único)
 

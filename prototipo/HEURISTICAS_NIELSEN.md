@@ -115,7 +115,7 @@ Atalhos para quem já sabe, sem atrapalhar quem está começando.
 - Atalho Ctrl + Enter para testar na montagem (indicado na ajuda "Como funciona").
 - "Preencher exemplo" no plano; atalhos de prazo +7/+14/+21 dias na atribuição.
 - Tema claro/escuro; navegação completa por teclado (componentes React Aria).
-- Modo opcional "IA de verdade" quando há chave configurada.
+- Modo opcional "Usar Gemini (IA real)" quando há chave configurada.
 
 **Corrigido nesta revisão**
 - (sev. 1) O atalho existia mas não era informado. Agora aparece na ajuda da montagem.

@@ -63,7 +63,7 @@ export default function Resultado() {
           <ProgressBarCircle value={ent.nota} max={10} size="xs" label="Nota" valueFormatter={(v) => v.toLocaleString('pt-BR')} />
         </div>
         <div>
-          <p className="text-sm font-semibold text-brand-secondary">Correção automática · {ent.modo === 'real' ? 'testado com IA de verdade' : 'testado no simulador'}</p>
+          <p className="text-sm font-semibold text-brand-secondary">Correção automática · {ent.modo === 'real' ? 'testado no Gemini' : 'testado no simulador'}</p>
           <h2 id="nota-h" className="mt-2 text-display-xs font-bold text-primary">{titulo}</h2>
           <p className="mt-3 text-md text-tertiary">{resumo}</p>
         </div>

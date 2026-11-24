@@ -56,4 +56,4 @@ O relatório sai em `testes/RELATORIO_PRODUCAO.md`. Atrás de proxy corporativo,
 
 - **Turmas, painel e cota do professor usam dados de demonstração.** O progresso do estudante é real, mas fica no navegador
   dele. Para o professor ver os alunos de verdade é preciso um banco de dados (próximo passo sugerido: Supabase).
-- **IA de verdade é opcional.** Sem `ANTHROPIC_API_KEY` na Vercel, a montagem usa o simulador (mesmos critérios, custo zero).
+- **IA de verdade é opcional.** Sem `GEMINI_API_KEY` na Vercel, a montagem usa o simulador (mesmos critérios, custo zero).

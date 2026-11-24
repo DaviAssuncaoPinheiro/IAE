@@ -256,7 +256,7 @@ export default function Ambiente() {
               <button role="tab" aria-selected={aba === 'plano'} onClick={() => setAba('plano')} className={abaCls(aba === 'plano')}>Seu plano</button>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              {iaReal && <Toggle size="sm" isSelected={usarReal} onChange={setUsarReal} label="IA de verdade" className="mr-2" />}
+              {iaReal && <Toggle size="sm" isSelected={usarReal} onChange={setUsarReal} label="Usar Gemini (IA real)" className="mr-2" />}
               <Button size="sm" color="tertiary" iconLeading={RefreshCcw01} onPress={() => { atualizar({ config: configInicial }); mostrarToast('Blocos voltaram ao início.'); }} isDisabled={mesmaConfig(configInicial, c) || rodando}>Restaurar</Button>
               <Button size="sm" color="tertiary" iconLeading={Send01} onPress={() => setConfirmar(true)} isDisabled={!ex || rodando || !atualizado}>Enviar entrega</Button>
               <Button size="md" iconLeading={Play} onPress={testar} isLoading={rodando} showTextWhileLoading aria-keyshortcuts="Control+Enter">{rodando ? 'Testando…' : 'Testar'}</Button>
@@ -300,7 +300,7 @@ export default function Ambiente() {
             <div className="flex-1">
               <h2 id="teste-h" className="text-md font-bold text-primary">Resultado do teste</h2>
               <p className="text-sm text-tertiary" aria-live="polite">
-                {!ex ? 'Ainda não testou. Clique em Testar para rodar os 8 chamados.' : !atualizado ? 'Você mudou os blocos. Teste de novo para ver o efeito.' : `Teste ${estado.execucoes} · ${ex.modo === 'real' ? 'IA de verdade' : 'simulador'}`}
+                {!ex ? 'Ainda não testou. Clique em Testar para rodar os 8 chamados.' : !atualizado ? 'Você mudou os blocos. Teste de novo para ver o efeito.' : `Teste ${estado.execucoes} · ${ex.modo === 'real' ? 'Gemini' : 'simulador'}`}
               </p>
             </div>
             {ex && <Badge type="pill-color" size="lg" color={ok === ex.criterios.length ? 'success' : ok >= 5 ? 'warning' : 'gray'}>{ok} de {ex.criterios.length} critérios</Badge>}

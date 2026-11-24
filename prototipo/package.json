@@ -15,10 +15,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.13.0",
     "@fontsource-variable/dm-sans": "5.3.0",
     "@fontsource-variable/nunito": "5.3.0",
     "@fontsource/jetbrains-mono": "5.1.1",
+    "@google/genai": "3.6.1",
     "@react-aria/utils": "3.34.1",
     "@react-stately/utils": "3.12.1",
     "@untitledui/file-icons": "0.0.9",
