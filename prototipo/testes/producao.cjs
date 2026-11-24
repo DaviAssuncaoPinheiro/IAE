@@ -43,6 +43,8 @@ const ir = (page, rota) => page.goto(`${BASE}/#${rota}`);
 async function entrar(page, perfil) {
   await ir(page, '/login');
   if (perfil !== 'estudante') await page.getByText(perfil === 'professor' ? 'Professor' : 'Monitor', { exact: true }).first().click();
+  await page.locator('#usuario').fill('admin');
+  await page.locator('#senha').fill('admin');
   await page.getByText('Concordo com o uso pedagógico').click();
   await page.getByRole('button', { name: new RegExp(`Entrar como ${perfil}`) }).click();
   await page.waitForURL(/#\/(estudante|professor|monitor)/);
@@ -68,8 +70,15 @@ async function aula(page, id, atividade, resposta) {
 async function fluxoAluno(page, registrar) {
   const r = registrar || (async (_id, _n, fn) => fn());
 
-  await r('CA-02', 'Termo LGPD obrigatório no login', async () => {
+  await r('CA-02', 'Login admin/admin com senha e termo LGPD obrigatórios', async () => {
     await ir(page, '/login');
+    await page.getByRole('button', { name: /Entrar como estudante/ }).click();
+    await page.getByText('Digite o usuário e a senha.').waitFor();
+    await page.locator('#usuario').fill('admin');
+    await page.locator('#senha').fill('errada');
+    await page.getByRole('button', { name: /Entrar como estudante/ }).click();
+    await page.getByText('Usuário ou senha incorretos.').waitFor();
+    await page.locator('#senha').fill('admin');
     await page.getByRole('button', { name: /Entrar como estudante/ }).click();
     await page.getByText('Para entrar, é preciso aceitar o termo').waitFor();
     await entrar(page, 'estudante');

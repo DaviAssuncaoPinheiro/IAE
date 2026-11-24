@@ -20,7 +20,7 @@ O relatório sai em `testes/RELATORIO_PRODUCAO.md`. Atrás de proxy corporativo,
 | ID | Critério | Como é verificado |
 |---|---|---|
 | CA-01 | O site abre por HTTPS em até 5 s, sem erro de JavaScript no console. | Status 200, tempo de carga e escuta de `pageerror`/`console.error` em todo o fluxo. |
-| CA-02 | Sem aceitar o termo LGPD não é possível entrar; aceitando, entra no perfil escolhido. | Tenta entrar sem marcar: aparece o aviso. Marca e entra. |
+| CA-02 | Login com usuário `admin` e senha `admin` (ou `aluno`/`professor`/`monitor` com senha `admin`); sem senha certa ou sem aceitar o termo LGPD não entra. | Campos vazios e senha errada mostram erro; sem termo, aviso; com tudo certo, entra no perfil. |
 | CA-03 | As 4 aulas abrem e cada atividade responde ao aluno. | Tokens (contagem muda), temperatura (10 respostas), montador (chega a "Perfeito"), caça aos erros (6 de 6), dados pessoais (4 de 4), quem decide (4 situações). |
 | CA-04 | A aula só pode ser marcada como concluída depois da checagem rápida, e o progresso aparece na lista de aulas. | Botão desativado antes da resposta; depois, "Aula concluída"; lista mostra "4 de 4 aulas". |
 | CA-05 | O plano só é enviado completo, e só depois a montagem abre. | "Enviar plano" desativado; "Preencher exemplo"; envio libera o passo Montar. |

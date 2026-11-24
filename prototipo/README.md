@@ -46,7 +46,14 @@ Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qual
 
 ### Fluxo 1 · Estudante (Lucas Andrade)
 
-1. **Login:** escolha *Estudante*, marque o consentimento LGPD e entre.
+1. **Login:** escolha *Estudante*, digite usuário **admin** e senha **admin**, marque o consentimento LGPD e entre.
+
+   | Perfil | Usuário | Senha |
+   |---|---|---|
+   | Qualquer um (escolha o cartão) | `admin` | `admin` |
+   | Estudante | `aluno` | `admin` |
+   | Professor | `professor` | `admin` |
+   | Monitor | `monitor` | `admin` |
 2. **Início / Aulas:** 4 aulas curtas (Como a IA escreve · Prompt é especificação · Não confie, verifique · IA responsável). Cada aula tem leitura em uma coluna, glossário nas palavras sublinhadas, atividades (tokens, temperatura, montador de prompt, caça aos erros, dados pessoais, quem decide) e uma checagem rápida.
 3. **Desafio · Passo 1 · Plano:** responda às 4 perguntas (ou *Preencher exemplo*) e envie. A montagem só abre depois do plano.
 4. **Passo 2 · Montar:** ligue/desligue os blocos e clique em *Testar*. Veja chamado por chamado o que aconteceu e quais dos 7 critérios passaram. Peça dicas ao tutor (pergunta → pista → indicação). Peça "a configuração pronta": o tutor recusa. Chegue a 7 de 7 e clique em *Enviar entrega*.
@@ -55,7 +62,7 @@ Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qual
 
 ### Fluxo 2 · Professor (Profa. Márcia Lopes)
 
-1. **Login:** escolha *Professor*, marque o consentimento e entre.
+1. **Login:** escolha *Professor* (ou digite usuário **professor**), senha **admin**, marque o consentimento e entre.
 2. **Turmas:** clique em *Criar turma*, preencha o nome (tente salvar vazio para ver a validação) e confirme. A nova turma aparece com um código de convite (clique para copiar).
 3. **Atribuir desafio:** escolha a turma, o desafio e o prazo (atalhos *+7/+14/+21 dias*), defina o nível máximo de dica e clique em *Atribuir desafio*.
 4. **Painel da turma:** três números da turma, quem precisa de ajuda, onde a turma mais erra e a lista de estudantes. Filtre a lista por situação ou busque por nome.
@@ -63,7 +70,7 @@ Use o menu do perfil (rodapé da barra lateral) para **trocar de perfil** a qual
 
 ### Perfil Monitor (Bianca Torres)
 
-Entre como *Monitor* para ver o mesmo painel da turma em modo **somente leitura** (sem atribuir, exportar ou enviar mensagens).
+Entre como *Monitor* (usuário **monitor**, senha **admin**) para ver o mesmo painel da turma em modo **somente leitura** (sem atribuir, exportar ou enviar mensagens).
 
 ## Estrutura
 

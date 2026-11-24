@@ -22,6 +22,11 @@ const opcoes: { perfil: Perfil; rotulo: string; icone: typeof Users01; texto: st
 
 const destino: Record<Perfil, string> = { estudante: '/estudante', professor: '/professor/turmas', monitor: '/monitor/painel' };
 
+/** Acesso de demonstração: senha "admin" para todos. Usuário "admin" entra no perfil escolhido;
+ *  "aluno", "professor" e "monitor" entram direto no perfil correspondente. */
+export const SENHA_DEMO = 'admin';
+const usuarioPerfil: Record<string, Perfil> = { aluno: 'estudante', estudante: 'estudante', professor: 'professor', monitor: 'monitor' };
+
 export default function Login() {
   const { atualizar } = useDemo();
   const navegar = useNavigate();
@@ -29,14 +34,27 @@ export default function Login() {
   const [consentiu, setConsentiu] = useState(false);
   const [erro, setErro] = useState(false);
   const [termo, setTermo] = useState(false);
-  const u = usuarios[perfil];
+  const [usuario, setUsuario] = useState('');
+  const [senha, setSenha] = useState('');
+  const [erroAcesso, setErroAcesso] = useState('');
   const invalido = erro && !consentiu;
+
+  const mudarUsuario = (v: string) => {
+    setUsuario(v);
+    setErroAcesso('');
+    const p = usuarioPerfil[v.trim().toLowerCase()];
+    if (p) setPerfil(p);
+  };
 
   const entrar = (e: FormEvent) => {
     e.preventDefault();
+    const nome = usuario.trim().toLowerCase();
+    if (!nome || !senha) { setErroAcesso('Digite o usuário e a senha.'); return; }
+    const perfilDoUsuario = nome === 'admin' || nome === usuarios[perfil].email ? perfil : usuarioPerfil[nome];
+    if (!perfilDoUsuario || senha !== SENHA_DEMO) { setErroAcesso('Usuário ou senha incorretos. Use usuário admin e senha admin.'); return; }
     if (!consentiu) { setErro(true); return; }
-    atualizar({ perfil, consentimentoEm: new Date().toISOString() });
-    navegar(destino[perfil]);
+    atualizar({ perfil: perfilDoUsuario, consentimentoEm: new Date().toISOString() });
+    navegar(destino[perfilDoUsuario]);
   };
 
   return (
@@ -71,8 +89,9 @@ export default function Login() {
                 </div>
               </AriaRadioGroup>
 
-              <Input id="email" label="E-mail" value={u.email} isReadOnly size="md" />
-              <Input id="senha" label="Senha" type="password" defaultValue="demonstracao" size="md" hint={`Conta de demonstração de ${u.nome}.`} />
+              <Input id="usuario" label="Usuário" placeholder="admin" autoComplete="username" value={usuario} onChange={mudarUsuario} isInvalid={!!erroAcesso} size="md" />
+              <Input id="senha" label="Senha" type="password" placeholder="admin" autoComplete="current-password" value={senha} onChange={(v) => { setSenha(v); setErroAcesso(''); }} isInvalid={!!erroAcesso} size="md"
+                hint={erroAcesso || 'Demonstração: usuário admin e senha admin.'} />
 
               <div className={cx('rounded-2xl p-4 transition', invalido ? 'bg-error-primary ring-1 ring-error_subtle' : 'bg-secondary')}>
                 <Checkbox
@@ -99,7 +118,7 @@ export default function Login() {
         <div className="relative flex h-full flex-col overflow-hidden rounded-[32px] bg-brand-primary px-14 pt-20">
           <div className="max-w-md">
             <p className="font-display text-display-sm font-bold leading-tight text-brand-primary">Use IA no trabalho sabendo por quê.</p>
-            <p className="mt-4 text-lg text-brand-secondary">Planeje antes de programar, peça dicas em vez de respostas e registre suas decisões.</p>
+            <p className="mt-4 text-lg text-brand-secondary">Planeje antes de montar, peça dicas em vez de respostas e registre suas decisões.</p>
           </div>
           <CenaLogin className="absolute inset-x-0 bottom-0 w-full" />
         </div>
