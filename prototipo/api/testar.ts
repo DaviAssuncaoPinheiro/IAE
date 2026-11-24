@@ -110,6 +110,7 @@ export async function POST(req: Request) {
     if (status === 429) return Response.json({ erro: 'O Gemini está ocupado ou o limite gratuito acabou. Tente em instantes ou use o simulador.' }, { status: 429 });
     if (status === 400 || status === 401 || status === 403) return Response.json({ erro: 'Chave do Gemini inválida ou sem permissão no servidor.' }, { status: 503 });
     if (status === 404) return Response.json({ erro: 'Modelo do Gemini indisponível. Ajuste GEMINI_MODEL na Vercel.' }, { status: 503 });
+    if (status === 500 || status === 503) return Response.json({ erro: 'O Gemini está sobrecarregado agora. Tente de novo em alguns segundos ou use o simulador.' }, { status: 503 });
     return Response.json({ erro: `Falha no serviço de IA (${status || 'rede'}). Use o simulador.` }, { status: 502 });
   }
 }

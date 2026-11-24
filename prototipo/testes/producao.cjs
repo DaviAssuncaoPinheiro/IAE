@@ -320,9 +320,16 @@ async function main() {
     const st = await fetch(BASE + '/api/status');
     assert(st.status === 200, `/api/status ${st.status}`);
     const j = await st.json();
-    const t = await fetch(BASE + '/api/testar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ config: { papel: true } }) });
-    const jt = await t.json();
-    if (j.iaReal) assert(t.status === 200 || t.status === 429, `/api/testar ${t.status}: ${jt.erro}`);
+    // Com IA real: o Gemini precisa responder em até 3 tentativas (serviço externo pode ter picos de demanda).
+    let t, jt, tentativas = 0;
+    do {
+      if (tentativas) await new Promise((r) => setTimeout(r, 8000));
+      tentativas++;
+      t = await fetch(BASE + '/api/testar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ config: { papel: true, temperatura: Math.random() } }) });
+      jt = await t.json();
+      assert(t.status < 500 || t.status === 503, `/api/testar respondeu ${t.status}: ${jt.erro}`);
+    } while (j.iaReal && t.status !== 200 && tentativas < 3);
+    if (j.iaReal) assert(t.status === 200 && jt.respostas?.length === 8, `Gemini não respondeu em 3 tentativas: ${jt.erro}`);
     else assert(t.status === 503 && /não configurado/.test(jt.erro), `/api/testar sem chave deveria dar 503, deu ${t.status}`);
     const lixo = await fetch(BASE + '/api/testar', { method: 'POST', body: 'isto não é json' });
     assert(lixo.status < 500 || lixo.status === 503, `JSON inválido gerou ${lixo.status}`);

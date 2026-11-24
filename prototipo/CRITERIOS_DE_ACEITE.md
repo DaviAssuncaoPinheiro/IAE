@@ -47,7 +47,7 @@ O relatório sai em `testes/RELATORIO_PRODUCAO.md`. Atrás de proxy corporativo,
 | ID | Critério | Como é verificado |
 |---|---|---|
 | CA-18 | Funciona no celular (390 px) sem rolagem horizontal nas telas principais. | Mede a largura do documento em início, aulas, aula, plano, montagem, resultado e diário. |
-| CA-19 | A API responde corretamente, com ou sem chave de IA configurada. | `/api/status` devolve JSON; `/api/testar` devolve respostas (com chave) ou 503 com mensagem clara (sem chave). Nunca 500. |
+| CA-19 | A API responde corretamente, com ou sem chave do Gemini configurada. | `/api/status` devolve JSON; com chave, o Gemini devolve os 8 chamados em até 3 tentativas (picos de demanda do Google viram 503 com mensagem clara); sem chave, 503 "não configurado". Nunca erro 500. |
 | CA-20 | Cabeçalhos de segurança presentes e arquivos com cache longo. | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`; `Cache-Control: immutable` nos assets. |
 | CA-21 | Carga: várias pessoas fazendo o fluxo completo ao mesmo tempo. | N sessões paralelas (padrão 6) completam o fluxo do estudante sem erro; 60 requisições simultâneas ao site e à API sem falha. |
 | CA-22 | Acessibilidade básica: todo botão e campo tem nome acessível. | Varredura das telas principais por botões, links e campos sem nome. |
