@@ -1,5 +1,7 @@
 # AgentLab · protótipo navegável
 
+**No ar:** https://agentlab-omega.vercel.app
+
 Protótipo de alta fidelidade do **AgentLab**, plataforma que ensina estudantes dos períodos finais de TI a integrar IA (LLMs, RAG e agentes) ao desenvolvimento de software com senso crítico e ético, com gestão de turmas pelo professor.
 
 Trabalho da disciplina Informática Aplicada à Educação I (Davi Guilherme, Rafael Santos e Pedro Yutaro).
